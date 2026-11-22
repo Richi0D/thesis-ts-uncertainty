@@ -1,0 +1,65 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "hermes",
+    "horizon": 52,
+    "num_windows": 1,
+    "initial_cutoff": -52,
+    "window_step_size": 52,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "external"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [
+      "category",
+      "country"
+    ],
+    "task_name": "hermes",
+    "test_error": 0.6074328317815753,
+    "training_time_s": null,
+    "inference_time_s": 8.789314977995673,
+    "num_forecasts": 10000,
+    "dataset_fingerprint": "003815c209114c79",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.6074328317815753,
+    "MASE": 0.774936265537244,
+    "WAPE": 0.002865154537528301,
+    "WQL": 0.0022415342517795715,
+    "run": "clean",
+    "variant": null,
+    "context_length": 16384,
+    "covariates": false
+  }
+]

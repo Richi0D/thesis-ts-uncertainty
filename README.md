@@ -45,6 +45,23 @@ bench = run_benchmark(models, modify=None)  # all 100 tasks
 
 `modify` can also return several variants of a sample as `{label: Sample}` (or a list), e.g. a shift-point sweep `lambda s: {sp: inj(s, shift_point=sp, shift_type="trend") for sp in (0.5, 0.7, 0.9)}`. The variants are forecast together and scored separately (column `variant` in `summary` / `per_window` / `per_sample`).
 
+`evaluate_task` / `run_benchmark` show tqdm progress bars (tasks, then series forecast per task; `progress=False` turns them off). Forecasts are made in chunks of `chunk_size=1024` series so the bar moves; keep it a multiple of the models' `batch_size` (256) for results identical to `chunk_size=None`.
+
+`run_benchmark` saves every finished (task, model) to `results/fev_bench/<run_name>/<task>/<model>/` (`summary`, `per_window`, `per_sample` as parquet, `fev_summary.json` as the done marker; `run.json` holds the run's settings). Calling it again with the same `run_name` skips what is done, so a stopped benchmark continues where it stopped, and models or tasks can be added later. Each seeded Injector is reseeded per task from (seed, task name), so a continued run sees exactly the same samples. Changed settings under an existing `run_name` raise an error. One run per experiment:
+
+```python
+clean  = run_benchmark(models)                                              # run "clean"
+spikes = run_benchmark(models, modify=Injector(spikes=True, relative=True, seed=0), run_name="spikes")
+
+results = load_results()                                   # all saved runs (or load_results(runs=["clean", "spikes"]))
+aggregate_runs(results.summary, baseline_model="SeasonalNaive")   # per run x model: SQL / MASE mean, gmean, rel (= 1 - skill), skill, win_rate
+compare_to_run(results.summary, reference_run="clean")            # per run x model: gmean error ratio vs. the clean run
+```
+
+`m_mean` is the arithmetic mean over tasks, `m_rel` the geometric mean of the error relative to the baseline on each task (the "m (1 - skill)" of fev-bench reports), `m_skill = 1 - m_rel` and `m_win_rate` match `fev.leaderboard`. By default all runs and models are scored on the same tasks (`common_tasks=True`). A run over fewer tasks therefore shrinks the comparison for all runs; select the runs to compare first.
+
+The statistical models are slow on long histories (AutoTheta's fit time grows roughly with length^1.7; one window of `proenfo_gfc12` with 37,734 steps takes > 12 min). Cap their input per model as fev-bench does, e.g. `{"name": "autotheta", "max_context": 1000}`; the samples and the metric scale keep the full history.
+
 Past-only, static and non-numeric covariates are dropped; known numeric covariates are used with `covariates=True`. Missing values are ignored by the injector (scale and fits from the observed values, NaN stays NaN) and by the metrics; only the statsforecast models get a filled copy of their input, the neural models get the NaNs (`fill_missing=None`, auto; `True` / `False` forces it for all models).
 
 

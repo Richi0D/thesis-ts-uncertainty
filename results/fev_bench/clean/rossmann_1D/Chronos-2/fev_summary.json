@@ -1,0 +1,79 @@
+[
+  {
+    "model_name": "Chronos-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "rossmann_1D",
+    "horizon": 48,
+    "num_windows": 10,
+    "initial_cutoff": -480,
+    "window_step_size": 48,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "Sales",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "DayOfWeek",
+      "Open",
+      "Promo",
+      "SchoolHoliday",
+      "StateHoliday"
+    ],
+    "past_dynamic_columns": [
+      "Customers"
+    ],
+    "static_columns": [
+      "Assortment",
+      "CompetitionDistance",
+      "CompetitionOpenSinceMonth",
+      "CompetitionOpenSinceYear",
+      "Promo2",
+      "Promo2SinceWeek",
+      "Promo2SinceYear",
+      "PromoInterval",
+      "Store",
+      "StoreType"
+    ],
+    "task_name": "rossmann_1D",
+    "test_error": 0.47572988822674944,
+    "training_time_s": null,
+    "inference_time_s": 14.369342075995519,
+    "num_forecasts": 11150,
+    "dataset_fingerprint": "83a79b0a9a999f56",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.47572988822674944,
+    "MASE": 0.5777371228599676,
+    "WAPE": 0.19795387719825172,
+    "WQL": 0.1631600521310592,
+    "run": "clean",
+    "variant": null,
+    "context_length": 16384,
+    "covariates": false
+  }
+]

@@ -183,6 +183,7 @@ class Injector:
         self.shift_recurring_prob = shift_recurring_prob
         self.shift_duration_range = shift_duration_range
         self.relative = relative
+        self.seed = seed  # kept so a pipeline can re-derive rng, e.g. one stream per fev task
         self.rng = np.random.default_rng(seed)
 
     def __call__(

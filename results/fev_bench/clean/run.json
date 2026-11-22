@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "run_name": "clean",
+    "modify": null,
+    "context_length": 16384,
+    "covariates": false,
+    "windows": null,
+    "scale_from": "clean",
+    "fill_missing": null,
+    "chunk_size": 1024,
+    "forecast_kwargs": {}
+  },
+  "models": {
+    "AutoTheta": {
+      "name": "autotheta",
+      "max_context": 1000
+    },
+    "Chronos-2": {
+      "name": "chronos2"
+    },
+    "TiRex-2": {
+      "name": "tirex2"
+    },
+    "TimesFM-3": {
+      "name": "timesfm3"
+    },
+    "Timestral (209M)": {
+      "name": "timestral",
+      "size": "209M"
+    },
+    "ci-proto": {
+      "name": "ciproto"
+    }
+  },
+  "created": "2026-11-21T16:53:58",
+  "fev_version": "0.10.0"
+}

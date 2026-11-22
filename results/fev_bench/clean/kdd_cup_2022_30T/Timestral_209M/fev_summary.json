@@ -1,0 +1,70 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "kdd_cup_2022_30T",
+    "horizon": 96,
+    "num_windows": 10,
+    "initial_cutoff": -960,
+    "window_step_size": 96,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 48,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "Patv",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "Etmp",
+      "Itmp",
+      "Ndir",
+      "Pab1",
+      "Pab2",
+      "Pab3",
+      "Prtv",
+      "Wdir",
+      "Wspd"
+    ],
+    "static_columns": [],
+    "task_name": "kdd_cup_2022_30T",
+    "test_error": 0.4217215055009265,
+    "training_time_s": null,
+    "inference_time_s": 140.73643364299642,
+    "num_forecasts": 1340,
+    "dataset_fingerprint": "d65c83db5d8286cf",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.4217215055009265,
+    "MASE": 0.5259997014738197,
+    "WAPE": 1.5469333124246782,
+    "WQL": 1.3166052993749133,
+    "run": "clean",
+    "variant": null,
+    "context_length": 16384,
+    "covariates": false
+  }
+]

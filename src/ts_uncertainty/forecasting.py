@@ -15,7 +15,7 @@ straight into the metrics and `plot_sample`.
 import os
 import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -143,6 +143,10 @@ class ForecastModel:
             Sample.season_length (samples with different season lengths are fitted in groups).
         n_jobs: statistical-model worker processes (one series per process), -1 = all CPU cores.
         batch_size: series per forward pass of the neural models.
+        max_context: give the model only the last max_context context steps (and the matching
+            covariate rows) of each sample; None = the whole context. Meant for the statistical
+            models, whose fit time grows with the history (fev-bench uses 1000 for AutoTheta,
+            AutoETS, AutoARIMA); the neural models already cut to their own maximum context.
     """
 
     def __init__(
@@ -155,6 +159,7 @@ class ForecastModel:
         season_length: int | None = None,
         n_jobs: int = -1,
         batch_size: int = 256,
+        max_context: int | None = None,
     ) -> None:
         if name not in MODELS:
             raise ValueError(f"name must be one of {MODELS}, got {name!r}")
@@ -170,6 +175,8 @@ class ForecastModel:
             raise ValueError(f"season_length must be >= 1, got {season_length}")
         if n_jobs == 0 or n_jobs < -1:
             raise ValueError(f"n_jobs must be -1 or >= 1, got {n_jobs}")
+        if max_context is not None and max_context < 1:
+            raise ValueError(f"max_context must be >= 1 or None, got {max_context}")
         if batch_size < 1:
             raise ValueError(f"batch_size must be >= 1, got {batch_size}")
 
@@ -180,6 +187,7 @@ class ForecastModel:
         self.season_length = season_length
         self.n_jobs = n_jobs
         self.batch_size = batch_size
+        self.max_context = max_context
         self.checkpoint = checkpoint or {
             **dict.fromkeys(STAT_MODELS),
             "chronos2": "amazon/chronos-2",
@@ -266,6 +274,8 @@ class ForecastModel:
         if isinstance(samples, Sample):
             samples = [samples]
         samples = list(samples)
+        if self.max_context is not None:
+            samples = [_cut_context(s, self.max_context) for s in samples]
         if not samples:
             raise ValueError("need at least one sample")
         horizons = {len(s.target) for s in samples}
@@ -392,3 +402,15 @@ def select_quantiles(
             raise ValueError(f"quantile level {level} is not in the model output {levels.tolist()}")
         index.append(hits[0])
     return quantiles[:, index]
+
+
+def _cut_context(s: Sample, max_context: int) -> Sample:
+    """Model-input copy of s with only the last max_context context steps (covariate rows too).
+
+    Shift episodes and spike indices are not shifted (no model input uses them).
+    """
+    cut = len(s.context) - max_context
+    if cut <= 0:
+        return s
+    covariate = None if s.covariate is None else s.covariate[cut:]
+    return replace(s, context=s.context[cut:], covariate=covariate)
