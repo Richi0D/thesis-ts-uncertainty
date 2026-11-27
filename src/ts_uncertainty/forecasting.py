@@ -252,6 +252,13 @@ class ForecastModel:
             # Its tta.json clamps forecasts at 0 when the context is non-negative and rounds
             # them when it is integer-valued; turn both off like make_positive for TimesFM-3.
             model._tta = {**model._tta, "clip_nonnegative": 0, "integer_round": 0}
+            # Batched calls go through the `series_ids` cohort path; turn off its policies that
+            # pool series (chunk_joint, joint_neighbours, static_groups), so every series is
+            # forecast on its own. calendar_covariates needs real timestamps, which we don't pass.
+            model._tta = {
+                **model._tta, "chunk_joint": 0, "joint_neighbours": 0, "static_groups": 0,
+                "calendar_covariates": 0,
+            }
             return model
         from timestral import TimestralForecaster
 
@@ -379,13 +386,42 @@ class ForecastModel:
         return select_quantiles(quantiles, native, levels)
 
     def _forecast_ciproto(self, samples, H, levels, **predict_kwargs) -> np.ndarray:
-        # All rows of one ci-proto call are forecast jointly and its `series_ids` mode pools
-        # series (cross-learning), so every sample gets its own call to stay independent.
+        # One cohort call (`series_ids`) per group of samples with the same covariate count and
+        # the same choice of ci-proto's short / long-context model, at most batch_size series,
+        # sorted by length. With the pooling policies off (_load) each series is its own case
+        # and the package packs the cases into GPU batches. Shorter contexts are left-padded
+        # with NaN and get stand-in timestamps padded with int64 min, so the package cuts the
+        # padding off instead of reading it as missing values.
         histories, known, _ = samples_to_ciproto_inputs(samples)  # B x (1, T), B x (V, T + H)
-        out = [
-            self.model.forecast(x, horizon=H, future_covariates=k, **predict_kwargs)[0]  # (Q, H)
-            for x, k in zip(histories, known)
-        ]
+        long_model = getattr(self.model, "_long_model", None) is not None
+        context_len = self.model._model.config.context_len
+        groups: dict[tuple, list[int]] = {}
+        for i, (x, k) in enumerate(zip(histories, known)):
+            key = (0 if k is None else len(k), long_model and x.shape[-1] > context_len)
+            groups.setdefault(key, []).append(i)
+
+        pad_time = torch.iinfo(torch.int64).min
+        out: list[torch.Tensor | None] = [None] * len(samples)
+        for (V, _), members in groups.items():
+            members.sort(key=lambda i: histories[i].shape[-1])
+            for start in range(0, len(members), self.batch_size):
+                chunk = members[start : start + self.batch_size]
+                T = histories[chunk[-1]].shape[-1]  # longest in the chunk
+                x = torch.full((len(chunk), T), torch.nan)  # (B, T)
+                stamps = torch.full((len(chunk), T + H), pad_time, dtype=torch.int64)  # (B, T + H)
+                cov = torch.full((len(chunk), V, T + H), torch.nan) if V else None  # (B, V, T + H)
+                for row, i in enumerate(chunk):
+                    t = histories[i].shape[-1]
+                    x[row, T - t :] = histories[i][0]
+                    stamps[row, T - t :] = torch.arange(t + H)
+                    if V:
+                        cov[row, :, T - t :] = known[i][:, : t + H]
+                q = self.model.forecast(
+                    x, horizon=H, timestamps=stamps, future_covariates=cov,
+                    series_ids=[str(row) for row in range(len(chunk))], **predict_kwargs,
+                )  # (B, Q, H)
+                for row, i in enumerate(chunk):
+                    out[i] = q[row]
         quantiles = torch.stack(out).float().cpu().numpy()  # (B, Q, H)
         return select_quantiles(quantiles, self.native_quantile_levels, levels)
 

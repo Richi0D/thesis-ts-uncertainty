@@ -66,6 +66,8 @@ def plot_sample(
     if prediction is not None:
         forecast, bands = _forecast_frame(prediction, quantiles, coverages, variate, context_length, len(sample.target))
         df = df.join(forecast, on="t", how="left")
+    # NaN -> null: Vega-Lite leaves nulls out (gaps in lines, ignored by the axis), NaN breaks the scale
+    df = df.with_columns(pl.col(pl.Float32, pl.Float64).fill_nan(None))
 
     x = alt.X("t:Q", title="time step", scale=alt.Scale(domain=[0, len(y) - 1], nice=False))
     series = ["context", "target"] + (["forecast"] if prediction is not None else [])
@@ -215,9 +217,13 @@ def plot_forecasts(
     vals = [sample.context, sample.target] + [
         np.asarray(fc.quantiles[index]).ravel() for name, fc in forecasts.items() if name not in exclude_from_y
     ]
-    lo, hi = float(min(v.min() for v in vals)), float(max(v.max() for v in vals))
-    margin = pad * (hi - lo)
-    y_domain = (lo - margin, hi + margin)
+    finite = np.concatenate([v[np.isfinite(v)] for v in vals])  # missing values don't count
+    if finite.size:
+        lo, hi = float(finite.min()), float(finite.max())
+        margin = pad * (hi - lo)
+        y_domain = (lo - margin, hi + margin) if hi > lo else (lo - 1.0, hi + 1.0)
+    else:
+        y_domain = None  # nothing finite to plot: let Altair choose the axis
 
     charts = []
     for name, fc in forecasts.items():
@@ -243,21 +249,30 @@ def plot_scores_per_sample(
     y_title: str = "MASE",
     forecast_start: float | None = None,
     log_y: bool = False,
+    y_domain: tuple[float, float] | None = None,
     title: str | None = None,
     width: int = 800,
     height: int = 300,
 ) -> alt.TopLevelMixin:
     """One line per model of its per-sample score, coloured by model.
 
+    Samples with the same x value (e.g. several series injected at the same shift point) are
+    averaged, so each line shows the mean score per x over all samples.
+
     Args:
         scores: one array of per-sample scores (B,) per model, in the order of model_names
             (e.g. scores_mase_per_sample from evaluate_models_on_samples).
         model_names: model names, e.g. list(models.keys()).
-        x: x value per sample (e.g. the shift points); defaults to the sample index.
+        x: x value per sample (B,) (e.g. the shift time step of each sample), may repeat;
+            defaults to the sample index.
         forecast_start: x value of the beginning of the horizon (in the units of x), marked
             with a vertical line like in plot_sample; None draws no line.
         log_y: logarithmic y axis (scores must be > 0).
+        y_domain: fixed (min, max) of the y axis; lines outside it are cut at the panel edge.
+            None fits the axis to the data. With log_y, min must be > 0.
     """
+    if y_domain is not None and (y_domain[0] >= y_domain[1] or (log_y and y_domain[0] <= 0)):
+        raise ValueError(f"invalid y_domain {y_domain}: need min < max (and min > 0 with log_y)")
     if len(scores) != len(model_names):
         raise ValueError(f"got {len(scores)} score arrays but {len(model_names)} model names")
     names = list(model_names)
@@ -268,7 +283,12 @@ def plot_scores_per_sample(
         if len(xs) != len(s):
             raise ValueError(f"x has {len(xs)} values but model {name!r} has {len(s)} scores")
         frames.append(pl.DataFrame({"x": xs, "score": s, "model": name}))
-    df = pl.concat(frames)
+    df = (
+        pl.concat(frames)
+        .group_by("model", "x", maintain_order=True)
+        .agg(pl.col("score").mean(), pl.len().alias("n"))  # mean over samples sharing an x
+        .sort("model", "x")
+    )
 
     color = alt.Color(
         "model:N",
@@ -279,13 +299,27 @@ def plot_scores_per_sample(
     hover = alt.selection_point(fields=["x"], nearest=True, on="pointerover", empty=False, clear="pointerout")
     base = alt.Chart(df).encode(
         x=alt.X("x:Q", title=x_title, scale=alt.Scale(nice=False)),
-        y=alt.Y("score:Q", title=y_title, scale=alt.Scale(type="log") if log_y else alt.Undefined),
+        y=alt.Y(
+            "score:Q",
+            title=y_title,
+            scale=alt.Scale(
+                type="log" if log_y else alt.Undefined,
+                domain=list(y_domain) if y_domain is not None else alt.Undefined,
+                nice=False if y_domain is not None else alt.Undefined,
+            ),
+        ),
         color=color,
     )
-    lines = base.mark_line(strokeWidth=2)
-    points = base.mark_point(filled=True, size=40).encode(
+    clip = y_domain is not None  # cut lines outside a fixed y_domain at the panel edge
+    lines = base.mark_line(strokeWidth=2, clip=clip)
+    points = base.mark_point(filled=True, size=40, clip=clip).encode(
         opacity=alt.condition(hover, alt.value(1), alt.value(0)),
-        tooltip=[alt.Tooltip("model:N"), alt.Tooltip("x:Q", title=x_title), alt.Tooltip("score:Q", format=".3f")],
+        tooltip=[
+            alt.Tooltip("model:N"),
+            alt.Tooltip("x:Q", title=x_title),
+            alt.Tooltip("score:Q", title=f"mean {y_title}", format=".3f"),
+            alt.Tooltip("n:Q", title="samples"),
+        ],
     ).add_params(hover)
     rule = alt.Chart(df).mark_rule(color=MUTED).encode(x="x:Q").transform_filter(hover)
     layers = [lines, points, rule]

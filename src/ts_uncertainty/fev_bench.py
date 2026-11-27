@@ -66,6 +66,7 @@ from ts_uncertainty.forecasting import STAT_MODELS, ForecastModel, QuantileForec
 from ts_uncertainty.metrics import seasonal_scale
 from ts_uncertainty.sample import Sample
 
+
 def _results_root() -> Path:
     """<repo>/results when the package runs from the repo (editable install), else ./results."""
     repo = Path(__file__).resolve().parents[2]
