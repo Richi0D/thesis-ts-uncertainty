@@ -148,6 +148,12 @@ class ForecastModel:
             covariate rows) of each sample; None = the whole context. Meant for the statistical
             models, whose fit time grows with the history (fev-bench uses 1000 for AutoTheta,
             AutoETS, AutoARIMA); the neural models already cut to their own maximum context.
+        context_len: TiRex-2 only: override the checkpoint config's maximum context length
+            (2048); longer contexts are cut to the last context_len steps. None keeps the config.
+        future_len: TiRex-2 only: override the checkpoint config's maximum prediction length
+            (320, longer horizons are truncated to it); must be a multiple of the patch size 32.
+            None keeps the config. Both are plain config values, no weights depend on them, so
+            the model runs as trained just with a longer window (outside the trained range).
     """
 
     def __init__(
@@ -161,6 +167,8 @@ class ForecastModel:
         n_jobs: int = -1,
         batch_size: int = 256,
         max_context: int | None = None,
+        context_len: int | None = None,
+        future_len: int | None = None,
     ) -> None:
         if name not in MODELS:
             raise ValueError(f"name must be one of {MODELS}, got {name!r}")
@@ -180,6 +188,12 @@ class ForecastModel:
             raise ValueError(f"max_context must be >= 1 or None, got {max_context}")
         if batch_size < 1:
             raise ValueError(f"batch_size must be >= 1, got {batch_size}")
+        if (context_len is not None or future_len is not None) and name != "tirex2":
+            raise ValueError(f"context_len / future_len are only supported for tirex2, got {name!r}")
+        if context_len is not None and context_len < 1:
+            raise ValueError(f"context_len must be >= 1 or None, got {context_len}")
+        if future_len is not None and (future_len < 32 or future_len % 32):
+            raise ValueError(f"future_len must be a positive multiple of the patch size 32, got {future_len}")
 
         self.name = name
         self.size = size if name == "timestral" else None
@@ -189,6 +203,8 @@ class ForecastModel:
         self.n_jobs = n_jobs
         self.batch_size = batch_size
         self.max_context = max_context
+        self.context_len = context_len
+        self.future_len = future_len
         self.checkpoint = checkpoint or {
             **dict.fromkeys(STAT_MODELS),
             "chronos2": "amazon/chronos-2",
@@ -240,7 +256,20 @@ class ForecastModel:
         if self.name == "tirex2":
             from tirex2 import load_model
 
-            return load_model(self.checkpoint, device=self.device)
+            model = load_model(self.checkpoint, device=self.device)
+            # same as editing context_len / future_len in model-config.yaml: TiRex2 only reads
+            # them in predict (padding / cutting / horizon cap), no parameter shapes depend on them
+            backbone = model.model  # TiRex2
+            if self.context_len is not None:
+                backbone.context_len = self.context_len
+            if self.future_len is not None:
+                if self.future_len % backbone.output_patch_size:
+                    raise ValueError(
+                        f"future_len must be a multiple of the patch size {backbone.output_patch_size}, "
+                        f"got {self.future_len}"
+                    )
+                backbone.future_len = self.future_len
+            return model
         if self.name == "timesfm3":
             from timesfm3 import ModelConfig, TimesFM3Evaluator
 

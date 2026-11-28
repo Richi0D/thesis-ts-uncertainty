@@ -59,7 +59,7 @@ class RealSampler:
         horizon: int,
         series: Sequence[int | str] | None = None,
         weight: str = "series",
-        normalize: str = "context",
+        normalize: str = "none",
         check_gaps: bool = True,
         season: timedelta | None = timedelta(days=1),
         season_col: str | None = None,

@@ -274,6 +274,111 @@ class TiRex2Model(TiRex2):
             return out, pred, feats[:, 0].unflatten(0, (B, V))[:, :Vt]
         return out
 
+    # --- forecasting (training and inference) -------------------------------------
+
+    def forecast(
+        self,
+        context: torch.Tensor,
+        past_covariates: torch.Tensor | None = None,
+        future_covariates: torch.Tensor | None = None,
+        prediction_length: int | None = None,
+        autoregressive: bool = False,
+        step: int | None = None,
+        feed_median: bool = True,
+        bound_quantiles: tuple[float, float] = (0.1, 0.9),
+        detach: bool = True,
+    ) -> torch.Tensor:
+        """Quantile forecast (B, Vt, Q, H), direct or autoregressive; differentiable (for training).
+
+        Shapes as in ``forward``. ``autoregressive=False``: one ``forward`` over the whole horizon.
+        ``autoregressive=True``: forecast ``step`` steps (default one patch P), append them to
+        the context and repeat until H steps are forecast; the result is the concatenation of
+        all steps. What is appended per step:
+
+            values   the median if ``feed_median``, else NaN (= missing)
+            mask     True for the appended steps, if the model has ``autoreg_mask=True``
+            bounds   the ``bound_quantiles`` levels, if the model has ``quantile_bounds=True``
+
+        Past covariates are NaN-padded over the appended steps. ``detach=True`` feeds the
+        predictions back as plain inputs (no backpropagation through earlier steps).
+        """
+        H = self.future_len if prediction_length is None else prediction_length
+        if not autoregressive:
+            return self(context, past_covariates, future_covariates, H)
+        step = self.output_patch_size if step is None else step
+        if not 1 <= step <= self.future_len:
+            raise ValueError(f"step must be in [1, {self.future_len}], got {step}.")
+        if H < 1:
+            raise ValueError(f"prediction_length must be >= 1, got {H}.")
+        i_med = self._quantile_index(0.5)
+        i_bounds = [self._quantile_index(b) for b in bound_quantiles]
+
+        B, Vt, T = context.shape
+        ctx = context  # (B, Vt, T_k), grows by the forecast steps
+        pc = past_covariates  # (B, Cp, T_k)
+        ar = torch.zeros(B, Vt, T, dtype=torch.bool, device=context.device)  # (B, Vt, T_k)
+        bnd = torch.full((B, Vt, 2, T), torch.nan, dtype=context.dtype, device=context.device)  # NaN = observed
+        outs = []
+        done = 0
+        while done < H:
+            h = min(step, H - done)
+            q = self(
+                ctx,
+                pc,
+                future_covariates,
+                h,
+                autoreg_mask=ar if self.use_autoreg_mask else None,
+                bounds=bnd if self.use_quantile_bounds else None,
+            )  # (B, Vt, Q, h)
+            outs.append(q)
+            done += h
+            if done == H:
+                break
+            fb = q.detach() if detach else q
+            values = fb[:, :, i_med] if feed_median else torch.full_like(fb[:, :, i_med], torch.nan)  # (B, Vt, h)
+            ctx = torch.cat([ctx, values], dim=-1)
+            ar = torch.cat([ar, torch.ones(B, Vt, h, dtype=torch.bool, device=ar.device)], dim=-1)
+            bnd = torch.cat([bnd, fb[:, :, i_bounds]], dim=-1)  # (B, Vt, 2, T_k + h)
+            if pc is not None:
+                pc = F.pad(pc, (0, h), value=torch.nan)
+        return torch.cat(outs, dim=-1)  # (B, Vt, Q, H)
+
+    @torch.no_grad()
+    def forecast_samples(
+        self, samples, batch_size: int = 64, covariates: tuple[str, ...] = (), **forecast_kwargs
+    ) -> torch.Tensor:
+        """Inference on Samples (e.g. the test set): quantiles (N, Vt, Q, H) on the CPU.
+
+        Batches the samples with ``dataloader.to_tensors`` (same covariates as in training)
+        and calls ``forecast(**forecast_kwargs)``, e.g. ``autoregressive=True``.
+        """
+        from ts_uncertainty.dataloader import to_tensors
+
+        was_training = self.training
+        self.eval()
+        device = next(self.parameters()).device
+        outs = []
+        for i in range(0, len(samples), batch_size):
+            batch = to_tensors(samples[i : i + batch_size], covariates)
+            fc = batch.get("future_covariates")
+            q = self.forecast(
+                batch["context"].to(device),
+                future_covariates=None if fc is None else fc.to(device),
+                prediction_length=batch["target"].shape[-1],
+                **forecast_kwargs,
+            )
+            outs.append(q.float().cpu())
+        self.train(was_training)
+        return torch.cat(outs)
+
+    def _quantile_index(self, level: float, tol: float = 1e-6) -> int:
+        """Index of quantile `level` in self.quantiles."""
+        dist = (self.quantiles - level).abs()
+        i = int(dist.argmin())
+        if dist[i] > tol:
+            raise ValueError(f"quantile {level} not in the model's quantiles {self.quantiles.tolist()}.")
+        return i
+
     def _forward_packed(self, batch: dict[str, Any]) -> torch.Tensor:
         """``TiRex2.forward`` with the extra input channels. batch["x"] (B*V, N) -> (B*V, Q, N).
 

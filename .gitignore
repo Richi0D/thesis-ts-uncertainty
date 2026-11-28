@@ -49,7 +49,7 @@ multirun/
 *.onnx
 data/*
 !data/.gitkeep
-models/*
+models/*.pth
 !models/.gitkeep
 
 # --- Secrets / local config ---

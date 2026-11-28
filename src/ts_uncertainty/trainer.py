@@ -43,8 +43,15 @@ class Trainer:
                  log_path:str,
                  device:torch.device | str | None=None,
                  status_bar:bool=True,
+                 forecast_kwargs:dict | None=None,
                  ):
-        
+        """
+        forecast_kwargs: None calls ``model(context, future_covariates=..., prediction_length=H)``;
+            a dict calls ``model.forecast(..., **forecast_kwargs)`` in training and validation, e.g.
+            ``{"autoregressive": True, "feed_median": False}`` (see ``TiRex2Model.forecast``).
+        """
+        self.forecast_kwargs = forecast_kwargs
+
         if device is None:
             device = 'cuda' if torch.cuda.is_available() else 'cpu'
         device = torch.device(device)
@@ -60,7 +67,13 @@ class Trainer:
         self.lr_from_finder = None
         self.history = {"train_loss": [], "val_loss": []}
         self.status_bar = status_bar
-    
+
+        # make sure the model / log directories exist (create them if not)
+        for name, path in (("model_path", self.model_path), ("log_path", self.log_path)):
+            if os.path.exists(path) and not os.path.isdir(path):
+                raise ValueError(f"{name} {path!r} exists but is not a directory")
+            os.makedirs(path, exist_ok=True)
+
         self.model_best_path = os.path.join(self.model_path, 'best_model.pth')
         self.model_last_path = os.path.join(self.model_path, 'last_model.pth')
         self.writer = TrainingLogger(log_dir=self.log_path)
@@ -91,18 +104,13 @@ class Trainer:
         batch_bar_train = tqdm(self.train_loader, total=length_train_loader,
                                leave=False, position=1, desc='Batches Train',
                                 disable=not self.status_bar)
-        for i, (x_batch, y_batch, pred_length_batch) in enumerate(batch_bar_train):
-            # put tensors on same device
-            x = x_batch.to(self.device)
-            y = y_batch.to(self.device)
-            pred_length = pred_length_batch[0].item()
-
+        for i, batch in enumerate(batch_bar_train):
             # zero gradients
             self.optimizer.zero_grad()
-            
+
             # Forward pass
-            outputs = self.model._forecast_tensor(x, prediction_length=pred_length)
-            loss = self.criterion(outputs, y)
+            out, y = self._forecast(batch)
+            loss = self.criterion(out, y)
  
             # Backward pass
             loss.backward()
@@ -116,13 +124,14 @@ class Trainer:
             train_loss += loss.item()
             
             # log train losses inside batches
-            if i%(int(length_train_loader/fraction_log_interval)) == 1: # use 1 to avoid division by 0
+            log_interval = max(1, length_train_loader // fraction_log_interval)  # >= 1 also for short epochs
+            if (i + 1) % log_interval == 0:
                 global_step = epoch_idx*length_train_loader+i
                 self.writer.log_batch_metrics(
                     epoch=epoch_idx,
                     batch=i,
                     global_step=global_step,
-                    metrics={'train_loss': train_loss / i}
+                    metrics={'train_loss': train_loss / (i + 1)}  # mean over the batches so far
                 )
         train_loss /= length_train_loader
         
@@ -138,25 +147,32 @@ class Trainer:
             batch_bar_val = tqdm(self.val_loader, total=length_val_loader,
                                    leave=False, position=1, desc='Batches Val',
                                      disable=not self.status_bar)
-            for i, (x_batch, y_batch, pred_length_batch) in enumerate(batch_bar_val):
-                # put tensors on same device
-                x = x_batch.to(self.device)
-                y = y_batch.to(self.device)
-                pred_length = pred_length_batch[0].item()
-
-                outputs = self.model._forecast_tensor(x, prediction_length=pred_length)
-                loss = self.criterion(outputs, y)
+            for i, batch in enumerate(batch_bar_val):
+                out, y = self._forecast(batch)
+                loss = self.criterion(out, y)
 
                 batch_bar_val.set_postfix(val_loss=loss.item())
                 val_loss += loss.item()
             val_loss /= length_val_loader
 
         return train_loss, val_loss
-    
+
+    def _forecast(self, batch: dict) -> tuple[torch.Tensor, torch.Tensor]:
+        """(prediction, target) for one batch dict from ``make_dataloaders``, on self.device."""
+        y = batch["target"].to(self.device)  # (B, Vt, H)
+        context = batch["context"].to(self.device)  # (B, Vt, T)
+        fc = batch.get("future_covariates")
+        fc = None if fc is None else fc.to(self.device)  # (B, C, T + H)
+        if self.forecast_kwargs is None:
+            out = self.model(context, future_covariates=fc, prediction_length=y.shape[-1])
+        else:
+            out = self.model.forecast(context, future_covariates=fc, prediction_length=y.shape[-1],
+                                      **self.forecast_kwargs)
+        return out, y
+
     def train(self,
               train_dataloader,
               val_dataloader=None,
-              batch_size=32,
               num_epochs=100,
               use_clipping:bool=False,
               clipping_max_norm:float=1.0,
@@ -178,7 +194,6 @@ class Trainer:
 
         # save the model definition and hyperparameters to the start of the log file      
         hparams = {
-            'batch_size': batch_size,
             'num_epochs': num_epochs,
             'model_parameter_count': sum(p.numel() for p in self.model.parameters() if p.requires_grad),
             'criterion': self.criterion.__class__.__name__,
@@ -187,7 +202,8 @@ class Trainer:
             'scheduler': self.scheduler.__class__.__name__ if self.scheduler is not None else None,
             'scheduler_parameters': str(self.scheduler.state_dict()) if self.scheduler is not None else None,
             'clipping': use_clipping,
-            'clipping_max_norm': clipping_max_norm
+            'clipping_max_norm': clipping_max_norm,
+            'forecast_kwargs': str(self.forecast_kwargs),
         }
         self.writer.log_hyperparameters(hparams)
                                   

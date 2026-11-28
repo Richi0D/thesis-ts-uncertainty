@@ -104,7 +104,7 @@ def create_datasets(
 
         sources["chaotic"] = ChaoticGenerator(T, H, seed=seeds[2])
     if weights.get("real", 0) > 0:
-        sources["real"] = RealSampler(train_df, T, H, seed=seeds[3])
+        sources["real"] = RealSampler(train_df, T, H, seed=seeds[3], normalize="none")
 
     names = list(sources)
     probs = np.array([weights[n] for n in names]) / sum(weights[n] for n in names)
@@ -120,8 +120,8 @@ def create_datasets(
     val_seed, test_seed = np.random.SeedSequence(seeds[5]).generate_state(2)
     return {
         "train": train,
-        "val": _draw_real(RealSampler(val_df, T, H, seed=int(val_seed)), n_val, val_injector),
-        "test": _draw_real(RealSampler(test_df, T, H, seed=int(test_seed)), n_test, test_injector),
+        "val": _draw_real(RealSampler(val_df, T, H, seed=int(val_seed), normalize="none"), n_val, val_injector),
+        "test": _draw_real(RealSampler(test_df, T, H, seed=int(test_seed), normalize="none"), n_test, test_injector),
     }
 
 

@@ -130,7 +130,7 @@ class Injector:
         shift_scale_range: tuple[float, float] = (2.0, 4.0),
         shift_recurring_prob: float = 0.0,
         shift_duration_range: tuple[float, float] = (0.1, 0.25),
-        relative: bool = False,
+        relative: bool = True,
         seed: int | None = None,
     ):
         if shift_covariate is True:

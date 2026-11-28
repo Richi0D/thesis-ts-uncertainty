@@ -46,7 +46,8 @@ def plot_sample(
     Args:
         prediction: numpy array or torch tensor. With quantiles, a quantile forecast of
             shape (V, Q, H) or (Q, H); without, a point forecast of shape (V, H) or (H,).
-            H may be shorter than the sample's horizon.
+            H may differ from the sample's horizon: a longer forecast extends the x-axis
+            past the known target values.
         quantiles: the Q quantile levels of prediction (must contain 0.5), or None for a
             point forecast.
         coverages: central-interval coverages to shade, e.g. (0.5, 0.8); 0.8 = band q0.1–q0.9. Each c needs
@@ -64,12 +65,18 @@ def plot_sample(
 
     bands = []
     if prediction is not None:
-        forecast, bands = _forecast_frame(prediction, quantiles, coverages, variate, context_length, len(sample.target))
-        df = df.join(forecast, on="t", how="left")
+        forecast, bands = _forecast_frame(prediction, quantiles, coverages, variate, context_length)
+        # full join: a forecast longer than the sample's horizon extends past the known values
+        df = (
+            df.join(forecast, on="t", how="full", coalesce=True)
+            .with_columns(pl.col("segment").fill_null("target"), pl.col("spike").fill_null(False))
+            .sort("t")
+        )
     # NaN -> null: Vega-Lite leaves nulls out (gaps in lines, ignored by the axis), NaN breaks the scale
     df = df.with_columns(pl.col(pl.Float32, pl.Float64).fill_nan(None))
 
-    x = alt.X("t:Q", title="time step", scale=alt.Scale(domain=[0, len(y) - 1], nice=False))
+    x_max = df["t"].max()  # past len(y) - 1 when the forecast is longer than the target
+    x = alt.X("t:Q", title="time step", scale=alt.Scale(domain=[0, x_max], nice=False))
     series = ["context", "target"] + (["forecast"] if prediction is not None else [])
     series += ["spike"] if len(sample.spike_idx) else []
     color = alt.Color(
@@ -347,7 +354,6 @@ def _forecast_frame(
     coverages: Sequence[float] | None,
     variate: int,
     context_length: int,
-    horizon: int,
 ) -> tuple[pl.DataFrame, list[int]]:
     """Wide frame with t, median, lo{c}, hi{c} per band coverage c (in %), and the coverages widest first."""
     if hasattr(prediction, "detach"):  # torch tensor, without importing torch here
@@ -369,8 +375,6 @@ def _forecast_frame(
     q = np.asarray(quantiles, dtype=np.float64)  # (Q,)
     if len(q) != prediction.shape[0]:
         raise ValueError(f"got {len(q)} quantile levels but prediction has {prediction.shape[0]} quantiles")
-    if prediction.shape[1] > horizon:
-        raise ValueError(f"prediction horizon {prediction.shape[1]} exceeds the sample's horizon {horizon}")
 
     def index(level: float) -> int | None:
         hits = np.flatnonzero(np.isclose(q, level))
