@@ -12,6 +12,7 @@ straight into the metrics and `plot_sample`.
     plot_sample(s, prediction=fc.quantiles[0], quantiles=fc.quantile_levels)
 """
 
+import functools
 import os
 import sys
 from collections.abc import Sequence
@@ -251,14 +252,26 @@ class ForecastModel:
             model = ci.load_model(self.checkpoint, device=self.device)
             # Its tta.json clamps forecasts at 0 when the context is non-negative and rounds
             # them when it is integer-valued; turn both off like make_positive for TimesFM-3.
-            model._tta = {**model._tta, "clip_nonnegative": 0, "integer_round": 0}
             # Batched calls go through the `series_ids` cohort path; turn off its policies that
             # pool series (chunk_joint, joint_neighbours, static_groups), so every series is
             # forecast on its own. calendar_covariates needs real timestamps, which we don't pass.
-            model._tta = {
-                **model._tta, "chunk_joint": 0, "joint_neighbours": 0, "static_groups": 0,
-                "calendar_covariates": 0,
+            overrides = {
+                "clip_nonnegative": 0, "integer_round": 0,
+                "chunk_joint": 0, "joint_neighbours": 0, "static_groups": 0, "calendar_covariates": 0,
             }
+            model._tta = {**model._tta, **overrides}
+            # Contexts longer than its context_len switch to a separately loaded long-context
+            # model that reads tta.json again, so it needs the same overrides.
+            if model._long_model is not None:
+                load_long = model._long_model
+
+                @functools.cache
+                def long_model():
+                    long = load_long()
+                    long._tta = {**long._tta, **overrides}
+                    return long
+
+                model._long_model = long_model
             return model
         from timestral import TimestralForecaster
 

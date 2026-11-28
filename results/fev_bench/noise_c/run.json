@@ -1,0 +1,91 @@
+{
+  "settings": {
+    "run_name": "noise_c",
+    "modify": {
+      "source": "Injector",
+      "objects": [
+        {
+          "type": "Injector",
+          "noise": true,
+          "spikes": false,
+          "shift": false,
+          "shift_covariate": [],
+          "spike_covariate": false,
+          "noise_std_range": [
+            0.05,
+            0.3
+          ],
+          "noise_region": "context",
+          "spike_prob": 0.01,
+          "spike_magnitude_range": [
+            2.0,
+            5.0
+          ],
+          "spike_region": "both",
+          "spike_period": null,
+          "shift_types": [
+            "level",
+            "trend",
+            "noise",
+            "amplitude"
+          ],
+          "shift_position_range": [
+            0.5,
+            1.0
+          ],
+          "shift_region": "any",
+          "shift_level_range": [
+            1.0,
+            3.0
+          ],
+          "shift_slope_range": [
+            0.01,
+            0.05
+          ],
+          "shift_scale_range": [
+            2.0,
+            4.0
+          ],
+          "shift_recurring_prob": 0.0,
+          "shift_duration_range": [
+            0.1,
+            0.25
+          ],
+          "relative": true,
+          "seed": 42
+        }
+      ]
+    },
+    "context_length": 16384,
+    "covariates": false,
+    "windows": null,
+    "scale_from": "clean",
+    "fill_missing": null,
+    "chunk_size": 1024,
+    "forecast_kwargs": {}
+  },
+  "models": {
+    "AutoTheta": {
+      "name": "autotheta",
+      "max_context": 1000
+    },
+    "Chronos-2": {
+      "name": "chronos2"
+    },
+    "TiRex-2": {
+      "name": "tirex2"
+    },
+    "TimesFM-3": {
+      "name": "timesfm3"
+    },
+    "Timestral (209M)": {
+      "name": "timestral",
+      "size": "209M"
+    },
+    "ci-proto": {
+      "name": "ciproto"
+    }
+  },
+  "created": "2026-11-28T09:26:32",
+  "fev_version": "0.10.0"
+}

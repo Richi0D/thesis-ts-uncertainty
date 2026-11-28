@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "us_consumption_1Y",
+    "horizon": 5,
+    "num_windows": 10,
+    "initial_cutoff": -50,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "us_consumption_1Y",
+    "test_error": 5.2725393252314685,
+    "training_time_s": null,
+    "inference_time_s": 11.887808426996344,
+    "num_forecasts": 310,
+    "dataset_fingerprint": "34316f35c64781aa",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 5.2725393252314685,
+    "MASE": 5.837715511549781,
+    "WAPE": 0.11271743647203347,
+    "WQL": 0.101314569717732,
+    "run": "noise_h",
+    "variant": null,
+    "context_length": 16384,
+    "covariates": false
+  }
+]
