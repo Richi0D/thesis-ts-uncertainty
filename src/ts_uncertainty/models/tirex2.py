@@ -28,6 +28,7 @@ Customising:
 """
 
 from pathlib import Path
+from collections.abc import Iterator
 from typing import Any
 
 import torch
@@ -287,6 +288,7 @@ class TiRex2Model(TiRex2):
         feed_median: bool = True,
         bound_quantiles: tuple[float, float] = (0.1, 0.9),
         detach: bool = True,
+        pad_context: bool = True,
     ) -> torch.Tensor:
         """Quantile forecast (B, Vt, Q, H), direct or autoregressive; differentiable (for training).
 
@@ -301,10 +303,36 @@ class TiRex2Model(TiRex2):
 
         Past covariates are NaN-padded over the appended steps. ``detach=True`` feeds the
         predictions back as plain inputs (no backpropagation through earlier steps).
+        ``pad_context`` as in ``forward``: False skips the NaN left-padding to ``context_len``,
+        so every step runs on T + future_len steps instead of context_len + future_len.
         """
         H = self.future_len if prediction_length is None else prediction_length
         if not autoregressive:
-            return self(context, past_covariates, future_covariates, H)
+            return self(context, past_covariates, future_covariates, H, pad_context=pad_context)
+        steps = self.rollout(
+            context, past_covariates, future_covariates, H, step, feed_median, bound_quantiles, detach, pad_context
+        )
+        return torch.cat([q for q, _, _ in steps], dim=-1)  # (B, Vt, Q, H)
+
+    def rollout(
+        self,
+        context: torch.Tensor,
+        past_covariates: torch.Tensor | None = None,
+        future_covariates: torch.Tensor | None = None,
+        prediction_length: int | None = None,
+        step: int | None = None,
+        feed_median: bool = True,
+        bound_quantiles: tuple[float, float] = (0.1, 0.9),
+        detach: bool = True,
+        pad_context: bool = True,
+    ) -> Iterator[tuple[torch.Tensor, int, int]]:
+        """The autoregressive loop of ``forecast``, one step at a time: yields (q, start, end) with
+        q (B, Vt, Q, end - start) the quantiles of horizon steps [start, end).
+
+        With ``detach=True`` the steps are independent graphs, so a training loop can call
+        ``backward`` on each step's loss right away (memory of one step instead of all).
+        """
+        H = self.future_len if prediction_length is None else prediction_length
         step = self.output_patch_size if step is None else step
         if not 1 <= step <= self.future_len:
             raise ValueError(f"step must be in [1, {self.future_len}], got {step}.")
@@ -318,7 +346,6 @@ class TiRex2Model(TiRex2):
         pc = past_covariates  # (B, Cp, T_k)
         ar = torch.zeros(B, Vt, T, dtype=torch.bool, device=context.device)  # (B, Vt, T_k)
         bnd = torch.full((B, Vt, 2, T), torch.nan, dtype=context.dtype, device=context.device)  # NaN = observed
-        outs = []
         done = 0
         while done < H:
             h = min(step, H - done)
@@ -329,8 +356,9 @@ class TiRex2Model(TiRex2):
                 h,
                 autoreg_mask=ar if self.use_autoreg_mask else None,
                 bounds=bnd if self.use_quantile_bounds else None,
+                pad_context=pad_context,
             )  # (B, Vt, Q, h)
-            outs.append(q)
+            yield q, done, done + h
             done += h
             if done == H:
                 break
@@ -341,7 +369,6 @@ class TiRex2Model(TiRex2):
             bnd = torch.cat([bnd, fb[:, :, i_bounds]], dim=-1)  # (B, Vt, 2, T_k + h)
             if pc is not None:
                 pc = F.pad(pc, (0, h), value=torch.nan)
-        return torch.cat(outs, dim=-1)  # (B, Vt, Q, H)
 
     @torch.no_grad()
     def forecast_samples(

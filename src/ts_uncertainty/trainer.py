@@ -108,20 +108,16 @@ class Trainer:
             # zero gradients
             self.optimizer.zero_grad()
 
-            # Forward pass
-            out, y = self._forecast(batch)
-            loss = self.criterion(out, y)
- 
-            # Backward pass
-            loss.backward()
+            # Forward + backward pass
+            loss = self._forward_backward(batch)
 
             if use_clipping:
                 # gradient clipping
                 torch.nn.utils.clip_grad_norm_(self.model.parameters(), clipping_max_norm)
             self.optimizer.step()
 
-            batch_bar_train.set_postfix(train_loss=loss.item())
-            train_loss += loss.item()
+            batch_bar_train.set_postfix(train_loss=loss)
+            train_loss += loss
             
             # log train losses inside batches
             log_interval = max(1, length_train_loader // fraction_log_interval)  # >= 1 also for short epochs
@@ -156,6 +152,34 @@ class Trainer:
             val_loss /= length_val_loader
 
         return train_loss, val_loss
+
+    def _forward_backward(self, batch: dict) -> float:
+        """Loss of one training batch, with gradients accumulated in the model; returns the loss.
+
+        Autoregressive with detach (the default): one backward per rollout step, so only one
+        step's graph is in memory. Each step's loss is weighted by its share of the valid
+        target values, so loss and gradients equal one backward over the whole horizon.
+        """
+        kw = self.forecast_kwargs or {}
+        if not (kw.get("autoregressive", False) and kw.get("detach", True)):
+            out, y = self._forecast(batch)
+            loss = self.criterion(out, y)
+            loss.backward()
+            return loss.item()
+
+        y = batch["target"].to(self.device)  # (B, Vt, H)
+        fc = batch.get("future_covariates")
+        fc = None if fc is None else fc.to(self.device)
+        n_valid = (~torch.isnan(y)).sum().clamp_min(1)
+        rollout_kw = {k: v for k, v in kw.items() if k != "autoregressive"}
+        total = 0.0
+        for q, start, end in self.model.rollout(batch["context"].to(self.device), future_covariates=fc,
+                                                prediction_length=y.shape[-1], **rollout_kw):
+            y_k = y[..., start:end]
+            loss_k = self.criterion(q, y_k) * ((~torch.isnan(y_k)).sum() / n_valid)
+            loss_k.backward()
+            total += loss_k.item()
+        return total
 
     def _forecast(self, batch: dict) -> tuple[torch.Tensor, torch.Tensor]:
         """(prediction, target) for one batch dict from ``make_dataloaders``, on self.device."""
