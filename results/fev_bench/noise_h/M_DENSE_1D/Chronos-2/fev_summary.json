@@ -43,7 +43,7 @@
     "task_name": "M_DENSE_1D",
     "test_error": 0.7393702103734714,
     "training_time_s": null,
-    "inference_time_s": 0.7145134689926635,
+    "inference_time_s": 0.6555494129997896,
     "num_forecasts": 300,
     "dataset_fingerprint": "f18fd4e8b2a34059",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.08409432678918374,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

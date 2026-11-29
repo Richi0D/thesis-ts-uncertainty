@@ -43,7 +43,7 @@
     "task_name": "hospital_admissions_1D",
     "test_error": 0.5632480002801519,
     "training_time_s": null,
-    "inference_time_s": 0.996051633002935,
+    "inference_time_s": 1.0260427430011987,
     "num_forecasts": 160,
     "dataset_fingerprint": "3f0a46c7e6210f5f",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.41527063997255154,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

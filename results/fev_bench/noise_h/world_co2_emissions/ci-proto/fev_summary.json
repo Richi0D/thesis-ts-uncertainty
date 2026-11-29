@@ -43,7 +43,7 @@
     "task_name": "world_co2_emissions",
     "test_error": 2.8124949300879463,
     "training_time_s": null,
-    "inference_time_s": 1.0248418060000404,
+    "inference_time_s": 0.9802932729980967,
     "num_forecasts": 1719,
     "dataset_fingerprint": "0604d178ae264900",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.07332384763459016,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

@@ -43,7 +43,7 @@
     "task_name": "hierarchical_sales_1D",
     "test_error": 0.5571326459650221,
     "training_time_s": null,
-    "inference_time_s": 9.288478467009554,
+    "inference_time_s": 4.91105546900144,
     "num_forecasts": 1180,
     "dataset_fingerprint": "569b9f333dc43810",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.570800534149283,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

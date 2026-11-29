@@ -43,7 +43,7 @@
     "task_name": "world_tourism",
     "test_error": 2.9471899212771633,
     "training_time_s": null,
-    "inference_time_s": 0.2183433110039914,
+    "inference_time_s": 0.21922804200039536,
     "num_forecasts": 356,
     "dataset_fingerprint": "893ed5f68fefe071",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.08036112428542083,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

@@ -46,20 +46,20 @@
       "longitude"
     ],
     "task_name": "restaurant",
-    "test_error": 0.6778186370060126,
+    "test_error": 0.6778189551864542,
     "training_time_s": null,
-    "inference_time_s": 5.664705371003947,
+    "inference_time_s": 5.593337533000522,
     "num_forecasts": 6502,
     "dataset_fingerprint": "eb8da1769444e614",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 0.6778186370060126,
-    "MASE": 0.8478475853435762,
-    "WAPE": 0.3559168146284655,
-    "WQL": 0.28017591190498325,
+    "SQL": 0.6778189551864542,
+    "MASE": 0.8478293670870032,
+    "WAPE": 0.3558992450952616,
+    "WQL": 0.28017197131014115,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

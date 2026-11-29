@@ -43,7 +43,7 @@
     "task_name": "uk_covid_utla_1W/cumulative",
     "test_error": 16.082566206488842,
     "training_time_s": null,
-    "inference_time_s": 2.442086566999933,
+    "inference_time_s": 2.269553739000912,
     "num_forecasts": 1070,
     "dataset_fingerprint": "4c07446a089a723d",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.15845574462628398,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

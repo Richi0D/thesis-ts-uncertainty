@@ -54,7 +54,7 @@
     "task_name": "favorita_stores_1M",
     "test_error": 2.0096873109493796,
     "training_time_s": null,
-    "inference_time_s": 1.935087219993875,
+    "inference_time_s": 1.8613340749998315,
     "num_forecasts": 3158,
     "dataset_fingerprint": "838e35b99c2032ca",
     "trained_on_this_dataset": false,
@@ -65,7 +65,7 @@
     "WQL": 0.15231330784682723,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

@@ -95,7 +95,7 @@
     "task_name": "fred_qd_2025/macro",
     "test_error": 4.709972859949875,
     "training_time_s": null,
-    "inference_time_s": 4.227989706003427,
+    "inference_time_s": 1.5373811239987845,
     "num_forecasts": 1020,
     "dataset_fingerprint": "d4ca154cc310644e",
     "trained_on_this_dataset": false,
@@ -106,7 +106,7 @@
     "WQL": 0.10020027788105548,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

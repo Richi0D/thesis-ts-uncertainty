@@ -49,20 +49,20 @@
       "type"
     ],
     "task_name": "favorita_transactions_1W",
-    "test_error": 1.5309928523904852,
+    "test_error": 1.5308904449018592,
     "training_time_s": null,
-    "inference_time_s": 0.48964580700157967,
+    "inference_time_s": 0.49033032700117474,
     "num_forecasts": 510,
     "dataset_fingerprint": "53825d45abbbebd4",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 1.5309928523904852,
-    "MASE": 1.9235299171636964,
-    "WAPE": 0.06721102406721484,
-    "WQL": 0.05538195562983748,
+    "SQL": 1.5308904449018592,
+    "MASE": 1.9234184761268096,
+    "WAPE": 0.06721134243986215,
+    "WQL": 0.055383888012822666,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

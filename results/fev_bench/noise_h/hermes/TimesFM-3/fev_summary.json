@@ -48,7 +48,7 @@
     "task_name": "hermes",
     "test_error": 0.6528311098687261,
     "training_time_s": null,
-    "inference_time_s": 17.837590893000197,
+    "inference_time_s": 17.048168618999625,
     "num_forecasts": 10000,
     "dataset_fingerprint": "003815c209114c79",
     "trained_on_this_dataset": false,
@@ -59,7 +59,7 @@
     "WQL": 0.002468084235979877,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

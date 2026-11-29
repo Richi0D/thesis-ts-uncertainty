@@ -53,7 +53,7 @@
     "task_name": "kdd_cup_2022_1D",
     "test_error": 0.7170514771311948,
     "training_time_s": null,
-    "inference_time_s": 2.3318661310004245,
+    "inference_time_s": 2.3649010529989027,
     "num_forecasts": 1340,
     "dataset_fingerprint": "4126635775d467d9",
     "trained_on_this_dataset": false,
@@ -64,7 +64,7 @@
     "WQL": 0.5631579154991045,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

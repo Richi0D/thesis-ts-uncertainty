@@ -58,7 +58,7 @@
     "task_name": "rohlik_orders_1D",
     "test_error": 1.4000733111493655,
     "training_time_s": null,
-    "inference_time_s": 7.124882912999965,
+    "inference_time_s": 7.88554160700005,
     "num_forecasts": 35,
     "dataset_fingerprint": "d4ccf61e0ac3ccdf",
     "trained_on_this_dataset": false,
@@ -69,7 +69,7 @@
     "WQL": 0.06145412129083021,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

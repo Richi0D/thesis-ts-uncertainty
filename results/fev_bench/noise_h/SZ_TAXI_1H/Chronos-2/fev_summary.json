@@ -43,7 +43,7 @@
     "task_name": "SZ_TAXI_1H",
     "test_error": 0.4737648181942078,
     "training_time_s": null,
-    "inference_time_s": 0.5850605580017145,
+    "inference_time_s": 0.5492621579996921,
     "num_forecasts": 312,
     "dataset_fingerprint": "a22b45b2f394c6d4",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.1592514660803459,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

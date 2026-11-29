@@ -43,20 +43,20 @@
       "subset"
     ],
     "task_name": "redset_5T",
-    "test_error": 1.053733740261451,
+    "test_error": 1.0171865161513887,
     "training_time_s": null,
-    "inference_time_s": 2.9927942239992262,
+    "inference_time_s": 2.263792872000522,
     "num_forecasts": 1180,
     "dataset_fingerprint": "706c03b5beda8537",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 1.053733740261451,
-    "MASE": 1.2467222420402486,
-    "WAPE": 0.4571679387640245,
-    "WQL": 0.3756490405799946,
+    "SQL": 1.0171865161513887,
+    "MASE": 1.2103563490704603,
+    "WAPE": 0.43692917208938564,
+    "WQL": 0.3555110249322142,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

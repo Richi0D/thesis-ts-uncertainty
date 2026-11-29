@@ -43,7 +43,7 @@
     "task_name": "world_life_expectancy",
     "test_error": 2.167461281550554,
     "training_time_s": null,
-    "inference_time_s": 12.405104965997452,
+    "inference_time_s": 12.700969840003381,
     "num_forecasts": 2370,
     "dataset_fingerprint": "34b64743f43fc2a0",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.016847707066721118,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

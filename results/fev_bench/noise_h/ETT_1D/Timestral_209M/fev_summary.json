@@ -51,7 +51,7 @@
     "task_name": "ETT_1D",
     "test_error": 1.1729361818553434,
     "training_time_s": null,
-    "inference_time_s": 1.7234316219983157,
+    "inference_time_s": 1.525150501999633,
     "num_forecasts": 280,
     "dataset_fingerprint": "09165729d889736c",
     "trained_on_this_dataset": false,
@@ -62,7 +62,7 @@
     "WQL": 0.28156558970930606,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

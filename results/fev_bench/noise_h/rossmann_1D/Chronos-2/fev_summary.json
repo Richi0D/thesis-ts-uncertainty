@@ -62,7 +62,7 @@
     "task_name": "rossmann_1D",
     "test_error": 0.5244079827069236,
     "training_time_s": null,
-    "inference_time_s": 18.847062448000088,
+    "inference_time_s": 12.834178694999991,
     "num_forecasts": 11150,
     "dataset_fingerprint": "83a79b0a9a999f56",
     "trained_on_this_dataset": false,
@@ -73,7 +73,7 @@
     "WQL": 0.1773497841911228,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

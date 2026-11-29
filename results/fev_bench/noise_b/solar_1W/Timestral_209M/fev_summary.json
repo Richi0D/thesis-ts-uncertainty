@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "solar_1W",
+    "horizon": 13,
+    "num_windows": 1,
+    "initial_cutoff": -13,
+    "window_step_size": 13,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "solar_1W",
+    "test_error": 1.0873964410297756,
+    "training_time_s": null,
+    "inference_time_s": 0.08428995500071323,
+    "num_forecasts": 137,
+    "dataset_fingerprint": "63a28ed11ce85dc9",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.0873964410297756,
+    "MASE": 1.462489960855719,
+    "WAPE": 0.24649641783011286,
+    "WQL": 0.18293713601340977,
+    "run": "noise_b",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

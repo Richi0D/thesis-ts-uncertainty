@@ -43,7 +43,7 @@
     "task_name": "ercot_1W",
     "test_error": 1.0711369608446062,
     "training_time_s": null,
-    "inference_time_s": 0.9830328800089774,
+    "inference_time_s": 1.0725612620026368,
     "num_forecasts": 160,
     "dataset_fingerprint": "5ac87e3ab310fdc5",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.05124969249078613,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

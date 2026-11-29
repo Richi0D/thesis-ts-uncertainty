@@ -43,7 +43,7 @@
     "task_name": "australian_tourism",
     "test_error": 0.7688669842196663,
     "training_time_s": null,
-    "inference_time_s": 0.11524623100194731,
+    "inference_time_s": 0.329830998001853,
     "num_forecasts": 178,
     "dataset_fingerprint": "7013fcb0b68de2bf",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.08445682615544489,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

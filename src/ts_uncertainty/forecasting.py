@@ -138,7 +138,16 @@ class ForecastModel:
             model's native levels, otherwise forecast raises a ValueError. None keeps the
             model's native levels (the statistical models then use DEFAULT_QUANTILE_LEVELS).
         device: torch device for the neural models, defaults to cuda if available.
-        checkpoint: override the Hugging Face repo id / local path of a neural model.
+        checkpoint: override the Hugging Face repo id / local path of a neural model. For
+            tirex2 it may also be a ``.pth`` state dict saved by ``Trainer`` (a trained
+            ``models.tirex2.TiRex2Model``), built with ``model_kwargs``; it forecasts via
+            ``TiRex2Model.forecast_samples`` (no postprocessing TTA of the released ``predict``).
+        model_kwargs: ``.pth`` TiRex-2 only: ``TiRex2Model.__init__`` arguments the checkpoint was
+            trained with, ``autoreg_mask`` / ``quantile_bounds`` (both default False); a mismatch
+            with the saved weights raises a ValueError.
+        forecast_kwargs: default keyword arguments of every ``forecast`` call (overridden by the
+            ones given to ``forecast``); for a ``.pth`` TiRex-2 those of ``TiRex2Model.forecast``,
+            e.g. ``{"autoregressive": True, "feed_median": True, "bound_quantiles": (0.1, 0.9)}``.
         season_length: season length of the statistical models (STAT_MODELS) for all samples;
             None uses each sample's own
             Sample.season_length (samples with different season lengths are fitted in groups).
@@ -169,6 +178,8 @@ class ForecastModel:
         max_context: int | None = None,
         context_len: int | None = None,
         future_len: int | None = None,
+        model_kwargs: dict | None = None,
+        forecast_kwargs: dict | None = None,
     ) -> None:
         if name not in MODELS:
             raise ValueError(f"name must be one of {MODELS}, got {name!r}")
@@ -205,6 +216,8 @@ class ForecastModel:
         self.max_context = max_context
         self.context_len = context_len
         self.future_len = future_len
+        self.model_kwargs = dict(model_kwargs or {})
+        self.forecast_kwargs = dict(forecast_kwargs or {})
         self.checkpoint = checkpoint or {
             **dict.fromkeys(STAT_MODELS),
             "chronos2": "amazon/chronos-2",
@@ -213,6 +226,14 @@ class ForecastModel:
             "timesfm3": "google/timesfm-3.0-pytorch",
             "ciproto": "ContinuousIntelligence/ci-proto",
         }[name]
+        self.trained = name == "tirex2" and str(self.checkpoint).endswith(".pth")
+        if self.trained and not Path(self.checkpoint).is_file():
+            raise ValueError(f"checkpoint file not found: {self.checkpoint}")
+        if self.model_kwargs and not self.trained:
+            raise ValueError("model_kwargs are only supported for tirex2 with a .pth checkpoint")
+        unknown = set(self.model_kwargs) - {"autoreg_mask", "quantile_bounds"}
+        if unknown:
+            raise ValueError(f"unknown model_kwargs {sorted(unknown)}; allowed: autoreg_mask, quantile_bounds")
         self.model = self._load()
 
     def __repr__(self) -> str:
@@ -225,7 +246,7 @@ class ForecastModel:
             return None
         return {
             "chronos2": lambda: self.model.model.chronos_config,
-            "tirex2": lambda: self.model.model.stack_config,
+            "tirex2": lambda: self._tirex2_backbone.stack_config,
             "timestral": lambda: self.model.config,
             "timesfm3": lambda: self.model.config,
             "ciproto": lambda: self.model.info,
@@ -239,7 +260,7 @@ class ForecastModel:
         if self.name == "chronos2":
             return tuple(self.model.quantiles)
         if self.name == "tirex2":
-            return tuple(round(float(q), 6) for q in self.model.model.quantiles)
+            return tuple(round(float(q), 6) for q in self._tirex2_backbone.quantiles)
         if self.name == "timesfm3":
             return tuple(round(float(q), 6) for q in self.model.config.quantiles)
         if self.name == "ciproto":
@@ -254,12 +275,15 @@ class ForecastModel:
 
             return Chronos2Pipeline.from_pretrained(self.checkpoint, device_map=self.device)
         if self.name == "tirex2":
-            from tirex2 import load_model
+            if self.trained:
+                model = backbone = self._load_trained_tirex2()
+            else:
+                from tirex2 import load_model
 
-            model = load_model(self.checkpoint, device=self.device)
+                model = load_model(self.checkpoint, device=self.device)
+                backbone = model.model  # TiRex2
             # same as editing context_len / future_len in model-config.yaml: TiRex2 only reads
             # them in predict (padding / cutting / horizon cap), no parameter shapes depend on them
-            backbone = model.model  # TiRex2
             if self.context_len is not None:
                 backbone.context_len = self.context_len
             if self.future_len is not None:
@@ -306,6 +330,27 @@ class ForecastModel:
 
         return TimestralForecaster.from_pretrained(self.checkpoint, device=self.device)
 
+    @property
+    def _tirex2_backbone(self):
+        """The TiRex2 network (a TiRex2Model itself for a .pth checkpoint)."""
+        return self.model if self.trained else self.model.model
+
+    def _load_trained_tirex2(self):
+        """TiRex2Model(**model_kwargs) with the weights of a Trainer .pth state dict."""
+        from ts_uncertainty.models.tirex2 import TiRex2Model, pretrained_config
+
+        state_dict = torch.load(self.checkpoint, map_location="cpu", weights_only=True)
+        model = TiRex2Model(pretrained_config(), device=self.device, **self.model_kwargs)
+        # input channels per patch: values, is-present (+1 autoreg_mask, +2 quantile_bounds)
+        saved = state_dict["input_patch_embedding.hidden_layer.weight"].shape[1] // model.input_patch_size
+        if saved != model.n_input_channels:
+            raise ValueError(
+                f"{self.checkpoint} has {saved} input channels, but model_kwargs={self.model_kwargs} give "
+                f"{model.n_input_channels} (2 + 1 for autoreg_mask + 2 for quantile_bounds)"
+            )
+        model.load_state_dict(state_dict, strict=True)
+        return model.eval()
+
     def forecast(
         self,
         samples: Sample | Sequence[Sample],
@@ -331,6 +376,7 @@ class ForecastModel:
         if len(horizons) != 1:
             raise ValueError(f"all samples need the same horizon, got {sorted(horizons)}")
         H = prediction_length or horizons.pop()
+        predict_kwargs = {**self.forecast_kwargs, **predict_kwargs}
         levels = self.quantile_levels or self.native_quantile_levels
 
         quantiles = {  # (B, Q, H) at `levels`
@@ -390,6 +436,11 @@ class ForecastModel:
         return select_quantiles(quantiles, self.native_quantile_levels, levels)
 
     def _forecast_tirex2(self, samples, H, levels, **predict_kwargs) -> np.ndarray:
+        if self.trained:  # TiRex2Model: kwargs of TiRex2Model.forecast, e.g. autoregressive
+            if H != len(samples[0].target):
+                samples = [replace(s, target=s.target[:H]) for s in samples]
+            out = self.model.forecast_samples(samples, batch_size=self.batch_size, **predict_kwargs)  # (B, 1, Q, H)
+            return select_quantiles(out[:, 0].numpy(), self.native_quantile_levels, levels)
         inputs, _ = samples_to_tirex2_inputs(samples)
         predict_kwargs.setdefault("batch_size", self.batch_size)
         out = self.model.forecast(inputs, prediction_length=H, output_type="numpy", **predict_kwargs)  # B x (1, Q, H)

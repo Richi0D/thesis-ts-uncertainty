@@ -46,20 +46,20 @@
       "country"
     ],
     "task_name": "hermes",
-    "test_error": 0.667195757205453,
+    "test_error": 0.6671998087604697,
     "training_time_s": null,
-    "inference_time_s": 7.4976212789988494,
+    "inference_time_s": 7.354560777999723,
     "num_forecasts": 10000,
     "dataset_fingerprint": "003815c209114c79",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 0.667195757205453,
-    "MASE": 0.852352461873401,
-    "WAPE": 0.003244564264773286,
-    "WQL": 0.0025398132942996577,
+    "SQL": 0.6671998087604697,
+    "MASE": 0.8523546862601487,
+    "WAPE": 0.003244489556466782,
+    "WQL": 0.0025397965987215584,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

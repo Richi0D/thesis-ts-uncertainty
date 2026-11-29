@@ -56,20 +56,20 @@
       "store_id"
     ],
     "task_name": "m5_1W",
-    "test_error": 0.8955208451371074,
+    "test_error": 0.8955236975359939,
     "training_time_s": null,
-    "inference_time_s": 26.96345800200652,
+    "inference_time_s": 26.49616514799527,
     "num_forecasts": 30490,
     "dataset_fingerprint": "bb4e7816349be551",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 0.8955208451371074,
-    "MASE": 1.132088666746041,
-    "WAPE": 0.4228587404553371,
-    "WQL": 0.33288266160528585,
+    "SQL": 0.8955236975359939,
+    "MASE": 1.1320881990865381,
+    "WAPE": 0.4228671684417584,
+    "WQL": 0.3328948307599265,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

@@ -43,7 +43,7 @@
     "task_name": "us_consumption_1Q",
     "test_error": 2.5013668098430477,
     "training_time_s": null,
-    "inference_time_s": 1.4292527019933914,
+    "inference_time_s": 0.7448845660001098,
     "num_forecasts": 310,
     "dataset_fingerprint": "05aa7957a46336f0",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.043085714929387245,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

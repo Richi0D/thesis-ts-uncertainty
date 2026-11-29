@@ -51,7 +51,7 @@
     "task_name": "favorita_transactions_1W",
     "test_error": 1.2188135512423377,
     "training_time_s": null,
-    "inference_time_s": 4.192932723002741,
+    "inference_time_s": 3.8746092089968442,
     "num_forecasts": 510,
     "dataset_fingerprint": "53825d45abbbebd4",
     "trained_on_this_dataset": false,
@@ -62,7 +62,7 @@
     "WQL": 0.048089801480903756,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

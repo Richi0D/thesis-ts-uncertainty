@@ -60,20 +60,20 @@
       "StoreType"
     ],
     "task_name": "rossmann_1D",
-    "test_error": 0.5344206338416992,
+    "test_error": 0.5344138505544611,
     "training_time_s": null,
-    "inference_time_s": 14.427853086000141,
+    "inference_time_s": 13.802332571997795,
     "num_forecasts": 11150,
     "dataset_fingerprint": "83a79b0a9a999f56",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 0.5344206338416992,
-    "MASE": 0.6584978194743805,
-    "WAPE": 0.22206694223105292,
-    "WQL": 0.1802712483114621,
+    "SQL": 0.5344138505544611,
+    "MASE": 0.6584981766893738,
+    "WAPE": 0.22206684313716818,
+    "WQL": 0.18026946390861665,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

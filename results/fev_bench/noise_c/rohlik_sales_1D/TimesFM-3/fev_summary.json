@@ -67,7 +67,7 @@
     "task_name": "rohlik_sales_1D",
     "test_error": 1.0481787514252594,
     "training_time_s": null,
-    "inference_time_s": 28.301392091998423,
+    "inference_time_s": 27.461170967997532,
     "num_forecasts": 4116,
     "dataset_fingerprint": "2c9ecdd477948cce",
     "trained_on_this_dataset": false,
@@ -78,7 +78,7 @@
     "WQL": 0.28585855397469156,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

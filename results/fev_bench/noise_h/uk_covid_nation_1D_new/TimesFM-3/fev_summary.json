@@ -53,7 +53,7 @@
     "task_name": "uk_covid_nation_1D/new",
     "test_error": 2.2190859649866974,
     "training_time_s": null,
-    "inference_time_s": 7.742749135999475,
+    "inference_time_s": 7.309648798996932,
     "num_forecasts": 240,
     "dataset_fingerprint": "49ed8b456f954821",
     "trained_on_this_dataset": false,
@@ -64,7 +64,7 @@
     "WQL": 0.44470653868571863,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

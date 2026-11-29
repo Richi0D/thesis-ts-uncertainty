@@ -59,7 +59,7 @@
     "task_name": "walmart",
     "test_error": 0.6783092373120064,
     "training_time_s": null,
-    "inference_time_s": 4.080124192005314,
+    "inference_time_s": 3.9573118009993777,
     "num_forecasts": 2936,
     "dataset_fingerprint": "5de0711be36aab0b",
     "trained_on_this_dataset": false,
@@ -70,7 +70,7 @@
     "WQL": 0.0802713128060985,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

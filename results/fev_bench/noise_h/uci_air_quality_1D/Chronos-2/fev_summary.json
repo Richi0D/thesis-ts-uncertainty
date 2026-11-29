@@ -52,7 +52,7 @@
     "task_name": "uci_air_quality_1D",
     "test_error": 1.13827516188897,
     "training_time_s": null,
-    "inference_time_s": 0.43008162600199284,
+    "inference_time_s": 0.5450590110003759,
     "num_forecasts": 44,
     "dataset_fingerprint": "b6e9003deabe1eba",
     "trained_on_this_dataset": false,
@@ -63,7 +63,7 @@
     "WQL": 0.23397825420008764,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

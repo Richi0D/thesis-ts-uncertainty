@@ -43,7 +43,7 @@
     "task_name": "solar_1D",
     "test_error": 0.613337381929648,
     "training_time_s": null,
-    "inference_time_s": 5.485743045006529,
+    "inference_time_s": 5.024899676000132,
     "num_forecasts": 1370,
     "dataset_fingerprint": "ae293fab54bb1beb",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.1917409734066371,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

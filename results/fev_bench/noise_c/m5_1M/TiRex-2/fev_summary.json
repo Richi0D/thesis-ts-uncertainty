@@ -58,7 +58,7 @@
     "task_name": "m5_1M",
     "test_error": 0.9779652062495141,
     "training_time_s": null,
-    "inference_time_s": 48.60964914802753,
+    "inference_time_s": 48.520178624994514,
     "num_forecasts": 29364,
     "dataset_fingerprint": "4dcc997759fda726",
     "trained_on_this_dataset": false,
@@ -69,7 +69,7 @@
     "WQL": 0.3376312914717992,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

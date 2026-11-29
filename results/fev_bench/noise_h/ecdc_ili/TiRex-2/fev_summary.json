@@ -43,7 +43,7 @@
     "task_name": "ecdc_ili",
     "test_error": 2.3840353415506246,
     "training_time_s": null,
-    "inference_time_s": 0.7182436769944616,
+    "inference_time_s": 0.7012342349971732,
     "num_forecasts": 240,
     "dataset_fingerprint": "6c8b131f985e4218",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.35800875343460553,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

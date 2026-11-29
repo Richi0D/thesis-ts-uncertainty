@@ -57,20 +57,20 @@
       "Type"
     ],
     "task_name": "walmart",
-    "test_error": 0.6897946729485348,
+    "test_error": 0.6897863151530008,
     "training_time_s": null,
-    "inference_time_s": 1.727769105011248,
+    "inference_time_s": 1.7193493249997118,
     "num_forecasts": 2936,
     "dataset_fingerprint": "5de0711be36aab0b",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 0.6897946729485348,
-    "MASE": 0.8662115103993405,
-    "WAPE": 0.10296390175248205,
-    "WQL": 0.08278057075999773,
+    "SQL": 0.6897863151530008,
+    "MASE": 0.8661941290769408,
+    "WAPE": 0.10296097060348379,
+    "WQL": 0.08277911223018944,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

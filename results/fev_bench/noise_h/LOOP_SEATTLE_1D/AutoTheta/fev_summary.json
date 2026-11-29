@@ -43,7 +43,7 @@
     "task_name": "LOOP_SEATTLE_1D",
     "test_error": 0.8836433859725634,
     "training_time_s": null,
-    "inference_time_s": 20.73137842300639,
+    "inference_time_s": 22.08318796599815,
     "num_forecasts": 3230,
     "dataset_fingerprint": "d46589b2c9e45a4d",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.033605120328621,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

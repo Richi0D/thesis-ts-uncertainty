@@ -48,7 +48,7 @@
     "task_name": "restaurant",
     "test_error": 0.6854240238772038,
     "training_time_s": null,
-    "inference_time_s": 51.94979478300229,
+    "inference_time_s": 37.35754945700501,
     "num_forecasts": 6502,
     "dataset_fingerprint": "eb8da1769444e614",
     "trained_on_this_dataset": false,
@@ -59,7 +59,7 @@
     "WQL": 0.2836313506546428,
     "run": "noise_c",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

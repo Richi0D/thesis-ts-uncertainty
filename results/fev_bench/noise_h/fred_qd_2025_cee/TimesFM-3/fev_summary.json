@@ -52,7 +52,7 @@
     "task_name": "fred_qd_2025/cee",
     "test_error": 5.62583566819836,
     "training_time_s": null,
-    "inference_time_s": 7.322811988004105,
+    "inference_time_s": 7.234708212998157,
     "num_forecasts": 60,
     "dataset_fingerprint": "d4ca154cc310644e",
     "trained_on_this_dataset": false,
@@ -63,7 +63,7 @@
     "WQL": 0.15533535497980117,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

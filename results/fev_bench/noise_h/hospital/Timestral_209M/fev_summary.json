@@ -43,7 +43,7 @@
     "task_name": "hospital",
     "test_error": 0.6902032887844467,
     "training_time_s": null,
-    "inference_time_s": 10.476454444004048,
+    "inference_time_s": 1.2997000759969524,
     "num_forecasts": 3068,
     "dataset_fingerprint": "fa8f208d01d9a008",
     "trained_on_this_dataset": false,
@@ -54,7 +54,7 @@
     "WQL": 0.07268708824862392,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

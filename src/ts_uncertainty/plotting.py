@@ -34,6 +34,8 @@ def plot_sample(
     coverages: Sequence[float] | None = None,
     variate: int = 0,
     y_domain: tuple[float, float] | None = None,
+    x_range: tuple[int | None, int | None] | None = None,
+    zoom: bool | alt.Parameter = False,
 ) -> alt.VConcatChart | alt.LayerChart:
     """Plot context, forecast target, spikes, forecast start and shift point of one sample.
 
@@ -55,6 +57,13 @@ def plot_sample(
         variate: which variate of a (V, Q, H) or (V, H) prediction to plot.
         y_domain: fixed (min, max) of the main panel's value axis, e.g. to give several
             charts the same scale; None fits it to the data. Covariate panels keep their own.
+        x_range: (start, end) time steps to show, both inclusive; None for an end means the
+            start / end of the series. E.g. (len(sample.context), None) shows only the horizon,
+            (len(sample.context) - 100, None) also the last 100 context steps. Without
+            y_domain the value axis fits the visible window. None shows everything.
+        zoom: True makes the chart pannable (drag) and zoomable (scroll wheel), double-click
+            resets. An alt.selection_interval(bind="scales") passed here is used instead, so
+            charts given the same one zoom together (see plot_forecasts).
     """
     context_length = len(sample.context)
     y = np.concatenate([sample.context, sample.target])
@@ -75,8 +84,9 @@ def plot_sample(
     # NaN -> null: Vega-Lite leaves nulls out (gaps in lines, ignored by the axis), NaN breaks the scale
     df = df.with_columns(pl.col(pl.Float32, pl.Float64).fill_nan(None))
 
-    x_max = df["t"].max()  # past len(y) - 1 when the forecast is longer than the target
-    x = alt.X("t:Q", title="time step", scale=alt.Scale(domain=[0, x_max], nice=False))
+    x_min, x_max = _resolve_x_range(x_range, df["t"].max())  # max past len(y) - 1 if the forecast is longer
+    df = df.filter(pl.col("t").is_between(x_min, x_max))
+    x = alt.X("t:Q", title="time step", scale=alt.Scale(domain=[x_min, x_max], nice=False, zero=False))
     series = ["context", "target"] + (["forecast"] if prediction is not None else [])
     series += ["spike"] if len(sample.spike_idx) else []
     color = alt.Color(
@@ -88,13 +98,19 @@ def plot_sample(
     base = alt.Chart(df).encode(x=x)
     # one y scale for every layer of the main panel: with a fixed y_domain, layers without it
     # (e.g. wide forecast bands) would otherwise widen the shared axis again
-    y_scale = alt.Scale(domain=list(y_domain), nice=False) if y_domain else alt.Undefined
+    # zero=False keeps a zoomed / windowed axis from being stretched to include 0
+    fit_window = x_range is not None or zoom is not False
+    y_scale = (
+        alt.Scale(domain=list(y_domain), nice=False, zero=False)
+        if y_domain
+        else (alt.Scale(zero=False) if fit_window else alt.Undefined)
+    )
 
     def y_enc(field: str, **kwargs) -> alt.Y:
         return alt.Y(f"{field}:Q", scale=y_scale, **kwargs)
 
-    # clip: marks outside a fixed y_domain are cut at the panel edge instead of spilling out
-    clip = y_domain is not None
+    # clip: marks outside a fixed y_domain (or zoomed out of view) are cut at the panel edge instead of spilling out
+    clip = y_domain is not None or zoom is not False
     lines = base.mark_line(strokeWidth=2, strokeCap="round", strokeJoin="round", clip=clip).encode(
         y=y_enc("value", title="value"), color=color
     )
@@ -123,6 +139,10 @@ def plot_sample(
                 alt.Tooltip(f"hi{c}:Q", title=f"q{(100 + c) / 200:g}", format=".3f"),
             ]
     hit_targets = base.mark_point(size=400, opacity=0, clip=clip).encode(y=y_enc("value"), tooltip=tooltip).add_params(hover)
+    if zoom is True:
+        zoom = alt.selection_interval(bind="scales")
+    if zoom is not False:
+        hit_targets = hit_targets.add_params(zoom)
     crosshair = base.mark_rule(color=MUTED, strokeWidth=1).encode(opacity=alt.condition(hover, alt.value(1), alt.value(0)))
     hover_dot = (
         base.mark_point(filled=True, size=80, stroke=SURFACE, strokeWidth=2, opacity=1, clip=clip)
@@ -135,18 +155,25 @@ def plot_sample(
         events.append({"t": start - 0.5, "label": f"shift: {sample.shift_type}", "color": TEXT_PRIMARY})
         if end < len(y):
             events.append({"t": end - 0.5, "label": "shift end", "color": TEXT_PRIMARY})
-    # stack labels so neighbouring events don't collide
-    events_df = pl.DataFrame(events).with_columns(y=4 + 14 * pl.int_range(pl.len()))
-    event_rules = (
-        alt.Chart(events_df)
-        .mark_rule(strokeWidth=1.5)
-        .encode(x="t:Q", color=alt.Color("color:N", scale=None), tooltip=[alt.Tooltip("label:N", title="event")])
+    # only events inside the shown window; stack labels so neighbouring events don't collide
+    events_df = (
+        pl.DataFrame(events)
+        .filter(pl.col("t").is_between(x_min, x_max))
+        .with_columns(y=4 + 14 * pl.int_range(pl.len()))
     )
-    event_labels = (
-        alt.Chart(events_df)
-        .mark_text(align="left", baseline="top", dx=4, fontSize=11)
-        .encode(x="t:Q", y=alt.Y("y:Q", scale=None), text="label:N", color=alt.Color("color:N", scale=None))
-    )
+    event_rules, event_labels = [], []
+    if len(events_df):
+        # clip: with zoom, events panned out of view are cut at the panel edge
+        event_rules = [
+            alt.Chart(events_df)
+            .mark_rule(strokeWidth=1.5, clip=True)
+            .encode(x="t:Q", color=alt.Color("color:N", scale=None), tooltip=[alt.Tooltip("label:N", title="event")])
+        ]
+        event_labels = [
+            alt.Chart(events_df)
+            .mark_text(align="left", baseline="top", dx=4, fontSize=11, clip=True)
+            .encode(x="t:Q", y=alt.Y("y:Q", scale=None), text="label:N", color=alt.Color("color:N", scale=None))
+        ]
 
     subtitle = []
     if sample.info.get("system"):
@@ -183,12 +210,15 @@ def plot_sample(
     # spikes below the line so the line runs into the dot instead of stopping at its ring;
     # bands below the series, median above the target so it stays visible where they overlap
     main = alt.layer(
-        event_rules, *band_layers, spikes, lines, *median_line, crosshair, hover_dot, hit_targets, event_labels
+        *event_rules, *band_layers, spikes, lines, *median_line, crosshair, hover_dot, hit_targets, *event_labels
     ).properties(width=width, height=height)
 
     chart = main
     if show_covariate and sample.covariate is not None:
-        chart = alt.vconcat(main, _covariate_panels(sample, x, width), spacing=12)
+        # shared x: covariate panels follow the main panel when it is zoomed
+        chart = alt.vconcat(main, _covariate_panels(sample, x, width, x_min, x_max), spacing=12).resolve_scale(
+            x="shared"
+        )
 
     return _style(
         chart.properties(
@@ -209,21 +239,36 @@ def plot_forecasts(
     width: int = 1000,
     height: int = 200,
     pad: float = 0.05,
+    x_range: tuple[int | None, int | None] | None = None,
+    zoom: bool = False,
 ) -> alt.TopLevelMixin:
     """Stack one panel per model, each showing sample with that model's forecast of it.
 
     All panels share one y-range, taken from the sample and every forecast except those
-    named in exclude_from_y (e.g. a model whose wide bands would squash the others).
+    named in exclude_from_y (e.g. a model whose wide bands would squash the others),
+    restricted to the time steps in x_range.
 
     Args:
         sample: the series that was forecast, i.e. samples[index].
         forecasts: model name -> QuantileForecast over the batch that contains sample.
         index: position of sample in that batch.
         pad: margin added above and below the y-range, as a fraction of its span.
+        x_range: (start, end) time steps to show, inclusive, None ends open; e.g.
+            (len(sample.context), None) shows only the horizon. See plot_sample.
+        zoom: pan (drag) and zoom (scroll) all panels together, double-click resets. The
+            y-range stays the one fitted to x_range, so prefer x_range to look at a part.
     """
-    vals = [sample.context, sample.target] + [
-        np.asarray(fc.quantiles[index]).ravel() for name, fc in forecasts.items() if name not in exclude_from_y
-    ]
+    context_length = len(sample.context)
+    series = np.concatenate([sample.context, sample.target])  # (T + H,)
+    quantiles = {name: np.asarray(fc.quantiles[index]) for name, fc in forecasts.items()}  # (Q, H_fc)
+    last = max([len(series) - 1] + [context_length + q.shape[-1] - 1 for q in quantiles.values()])
+    x_min, x_max = _resolve_x_range(x_range, last)
+
+    def window(values: np.ndarray, start: int) -> np.ndarray:
+        """values (..., N) at time steps start..start + N - 1, cut to [x_min, x_max]."""
+        return values[..., max(x_min - start, 0) : max(x_max - start + 1, 0)].ravel()
+
+    vals = [window(series, 0)] + [window(q, context_length) for name, q in quantiles.items() if name not in exclude_from_y]
     finite = np.concatenate([v[np.isfinite(v)] for v in vals])  # missing values don't count
     if finite.size:
         lo, hi = float(finite.min()), float(finite.max())
@@ -232,6 +277,8 @@ def plot_forecasts(
     else:
         y_domain = None  # nothing finite to plot: let Altair choose the axis
 
+    # one shared param: zooming one panel zooms all of them
+    zoom_param = alt.selection_interval(bind="scales", name="zoom") if zoom else False
     charts = []
     for name, fc in forecasts.items():
         c = plot_sample(
@@ -242,6 +289,8 @@ def plot_forecasts(
             width=width,
             height=height,
             y_domain=y_domain,
+            x_range=(x_min, x_max),
+            zoom=zoom_param,
         )
         c.config = alt.Undefined  # styling is applied once to the concatenation
         charts.append(c)
@@ -398,16 +447,26 @@ def _forecast_frame(
     return pl.DataFrame(columns), bands
 
 
-def _covariate_panels(sample: Sample, x: alt.X, width: int) -> alt.FacetChart:
+def _resolve_x_range(x_range: tuple[int | None, int | None] | None, last: int) -> tuple[int, int]:
+    """(start, end) of the shown time steps, with None ends filled in by 0 / last."""
+    start, end = x_range if x_range is not None else (None, None)
+    start = 0 if start is None else int(start)
+    end = last if end is None else int(end)
+    if not 0 <= start < end:
+        raise ValueError(f"invalid x_range {x_range}: need 0 <= start < end (end defaults to {last})")
+    return start, end
+
+
+def _covariate_panels(sample: Sample, x: alt.X, width: int, x_min: int, x_max: int) -> alt.FacetChart:
     """One small panel per covariate feature (sin/cos per period, shift/spike indicators), single neutral hue."""
     t = np.arange(sample.covariate.shape[0])
     names = list(sample.covariate_names)
     df = pl.concat(
         [pl.DataFrame({"t": t, "value": sample.covariate[:, i], "feature": name}) for i, name in enumerate(names)]
-    )
+    ).filter(pl.col("t").is_between(x_min, x_max))
     return (
         alt.Chart(df)
-        .mark_line(strokeWidth=2, color=TEXT_SECONDARY)
+        .mark_line(strokeWidth=2, color=TEXT_SECONDARY, clip=True)
         .encode(
             x=x,
             y=alt.Y("value:Q", title=None, scale=alt.Scale(domain=[-1, 1]), axis=alt.Axis(values=[-1, 0, 1])),

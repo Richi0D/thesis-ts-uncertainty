@@ -65,20 +65,20 @@
       "warehouse"
     ],
     "task_name": "rohlik_sales_1W",
-    "test_error": 1.5579105418832035,
+    "test_error": 1.55790561178982,
     "training_time_s": null,
-    "inference_time_s": 2.913576839000143,
+    "inference_time_s": 2.931290188000048,
     "num_forecasts": 3942,
     "dataset_fingerprint": "149ec34eb852d454",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 1.5579105418832035,
-    "MASE": 1.8689461844649327,
-    "WAPE": 0.28954830965261813,
-    "WQL": 0.23898269205728717,
+    "SQL": 1.55790561178982,
+    "MASE": 1.8690357800327109,
+    "WAPE": 0.2895838767120473,
+    "WQL": 0.23900010141171635,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

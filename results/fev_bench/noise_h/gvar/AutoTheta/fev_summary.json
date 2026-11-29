@@ -54,7 +54,7 @@
     "task_name": "gvar",
     "test_error": 0.797135693808792,
     "training_time_s": null,
-    "inference_time_s": 13.51073776499834,
+    "inference_time_s": 13.835377668003275,
     "num_forecasts": 1980,
     "dataset_fingerprint": "d404e6be8d6f82fd",
     "trained_on_this_dataset": false,
@@ -65,7 +65,7 @@
     "WQL": 0.020272605327389677,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

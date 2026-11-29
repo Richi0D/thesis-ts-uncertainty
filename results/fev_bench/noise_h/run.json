@@ -56,7 +56,7 @@
         }
       ]
     },
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false,
     "windows": null,
     "scale_from": "clean",
@@ -86,6 +86,6 @@
       "name": "ciproto"
     }
   },
-  "created": "2026-11-28T00:56:01",
+  "created": "2026-11-29T00:54:59",
   "fev_version": "0.10.0"
 }

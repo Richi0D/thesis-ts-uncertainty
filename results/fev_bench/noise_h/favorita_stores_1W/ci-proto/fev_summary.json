@@ -52,20 +52,20 @@
       "type"
     ],
     "task_name": "favorita_stores_1W",
-    "test_error": 2.2164687842805884,
+    "test_error": 2.216449762958594,
     "training_time_s": null,
-    "inference_time_s": 11.44762204699964,
+    "inference_time_s": 11.318448625997917,
     "num_forecasts": 15790,
     "dataset_fingerprint": "34ca8727dcbb9c1a",
     "trained_on_this_dataset": false,
     "fev_version": "0.10.0",
-    "SQL": 2.2164687842805884,
-    "MASE": 2.6107788157617504,
-    "WAPE": 0.15437929405947262,
-    "WQL": 0.12762173321348638,
+    "SQL": 2.216449762958594,
+    "MASE": 2.6107250928588206,
+    "WAPE": 0.1543914179591099,
+    "WQL": 0.1276231125835205,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]

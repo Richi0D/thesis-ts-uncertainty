@@ -65,7 +65,7 @@
     "task_name": "jena_weather_1D",
     "test_error": 1.159783875209724,
     "training_time_s": null,
-    "inference_time_s": 4.0613036370086775,
+    "inference_time_s": 3.626962360000107,
     "num_forecasts": 231,
     "dataset_fingerprint": "a8ad906bff503daf",
     "trained_on_this_dataset": false,
@@ -76,7 +76,7 @@
     "WQL": 0.2299292717638444,
     "run": "noise_h",
     "variant": null,
-    "context_length": 16384,
+    "context_length": 2048,
     "covariates": false
   }
 ]
