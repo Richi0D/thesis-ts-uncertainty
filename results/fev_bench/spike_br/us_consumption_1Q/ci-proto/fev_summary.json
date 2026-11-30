@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "us_consumption_1Q",
+    "horizon": 8,
+    "num_windows": 10,
+    "initial_cutoff": -80,
+    "window_step_size": 8,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 4,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "us_consumption_1Q",
+    "test_error": 3.8093688310453837,
+    "training_time_s": null,
+    "inference_time_s": 0.4387306400021771,
+    "num_forecasts": 310,
+    "dataset_fingerprint": "05aa7957a46336f0",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 3.8093688310453837,
+    "MASE": 4.403441613289582,
+    "WAPE": 0.09407647452059112,
+    "WQL": 0.08665707975836988,
+    "run": "spike_br",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

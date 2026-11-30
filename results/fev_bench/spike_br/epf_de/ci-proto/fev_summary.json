@@ -1,0 +1,63 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "epf_de",
+    "horizon": 24,
+    "num_windows": 20,
+    "initial_cutoff": -480,
+    "window_step_size": 24,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "Ampirion Load Forecast",
+      "PV+Wind Forecast"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "epf_de",
+    "test_error": 1.2042701838543706,
+    "training_time_s": null,
+    "inference_time_s": 0.7874239529992337,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "bc6dede7cf6a507b",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.2042701838543706,
+    "MASE": 1.4532789809662545,
+    "WAPE": 0.5827630370499086,
+    "WQL": 0.48983746342040824,
+    "run": "spike_br",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "SZ_TAXI_1H",
+    "horizon": 168,
+    "num_windows": 2,
+    "initial_cutoff": -336,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "SZ_TAXI_1H",
+    "test_error": 0.40466547582881646,
+    "training_time_s": null,
+    "inference_time_s": 0.5660971760007669,
+    "num_forecasts": 312,
+    "dataset_fingerprint": "a22b45b2f394c6d4",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.40466547582881646,
+    "MASE": 0.48518024399127613,
+    "WAPE": 0.16256634190759356,
+    "WQL": 0.1361577451077755,
+    "run": "spike_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

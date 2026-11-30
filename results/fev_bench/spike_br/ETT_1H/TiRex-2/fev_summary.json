@@ -1,0 +1,68 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "ETT_1H",
+    "horizon": 168,
+    "num_windows": 20,
+    "initial_cutoff": -3360,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": [
+      "HUFL",
+      "HULL",
+      "LUFL",
+      "LULL",
+      "MUFL",
+      "MULL",
+      "OT"
+    ],
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "ETT_1H",
+    "test_error": 1.11490540771741,
+    "training_time_s": null,
+    "inference_time_s": 1.2008187979954528,
+    "num_forecasts": 280,
+    "dataset_fingerprint": "8990bcbad8689c1f",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.11490540771741,
+    "MASE": 1.3697995617614942,
+    "WAPE": 0.28572965021355345,
+    "WQL": 0.23101226942229278,
+    "run": "spike_br",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

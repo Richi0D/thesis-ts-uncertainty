@@ -1,0 +1,69 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "fred_qd_2025",
+    "horizon": 8,
+    "num_windows": 20,
+    "initial_cutoff": -160,
+    "window_step_size": 8,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": [
+      "CPIAUCSL",
+      "FEDFUNDS",
+      "PAYEMS"
+    ],
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "M2REAL",
+      "NONBORRES",
+      "PPICMM",
+      "TOTRESNS"
+    ],
+    "static_columns": [],
+    "task_name": "fred_qd_2025/cee",
+    "test_error": 2.2368117654459265,
+    "training_time_s": null,
+    "inference_time_s": 0.7466804130017408,
+    "num_forecasts": 60,
+    "dataset_fingerprint": "d4ca154cc310644e",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.2368117654459265,
+    "MASE": 2.637311763399535,
+    "WAPE": 0.15965531479371503,
+    "WQL": 0.1288602971521577,
+    "run": "spike_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

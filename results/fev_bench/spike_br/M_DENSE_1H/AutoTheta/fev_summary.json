@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "M_DENSE_1H",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "M_DENSE_1H",
+    "test_error": 1.8700462649688165,
+    "training_time_s": null,
+    "inference_time_s": 29.620093791992986,
+    "num_forecasts": 300,
+    "dataset_fingerprint": "f40bfe9afb7b3e51",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.8700462649688165,
+    "MASE": 1.655390443755858,
+    "WAPE": 0.33546987761684205,
+    "WQL": 0.38124918560337717,
+    "run": "spike_br",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

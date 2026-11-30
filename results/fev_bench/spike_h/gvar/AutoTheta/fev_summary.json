@@ -1,0 +1,71 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "gvar",
+    "horizon": 8,
+    "num_windows": 10,
+    "initial_cutoff": -80,
+    "window_step_size": 8,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 4,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": [
+      "Dp",
+      "ep",
+      "eq",
+      "lr",
+      "r",
+      "y"
+    ],
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "pmat",
+      "pmetal",
+      "poil"
+    ],
+    "static_columns": [],
+    "task_name": "gvar",
+    "test_error": 1.0828267359984924,
+    "training_time_s": null,
+    "inference_time_s": 15.141772883000158,
+    "num_forecasts": 1980,
+    "dataset_fingerprint": "d404e6be8d6f82fd",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.0828267359984924,
+    "MASE": 1.1843467070977551,
+    "WAPE": 0.030025845649561046,
+    "WQL": 0.027812606996541,
+    "run": "spike_h",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

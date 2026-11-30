@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "M_DENSE_1H",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "M_DENSE_1H",
+    "test_error": 0.5859517361732,
+    "training_time_s": null,
+    "inference_time_s": 17.4907630100206,
+    "num_forecasts": 300,
+    "dataset_fingerprint": "f40bfe9afb7b3e51",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.5859517361732,
+    "MASE": 0.7154983085303032,
+    "WAPE": 0.1474627962658548,
+    "WQL": 0.12069059703674474,
+    "run": "spike_c_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

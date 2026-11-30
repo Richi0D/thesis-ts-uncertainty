@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "hospital",
+    "horizon": 12,
+    "num_windows": 4,
+    "initial_cutoff": -48,
+    "window_step_size": 12,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 12,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "hospital",
+    "test_error": 0.7395108299357845,
+    "training_time_s": null,
+    "inference_time_s": 5.012523046996648,
+    "num_forecasts": 3068,
+    "dataset_fingerprint": "fa8f208d01d9a008",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.7395108299357845,
+    "MASE": 0.9290486283550946,
+    "WAPE": 0.09686181095976248,
+    "WQL": 0.07848997390350587,
+    "run": "spike_bp",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

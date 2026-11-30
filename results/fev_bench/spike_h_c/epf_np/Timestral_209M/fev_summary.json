@@ -1,0 +1,63 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "epf_np",
+    "horizon": 24,
+    "num_windows": 20,
+    "initial_cutoff": -480,
+    "window_step_size": 24,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "Grid load forecast",
+      "Wind power forecast"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "epf_np",
+    "test_error": 1.4013682775722978,
+    "training_time_s": null,
+    "inference_time_s": 1.7270852570145507,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "9830dda233defc6c",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.4013682775722978,
+    "MASE": 1.7144565848656257,
+    "WAPE": 0.08091300912421025,
+    "WQL": 0.06656135479545497,
+    "run": "spike_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

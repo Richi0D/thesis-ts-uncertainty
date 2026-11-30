@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "uk_covid_utla_1D",
+    "horizon": 28,
+    "num_windows": 10,
+    "initial_cutoff": -280,
+    "window_step_size": 28,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "new_cases",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "uk_covid_utla_1D/new",
+    "test_error": 4.960374172512557,
+    "training_time_s": null,
+    "inference_time_s": 41.40495942000416,
+    "num_forecasts": 2140,
+    "dataset_fingerprint": "da1326db1e917a89",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 4.960374172512557,
+    "MASE": 6.043360538803253,
+    "WAPE": 0.5978941329420874,
+    "WQL": 0.49581202398231683,
+    "run": "spike_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

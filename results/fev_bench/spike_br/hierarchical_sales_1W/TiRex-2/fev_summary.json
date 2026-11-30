@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "hierarchical_sales_1W",
+    "horizon": 13,
+    "num_windows": 10,
+    "initial_cutoff": -130,
+    "window_step_size": 13,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "hierarchical_sales_1W",
+    "test_error": 0.7967078314550835,
+    "training_time_s": null,
+    "inference_time_s": 2.082188609019795,
+    "num_forecasts": 1180,
+    "dataset_fingerprint": "51efc7d99ad351b6",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.7967078314550835,
+    "MASE": 0.9424334375913075,
+    "WAPE": 0.5072387732478345,
+    "WQL": 0.44602869164149384,
+    "run": "spike_br",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

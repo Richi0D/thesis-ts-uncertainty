@@ -1,0 +1,75 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "m5_1W",
+    "horizon": 13,
+    "num_windows": 1,
+    "initial_cutoff": -13,
+    "window_step_size": 13,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "event_Cultural",
+      "event_National",
+      "event_Religious",
+      "event_Sporting",
+      "sell_price",
+      "snap_CA",
+      "snap_TX",
+      "snap_WI"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [
+      "cat_id",
+      "dept_id",
+      "item_id",
+      "state_id",
+      "store_id"
+    ],
+    "task_name": "m5_1W",
+    "test_error": 1.0527446208550804,
+    "training_time_s": null,
+    "inference_time_s": 26.453690346997973,
+    "num_forecasts": 30490,
+    "dataset_fingerprint": "bb4e7816349be551",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.0527446208550804,
+    "MASE": 1.299788748701112,
+    "WAPE": 0.473010641215103,
+    "WQL": 0.3835821181353152,
+    "run": "spike_h",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]
