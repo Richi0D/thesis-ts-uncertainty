@@ -1,0 +1,70 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "kdd_cup_2022_1D",
+    "horizon": 14,
+    "num_windows": 10,
+    "initial_cutoff": -140,
+    "window_step_size": 14,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "Patv",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "Etmp",
+      "Itmp",
+      "Ndir",
+      "Pab1",
+      "Pab2",
+      "Pab3",
+      "Prtv",
+      "Wdir",
+      "Wspd"
+    ],
+    "static_columns": [],
+    "task_name": "kdd_cup_2022_1D",
+    "test_error": 0.7096163509673081,
+    "training_time_s": null,
+    "inference_time_s": 5.6992616490006185,
+    "num_forecasts": 1340,
+    "dataset_fingerprint": "4126635775d467d9",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.7096163509673081,
+    "MASE": 0.9102356995496338,
+    "WAPE": 0.6888762128925242,
+    "WQL": 0.5352955567605436,
+    "run": "spike_bp_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

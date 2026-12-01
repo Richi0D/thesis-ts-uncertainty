@@ -1,0 +1,68 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "bizitobs_l2c_1H",
+    "horizon": 24,
+    "num_windows": 20,
+    "initial_cutoff": -480,
+    "window_step_size": 24,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": [
+      "target_0",
+      "target_1",
+      "target_2",
+      "target_3",
+      "target_4",
+      "target_5",
+      "target_6"
+    ],
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "bizitobs_l2c_1H",
+    "test_error": 0.8276893405741843,
+    "training_time_s": null,
+    "inference_time_s": 0.999207305998425,
+    "num_forecasts": 140,
+    "dataset_fingerprint": "b0e17ddbdd539d9e",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.8276893405741843,
+    "MASE": 0.9533627141895236,
+    "WAPE": 0.6522791643395041,
+    "WQL": 0.5638551854734654,
+    "run": "shift_r",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

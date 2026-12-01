@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "ercot_1M",
+    "horizon": 12,
+    "num_windows": 15,
+    "initial_cutoff": -180,
+    "window_step_size": 12,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 12,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "ercot_1M",
+    "test_error": 0.9438177227408159,
+    "training_time_s": null,
+    "inference_time_s": 1.0224586710100994,
+    "num_forecasts": 120,
+    "dataset_fingerprint": "7f70bf68861c13d6",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.9438177227408159,
+    "MASE": 1.1685044525681516,
+    "WAPE": 0.06146659937890217,
+    "WQL": 0.04981797641180544,
+    "run": "spike_br_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "model_name": "Chronos-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "proenfo_gfc14",
+    "horizon": 168,
+    "num_windows": 20,
+    "initial_cutoff": -3360,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "airtemperature"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "proenfo_gfc14",
+    "test_error": 1.7019872044282338,
+    "training_time_s": null,
+    "inference_time_s": 0.691617729018617,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "87312edc76952605",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.7019872044282338,
+    "MASE": 2.0294224420501767,
+    "WAPE": 0.10824335415823258,
+    "WQL": 0.09032872935332029,
+    "run": "shift_r",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

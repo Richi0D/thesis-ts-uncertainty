@@ -1,0 +1,76 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "walmart",
+    "horizon": 39,
+    "num_windows": 1,
+    "initial_cutoff": -39,
+    "window_step_size": 39,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "CPI",
+      "Fuel_Price",
+      "IsHoliday",
+      "MarkDown1",
+      "MarkDown2",
+      "MarkDown3",
+      "MarkDown4",
+      "MarkDown5",
+      "Temperature",
+      "Unemployment"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [
+      "Dept",
+      "Size",
+      "Store",
+      "Type"
+    ],
+    "task_name": "walmart",
+    "test_error": 1.1172508023388574,
+    "training_time_s": null,
+    "inference_time_s": 14.278939989999344,
+    "num_forecasts": 2936,
+    "dataset_fingerprint": "5de0711be36aab0b",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.1172508023388574,
+    "MASE": 1.4016066004576542,
+    "WAPE": 0.14662487239459848,
+    "WQL": 0.11690045467692539,
+    "run": "shift_b",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

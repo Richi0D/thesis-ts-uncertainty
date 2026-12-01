@@ -1,0 +1,62 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "proenfo_gfc12",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "airtemperature"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "proenfo_gfc12",
+    "test_error": 2.0353898722242616,
+    "training_time_s": null,
+    "inference_time_s": 0.5599752709822496,
+    "num_forecasts": 110,
+    "dataset_fingerprint": "70e6cce11b73757a",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.0353898722242616,
+    "MASE": 2.3370521425797675,
+    "WAPE": 0.20815727612675672,
+    "WQL": 0.18113014631406218,
+    "run": "shift_h",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

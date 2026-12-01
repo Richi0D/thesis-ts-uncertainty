@@ -1,0 +1,65 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "restaurant",
+    "horizon": 28,
+    "num_windows": 8,
+    "initial_cutoff": -224,
+    "window_step_size": 28,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [
+      "air_area_name",
+      "air_genre_name",
+      "latitude",
+      "longitude"
+    ],
+    "task_name": "restaurant",
+    "test_error": 1.0576048669383997,
+    "training_time_s": null,
+    "inference_time_s": 21.59885129297618,
+    "num_forecasts": 6502,
+    "dataset_fingerprint": "eb8da1769444e614",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.0576048669383997,
+    "MASE": 1.2854132923199348,
+    "WAPE": 0.5054996237562963,
+    "WQL": 0.4130702963583249,
+    "run": "shift_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

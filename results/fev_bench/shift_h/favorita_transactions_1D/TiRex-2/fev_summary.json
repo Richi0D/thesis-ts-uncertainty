@@ -1,0 +1,70 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "favorita_transactions_1D",
+    "horizon": 28,
+    "num_windows": 10,
+    "initial_cutoff": -280,
+    "window_step_size": 28,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "transactions",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "holiday"
+    ],
+    "past_dynamic_columns": [
+      "oil_price"
+    ],
+    "static_columns": [
+      "city",
+      "cluster",
+      "state",
+      "store_nbr",
+      "type"
+    ],
+    "task_name": "favorita_transactions_1D",
+    "test_error": 2.185321323601758,
+    "training_time_s": null,
+    "inference_time_s": 1.1676617409975734,
+    "num_forecasts": 510,
+    "dataset_fingerprint": "48943abb349dc31b",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.185321323601758,
+    "MASE": 2.4256965422176267,
+    "WAPE": 0.17415249196455967,
+    "WQL": 0.15429480949169314,
+    "run": "shift_h",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

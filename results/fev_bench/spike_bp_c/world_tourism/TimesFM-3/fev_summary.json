@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TimesFM-3",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "world_tourism",
+    "horizon": 5,
+    "num_windows": 2,
+    "initial_cutoff": -10,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "world_tourism",
+    "test_error": 3.2204869294256517,
+    "training_time_s": null,
+    "inference_time_s": 0.9410895710007026,
+    "num_forecasts": 356,
+    "dataset_fingerprint": "893ed5f68fefe071",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 3.2204869294256517,
+    "MASE": 3.6134251069340886,
+    "WAPE": 0.08467779636308398,
+    "WQL": 0.07541891789765678,
+    "run": "spike_bp_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

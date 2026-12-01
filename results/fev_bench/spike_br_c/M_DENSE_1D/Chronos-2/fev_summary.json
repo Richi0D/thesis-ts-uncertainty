@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Chronos-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "M_DENSE_1D",
+    "horizon": 28,
+    "num_windows": 10,
+    "initial_cutoff": -280,
+    "window_step_size": 28,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "M_DENSE_1D",
+    "test_error": 0.8640164609668617,
+    "training_time_s": null,
+    "inference_time_s": 0.9864511540072272,
+    "num_forecasts": 300,
+    "dataset_fingerprint": "f18fd4e8b2a34059",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.8640164609668617,
+    "MASE": 1.0574704480753918,
+    "WAPE": 0.11104159860886983,
+    "WQL": 0.09123165564662553,
+    "run": "spike_br_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

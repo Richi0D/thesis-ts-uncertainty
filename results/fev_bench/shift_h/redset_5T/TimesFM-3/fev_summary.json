@@ -1,0 +1,62 @@
+[
+  {
+    "model_name": "TimesFM-3",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "redset_5T",
+    "horizon": 288,
+    "num_windows": 10,
+    "initial_cutoff": -2880,
+    "window_step_size": 288,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 288,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [
+      "subset"
+    ],
+    "task_name": "redset_5T",
+    "test_error": 3.6384816023979027,
+    "training_time_s": null,
+    "inference_time_s": 18.921421520994045,
+    "num_forecasts": 1180,
+    "dataset_fingerprint": "706c03b5beda8537",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 3.6384816023979027,
+    "MASE": 3.848660895067902,
+    "WAPE": 0.7435377166802429,
+    "WQL": 0.6829987635958882,
+    "run": "shift_h",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

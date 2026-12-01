@@ -1,0 +1,70 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "kdd_cup_2022_1D",
+    "horizon": 14,
+    "num_windows": 10,
+    "initial_cutoff": -140,
+    "window_step_size": 14,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "Patv",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "Etmp",
+      "Itmp",
+      "Ndir",
+      "Pab1",
+      "Pab2",
+      "Pab3",
+      "Prtv",
+      "Wdir",
+      "Wspd"
+    ],
+    "static_columns": [],
+    "task_name": "kdd_cup_2022_1D",
+    "test_error": 0.8053382729088794,
+    "training_time_s": null,
+    "inference_time_s": 16.274216211997555,
+    "num_forecasts": 1340,
+    "dataset_fingerprint": "4126635775d467d9",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.8053382729088794,
+    "MASE": 1.0330468553762644,
+    "WAPE": 0.7986247920254442,
+    "WQL": 0.6152157118094761,
+    "run": "spike_bp_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]
