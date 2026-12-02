@@ -1,0 +1,64 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "entsoe_1H",
+    "horizon": 168,
+    "num_windows": 20,
+    "initial_cutoff": -3360,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "radiation_diffuse_horizontal",
+      "radiation_direct_horizontal",
+      "temperature"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "entsoe_1H",
+    "test_error": 1.7827731562982005,
+    "training_time_s": null,
+    "inference_time_s": 22.365087259000575,
+    "num_forecasts": 120,
+    "dataset_fingerprint": "c1b23331fc6093bc",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.7827731562982005,
+    "MASE": 1.3160064928204416,
+    "WAPE": 0.09675636152707523,
+    "WQL": 0.14654224188956916,
+    "run": "shift_b_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

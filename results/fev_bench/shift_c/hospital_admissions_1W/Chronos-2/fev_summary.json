@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Chronos-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "hospital_admissions_1W",
+    "horizon": 13,
+    "num_windows": 16,
+    "initial_cutoff": -208,
+    "window_step_size": 13,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "hospital_admissions_1W",
+    "test_error": 0.597791472898501,
+    "training_time_s": null,
+    "inference_time_s": 0.7847881510024308,
+    "num_forecasts": 128,
+    "dataset_fingerprint": "008ee200cfa88de1",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.597791472898501,
+    "MASE": 0.7767832929168158,
+    "WAPE": 0.21830241518462942,
+    "WQL": 0.16812583543158643,
+    "run": "shift_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

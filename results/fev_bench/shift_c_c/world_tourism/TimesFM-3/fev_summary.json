@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TimesFM-3",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "world_tourism",
+    "horizon": 5,
+    "num_windows": 2,
+    "initial_cutoff": -10,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "world_tourism",
+    "test_error": 2.9101495943576263,
+    "training_time_s": null,
+    "inference_time_s": 1.0240426430100342,
+    "num_forecasts": 356,
+    "dataset_fingerprint": "893ed5f68fefe071",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.9101495943576263,
+    "MASE": 3.3769523395410186,
+    "WAPE": 0.08049361827699458,
+    "WQL": 0.06650787610785366,
+    "run": "shift_c_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

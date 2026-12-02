@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TimesFM-3",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "world_co2_emissions",
+    "horizon": 5,
+    "num_windows": 9,
+    "initial_cutoff": -45,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "world_co2_emissions",
+    "test_error": 2.8588584908961048,
+    "training_time_s": null,
+    "inference_time_s": 3.705068167997524,
+    "num_forecasts": 1719,
+    "dataset_fingerprint": "0604d178ae264900",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.8588584908961048,
+    "MASE": 3.395426835687376,
+    "WAPE": 0.08556841742850194,
+    "WQL": 0.07416688270200739,
+    "run": "shift_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

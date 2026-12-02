@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "world_life_expectancy",
+    "horizon": 5,
+    "num_windows": 10,
+    "initial_cutoff": -50,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "world_life_expectancy",
+    "test_error": 1.734419375833106,
+    "training_time_s": null,
+    "inference_time_s": 15.10668042000907,
+    "num_forecasts": 2370,
+    "dataset_fingerprint": "34b64743f43fc2a0",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.734419375833106,
+    "MASE": 1.7589440425462493,
+    "WAPE": 0.014036565558618413,
+    "WQL": 0.013974290903923246,
+    "run": "shift_b_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

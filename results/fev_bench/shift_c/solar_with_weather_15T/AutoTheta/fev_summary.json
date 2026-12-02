@@ -1,0 +1,71 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "solar_with_weather_15T",
+    "horizon": 96,
+    "num_windows": 20,
+    "initial_cutoff": -1920,
+    "window_step_size": 96,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 96,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "day_length",
+      "humidity",
+      "pressure",
+      "rain_1h",
+      "snow_1h",
+      "temp",
+      "wind_speed"
+    ],
+    "past_dynamic_columns": [
+      "clouds_all",
+      "global_horizontal_irradiance"
+    ],
+    "static_columns": [],
+    "task_name": "solar_with_weather_15T",
+    "test_error": 3.940039080389501,
+    "training_time_s": null,
+    "inference_time_s": 12.129692505994171,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "6e766232f6e4f0ac",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 3.940039080389501,
+    "MASE": 1.640093347082067,
+    "WAPE": 1.7076962505384923,
+    "WQL": 3.4522005559074103,
+    "run": "shift_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

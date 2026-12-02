@@ -1,0 +1,63 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "epf_fr",
+    "horizon": 24,
+    "num_windows": 20,
+    "initial_cutoff": -480,
+    "window_step_size": 24,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "Generation forecast",
+      "System load forecast"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "epf_fr",
+    "test_error": 2.1979878363715684,
+    "training_time_s": null,
+    "inference_time_s": 6.309918543018284,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "a00b09fd79e0529e",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.1979878363715684,
+    "MASE": 1.081204632510243,
+    "WAPE": 0.16291060621724285,
+    "WQL": 0.31839254815165197,
+    "run": "shift_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

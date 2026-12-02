@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "ci-proto",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "uk_covid_utla_1W",
+    "horizon": 13,
+    "num_windows": 5,
+    "initial_cutoff": -65,
+    "window_step_size": 13,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "cumulative_cases",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "uk_covid_utla_1W/cumulative",
+    "test_error": 23.240209416786097,
+    "training_time_s": null,
+    "inference_time_s": 2.210257437999644,
+    "num_forecasts": 1070,
+    "dataset_fingerprint": "4c07446a089a723d",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 23.240209416786097,
+    "MASE": 25.03717782952112,
+    "WAPE": 0.2512283459228873,
+    "WQL": 0.23178092797330258,
+    "run": "shift_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

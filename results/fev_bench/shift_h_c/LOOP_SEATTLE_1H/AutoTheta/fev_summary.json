@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "AutoTheta",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "LOOP_SEATTLE_1H",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "LOOP_SEATTLE_1H",
+    "test_error": 3.2106663446254524,
+    "training_time_s": null,
+    "inference_time_s": 63.55844555300064,
+    "num_forecasts": 3230,
+    "dataset_fingerprint": "002ea9451d732fea",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 3.2106663446254524,
+    "MASE": 2.461577423116363,
+    "WAPE": 0.2127316040251853,
+    "WQL": 0.28066612074236236,
+    "run": "shift_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

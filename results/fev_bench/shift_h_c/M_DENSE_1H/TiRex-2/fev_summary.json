@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "M_DENSE_1H",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "M_DENSE_1H",
+    "test_error": 2.597511908907971,
+    "training_time_s": null,
+    "inference_time_s": 1.5603233149995503,
+    "num_forecasts": 300,
+    "dataset_fingerprint": "f40bfe9afb7b3e51",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 2.597511908907971,
+    "MASE": 2.820845277847954,
+    "WAPE": 0.5152340885561288,
+    "WQL": 0.47480502868126423,
+    "run": "shift_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

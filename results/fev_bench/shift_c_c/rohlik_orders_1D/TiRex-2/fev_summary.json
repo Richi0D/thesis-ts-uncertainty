@@ -1,0 +1,75 @@
+[
+  {
+    "model_name": "TiRex-2",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "rohlik_orders_1D",
+    "horizon": 61,
+    "num_windows": 5,
+    "initial_cutoff": "2023-05-01T00:00:00",
+    "window_step_size": 61,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "orders",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "holiday",
+      "school_holidays",
+      "shops_closed",
+      "winter_school_holidays"
+    ],
+    "past_dynamic_columns": [
+      "blackout",
+      "frankfurt_shutdown",
+      "mini_shutdown",
+      "mov_change",
+      "precipitation",
+      "shutdown",
+      "snow",
+      "user_activity_1",
+      "user_activity_2"
+    ],
+    "static_columns": [],
+    "task_name": "rohlik_orders_1D",
+    "test_error": 1.061897539107322,
+    "training_time_s": null,
+    "inference_time_s": 0.4664287530176807,
+    "num_forecasts": 35,
+    "dataset_fingerprint": "d4ccf61e0ac3ccdf",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.061897539107322,
+    "MASE": 1.3115164669524724,
+    "WAPE": 0.062258039028587474,
+    "WQL": 0.05029669879346628,
+    "run": "shift_c_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

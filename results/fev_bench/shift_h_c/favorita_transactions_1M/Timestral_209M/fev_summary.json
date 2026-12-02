@@ -1,0 +1,68 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "favorita_transactions_1M",
+    "horizon": 12,
+    "num_windows": 2,
+    "initial_cutoff": -24,
+    "window_step_size": 12,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 12,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "transactions",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [
+      "oil_price"
+    ],
+    "static_columns": [
+      "city",
+      "cluster",
+      "state",
+      "store_nbr",
+      "type"
+    ],
+    "task_name": "favorita_transactions_1M",
+    "test_error": 40.098907741179154,
+    "training_time_s": null,
+    "inference_time_s": 0.16371617799995875,
+    "num_forecasts": 102,
+    "dataset_fingerprint": "ea60d62aee5c7662",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 40.098907741179154,
+    "MASE": 10.25157205402617,
+    "WAPE": 0.2996613629512447,
+    "WQL": 1.5373922262337434,
+    "run": "shift_h_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]
