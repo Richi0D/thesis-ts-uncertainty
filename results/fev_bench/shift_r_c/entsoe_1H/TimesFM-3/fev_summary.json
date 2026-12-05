@@ -1,0 +1,64 @@
+[
+  {
+    "model_name": "TimesFM-3",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "entsoe_1H",
+    "horizon": 168,
+    "num_windows": 20,
+    "initial_cutoff": -3360,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "radiation_diffuse_horizontal",
+      "radiation_direct_horizontal",
+      "temperature"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "entsoe_1H",
+    "test_error": 1.7257381490730577,
+    "training_time_s": null,
+    "inference_time_s": 9.408456559000342,
+    "num_forecasts": 120,
+    "dataset_fingerprint": "c1b23331fc6093bc",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.7257381490730577,
+    "MASE": 2.2353700195646695,
+    "WAPE": 0.10160775598849751,
+    "WQL": 0.07944642452544617,
+    "run": "shift_r_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

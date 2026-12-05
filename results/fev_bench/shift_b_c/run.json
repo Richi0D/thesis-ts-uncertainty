@@ -2,7 +2,7 @@
   "settings": {
     "run_name": "shift_b_c",
     "modify": {
-      "source": "def shift_in_context(x):\n    return inj(x, shift_episodes=context_episode(x, inj.rng))",
+      "source": "Injector",
       "objects": [
         {
           "type": "Injector",
@@ -88,6 +88,6 @@
       "name": "ciproto"
     }
   },
-  "created": "2026-12-02T15:03:57",
+  "created": "2026-12-02T22:58:27",
   "fev_version": "0.10.0"
 }

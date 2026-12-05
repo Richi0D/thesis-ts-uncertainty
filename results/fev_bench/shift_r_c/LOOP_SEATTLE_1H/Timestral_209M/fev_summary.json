@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "LOOP_SEATTLE_1H",
+    "horizon": 168,
+    "num_windows": 10,
+    "initial_cutoff": -1680,
+    "window_step_size": 168,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "LOOP_SEATTLE_1H",
+    "test_error": 1.7276794672606648,
+    "training_time_s": null,
+    "inference_time_s": 295.2369753840012,
+    "num_forecasts": 3230,
+    "dataset_fingerprint": "002ea9451d732fea",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.7276794672606648,
+    "MASE": 2.315064439446968,
+    "WAPE": 0.19646404961165215,
+    "WQL": 0.14644055539364584,
+    "run": "shift_r_c",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "model_name": "Timestral (209M)",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "rohlik_sales_1D",
+    "horizon": 14,
+    "num_windows": 1,
+    "initial_cutoff": "2023-12-15T00:00:00",
+    "window_step_size": 14,
+    "min_context_length": 14,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "sales",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "holiday",
+      "school_holidays",
+      "sell_price_main",
+      "shops_closed",
+      "total_orders",
+      "type_0_discount",
+      "type_1_discount",
+      "type_2_discount",
+      "type_3_discount",
+      "type_4_discount",
+      "type_5_discount",
+      "type_6_discount",
+      "winter_school_holidays"
+    ],
+    "past_dynamic_columns": [
+      "availability"
+    ],
+    "static_columns": [
+      "L1_category_name_en",
+      "L2_category_name_en",
+      "L3_category_name_en",
+      "L4_category_name_en",
+      "name",
+      "product_unique_id",
+      "warehouse"
+    ],
+    "task_name": "rohlik_sales_1D",
+    "test_error": 1.0814341311727296,
+    "training_time_s": null,
+    "inference_time_s": 89.50481971097179,
+    "num_forecasts": 4116,
+    "dataset_fingerprint": "2c9ecdd477948cce",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.0814341311727296,
+    "MASE": 1.3143019691518434,
+    "WAPE": 0.359482720079106,
+    "WQL": 0.29734657194541686,
+    "run": "clean",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]
