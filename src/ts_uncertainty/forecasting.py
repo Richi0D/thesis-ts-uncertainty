@@ -36,6 +36,8 @@ from ts_uncertainty.sample import (
 STAT_MODELS = {"autoarima": "AutoARIMA", "autotheta": "AutoTheta", "seasonalnaive": "SeasonalNaive"}
 MODELS = (*STAT_MODELS, "chronos2", "tirex2", "timestral", "timesfm3", "ciproto")
 TIMESTRAL_SIZES = ("5M", "28M", "123M", "209M")
+# models that also load a Trainer .pth state dict (models.tirex2 / models.timesfm3)
+TRAINABLE_MODELS = ("tirex2", "timesfm3")
 # TiRex-2's native levels; every other model outputs these too.
 DEFAULT_QUANTILE_LEVELS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 
@@ -139,14 +141,15 @@ class ForecastModel:
             model's native levels (the statistical models then use DEFAULT_QUANTILE_LEVELS).
         device: torch device for the neural models, defaults to cuda if available.
         checkpoint: override the Hugging Face repo id / local path of a neural model. For
-            tirex2 it may also be a ``.pth`` state dict saved by ``Trainer`` (a trained
-            ``models.tirex2.TiRex2Model``), built with ``model_kwargs``; it forecasts via
-            ``TiRex2Model.forecast_samples`` (no postprocessing TTA of the released ``predict``).
-        model_kwargs: ``.pth`` TiRex-2 only: ``TiRex2Model.__init__`` arguments the checkpoint was
+            tirex2 / timesfm3 it may also be a ``.pth`` state dict saved by ``Trainer`` (a trained
+            ``models.tirex2.TiRex2Model`` / ``models.timesfm3.TimesFM3Model``), built with
+            ``model_kwargs``; it forecasts via the model's ``forecast_samples`` (no postprocessing
+            TTA of the released ``predict``; TimesFM-3 quantiles are sorted).
+        model_kwargs: ``.pth`` TiRex-2 / TimesFM-3 only: ``__init__`` arguments the checkpoint was
             trained with, ``autoreg_mask`` / ``quantile_bounds`` (both default False); a mismatch
             with the saved weights raises a ValueError.
         forecast_kwargs: default keyword arguments of every ``forecast`` call (overridden by the
-            ones given to ``forecast``); for a ``.pth`` TiRex-2 those of ``TiRex2Model.forecast``,
+            ones given to ``forecast``); for a ``.pth`` checkpoint those of the model's ``forecast``,
             e.g. ``{"autoregressive": True, "feed_median": True, "bound_quantiles": (0.1, 0.9)}``.
         season_length: season length of the statistical models (STAT_MODELS) for all samples;
             None uses each sample's own
@@ -226,11 +229,11 @@ class ForecastModel:
             "timesfm3": "google/timesfm-3.0-pytorch",
             "ciproto": "ContinuousIntelligence/ci-proto",
         }[name]
-        self.trained = name == "tirex2" and str(self.checkpoint).endswith(".pth")
+        self.trained = name in TRAINABLE_MODELS and str(self.checkpoint).endswith(".pth")
         if self.trained and not Path(self.checkpoint).is_file():
             raise ValueError(f"checkpoint file not found: {self.checkpoint}")
         if self.model_kwargs and not self.trained:
-            raise ValueError("model_kwargs are only supported for tirex2 with a .pth checkpoint")
+            raise ValueError(f"model_kwargs are only supported for {TRAINABLE_MODELS} with a .pth checkpoint")
         unknown = set(self.model_kwargs) - {"autoreg_mask", "quantile_bounds"}
         if unknown:
             raise ValueError(f"unknown model_kwargs {sorted(unknown)}; allowed: autoreg_mask, quantile_bounds")
@@ -248,7 +251,7 @@ class ForecastModel:
             "chronos2": lambda: self.model.model.chronos_config,
             "tirex2": lambda: self._tirex2_backbone.stack_config,
             "timestral": lambda: self.model.config,
-            "timesfm3": lambda: self.model.config,
+            "timesfm3": lambda: self.model.to_dict() if self.trained else self.model.config,
             "ciproto": lambda: self.model.info,
         }[self.name]()
 
@@ -262,7 +265,8 @@ class ForecastModel:
         if self.name == "tirex2":
             return tuple(round(float(q), 6) for q in self._tirex2_backbone.quantiles)
         if self.name == "timesfm3":
-            return tuple(round(float(q), 6) for q in self.model.config.quantiles)
+            quantiles = self.model.quantiles if self.trained else self.model.config.quantiles
+            return tuple(round(float(q), 6) for q in quantiles)
         if self.name == "ciproto":
             return tuple(round(float(q), 6) for q in self.model.quantiles)
         return tuple(self.model.quantile_levels)
@@ -295,6 +299,8 @@ class ForecastModel:
                 backbone.future_len = self.future_len
             return model
         if self.name == "timesfm3":
+            if self.trained:
+                return self._load_trained_timesfm3()
             from timesfm3 import ModelConfig, TimesFM3Evaluator
 
             config = ModelConfig(checkpoint_path=self.checkpoint, per_core_batch_size=self.batch_size, device=self.device)
@@ -351,6 +357,22 @@ class ForecastModel:
         model.load_state_dict(state_dict, strict=True)
         return model.eval()
 
+    def _load_trained_timesfm3(self):
+        """TimesFM3Model(**model_kwargs) with the weights of a Trainer .pth state dict."""
+        from ts_uncertainty.models.timesfm3 import TimesFM3Model, pretrained_config
+
+        state_dict = torch.load(self.checkpoint, map_location="cpu", weights_only=True)
+        model = TimesFM3Model(pretrained_config(), device=self.device, **self.model_kwargs)
+        # patch-embedding input: 2 (P + O) (+P for autoreg_mask, +2P for quantile_bounds)
+        saved = state_dict["pre_transformer_resblock.hidden_layer.weight"].shape[1]
+        if saved != model.embedding_input_dim:
+            raise ValueError(
+                f"{self.checkpoint} has a patch-embedding input of {saved}, but model_kwargs={self.model_kwargs} "
+                f"give {model.embedding_input_dim} (2 (P + O) + P for autoreg_mask + 2P for quantile_bounds)"
+            )
+        model.load_state_dict(state_dict, strict=True)
+        return model.eval()
+
     def forecast(
         self,
         samples: Sample | Sequence[Sample],
@@ -362,7 +384,7 @@ class ForecastModel:
         prediction_length defaults to the samples' horizon H (must be the same for all).
         predict_kwargs go to the underlying call, e.g. cross_learning (Chronos-2),
         tta_sign_flip (TiRex-2), symmetric_averaging (Timestral),
-        use_symmetric_averaging / univariate (TimesFM-3),
+        use_symmetric_averaging / univariate (TimesFM-3; for a .pth checkpoint autoregressive, step, ...),
         categorical_future (ci-proto).
         """
         if isinstance(samples, Sample):
@@ -462,6 +484,11 @@ class ForecastModel:
         return select_quantiles(np.concatenate(chunks), self.native_quantile_levels, levels)
 
     def _forecast_timesfm3(self, samples, H, levels, **predict_kwargs) -> np.ndarray:
+        if self.trained:  # TimesFM3Model: kwargs of TimesFM3Model.forecast, e.g. autoregressive
+            if H != len(samples[0].target):
+                samples = [replace(s, target=s.target[:H]) for s in samples]
+            out = self.model.forecast_samples(samples, batch_size=self.batch_size, **predict_kwargs)  # (B, 1, Q, H)
+            return select_quantiles(out[:, 0].numpy(), self.native_quantile_levels, levels)
         contexts, known, _ = samples_to_timesfm3_inputs(samples)  # B x (T,) or (1, T), B x (V, T + H)
         # TimesFM3Evaluator defaults to benchmark settings; make_positive would clamp the
         # (z-normalised, often negative) series at 0, so turn it off unless asked for.

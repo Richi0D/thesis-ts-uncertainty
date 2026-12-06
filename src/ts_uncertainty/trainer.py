@@ -48,7 +48,8 @@ class Trainer:
         """
         forecast_kwargs: None calls ``model(context, future_covariates=..., prediction_length=H)``;
             a dict calls ``model.forecast(..., **forecast_kwargs)`` in training and validation, e.g.
-            ``{"autoregressive": True, "feed_median": False}`` (see ``TiRex2Model.forecast``).
+            ``{"autoregressive": True, "feed_median": False}`` (see ``TiRex2Model.forecast`` /
+            ``TimesFM3Model.forecast``).
         """
         self.forecast_kwargs = forecast_kwargs
 
