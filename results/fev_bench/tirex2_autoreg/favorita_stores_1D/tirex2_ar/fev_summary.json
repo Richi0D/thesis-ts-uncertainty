@@ -1,0 +1,72 @@
+[
+  {
+    "model_name": "tirex2_ar",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "favorita_stores_1D",
+    "horizon": 28,
+    "num_windows": 10,
+    "initial_cutoff": -280,
+    "window_step_size": 28,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 7,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "sales",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "holiday",
+      "onpromotion"
+    ],
+    "past_dynamic_columns": [
+      "oil_price"
+    ],
+    "static_columns": [
+      "city",
+      "cluster",
+      "family",
+      "state",
+      "store_nbr",
+      "type"
+    ],
+    "task_name": "favorita_stores_1D",
+    "test_error": 1.030644133753915,
+    "training_time_s": null,
+    "inference_time_s": 11.89598275301978,
+    "num_forecasts": 15790,
+    "dataset_fingerprint": "2f332ce1cd71d139",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.030644133753915,
+    "MASE": 1.229234339101255,
+    "WAPE": 0.16116454133163866,
+    "WQL": 0.13793304507375279,
+    "run": "tirex2_autoreg",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

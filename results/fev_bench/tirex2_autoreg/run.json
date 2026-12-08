@@ -1,0 +1,116 @@
+{
+  "settings": {
+    "run_name": "tirex2_autoreg",
+    "modify": null,
+    "context_length": 2048,
+    "covariates": false,
+    "windows": null,
+    "scale_from": "clean",
+    "fill_missing": null,
+    "chunk_size": 1024,
+    "forecast_kwargs": {}
+  },
+  "models": {
+    "tirex2": {
+      "name": "tirex2"
+    },
+    "tirex2_ft": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/finetune/seed_1230413325/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": false,
+        "feed_median": false,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "tirex2_ar_clean": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/clean/last_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "tirex2_ar": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/autoreg/seed_1230413325/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "tirex2_ar_nomedian": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/autoreg/seed_1230413325/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": false,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "tirex2_ar_m": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/autoreg_m/seed_1230413325/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": true,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "tirex2_ar_mb": {
+      "name": "tirex2",
+      "checkpoint": "../models/tirex2/autoreg_mb/seed_1230413325/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": true,
+        "quantile_bounds": true
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    }
+  },
+  "created": "2026-12-08T12:12:15",
+  "fev_version": "0.10.0"
+}

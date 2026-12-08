@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "tirex2_ft",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "australian_tourism",
+    "horizon": 8,
+    "num_windows": 2,
+    "initial_cutoff": -16,
+    "window_step_size": 8,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 4,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "australian_tourism",
+    "test_error": 0.7459972717070478,
+    "training_time_s": null,
+    "inference_time_s": 0.18935662799776765,
+    "num_forecasts": 178,
+    "dataset_fingerprint": "7013fcb0b68de2bf",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.7459972717070478,
+    "MASE": 0.9502882501611706,
+    "WAPE": 0.10349192012552577,
+    "WQL": 0.08074931628344051,
+    "run": "tirex2_autoreg",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

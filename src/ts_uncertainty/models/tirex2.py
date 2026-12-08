@@ -376,17 +376,19 @@ class TiRex2Model(TiRex2):
     ) -> torch.Tensor:
         """Inference on Samples (e.g. the test set): quantiles (N, Vt, Q, H) on the CPU.
 
-        Batches the samples with ``dataloader.to_tensors`` (same covariates as in training)
+        Batches the samples with ``dataloader.iter_batches`` (same covariates as in training;
+        samples with equal context length share a batch, output in input order)
         and calls ``forecast(**forecast_kwargs)``, e.g. ``autoregressive=True``.
         """
-        from ts_uncertainty.dataloader import to_tensors
+        from ts_uncertainty.dataloader import iter_batches
 
         was_training = self.training
         self.eval()
         device = next(self.parameters()).device
-        outs = []
-        for i in range(0, len(samples), batch_size):
-            batch = to_tensors(samples[i : i + batch_size], covariates)
+        if len({len(s.target) for s in samples}) > 1:
+            raise ValueError("all samples need the same horizon H (context lengths may differ)")
+        out = None
+        for idx, batch in iter_batches(samples, batch_size, covariates):
             fc = batch.get("future_covariates")
             q = self.forecast(
                 batch["context"].to(device),
@@ -394,9 +396,12 @@ class TiRex2Model(TiRex2):
                 prediction_length=batch["target"].shape[-1],
                 **forecast_kwargs,
             )
-            outs.append(q.float().cpu())
+            q = q.float().cpu()  # (b, Vt, Q, H)
+            if out is None:
+                out = q.new_empty((len(samples), *q.shape[1:]))  # (N, Vt, Q, H)
+            out[idx] = q
         self.train(was_training)
-        return torch.cat(outs)
+        return out
 
     def _quantile_index(self, level: float, tol: float = 1e-6) -> int:
         """Index of quantile `level` in self.quantiles."""

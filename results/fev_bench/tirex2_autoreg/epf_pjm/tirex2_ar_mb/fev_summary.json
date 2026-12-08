@@ -1,0 +1,63 @@
+[
+  {
+    "model_name": "tirex2_ar_mb",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "epf_pjm",
+    "horizon": 24,
+    "num_windows": 20,
+    "initial_cutoff": -480,
+    "window_step_size": 24,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 24,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [
+      "System load forecast",
+      "Zonal COMED load foecast"
+    ],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "epf_pjm",
+    "test_error": 0.4773402420182885,
+    "training_time_s": null,
+    "inference_time_s": 0.9554846629980602,
+    "num_forecasts": 20,
+    "dataset_fingerprint": "9228310bf7192a0a",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 0.4773402420182885,
+    "MASE": 0.5658109032495243,
+    "WAPE": 0.10226997764260222,
+    "WQL": 0.08549306425218625,
+    "run": "tirex2_autoreg",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]

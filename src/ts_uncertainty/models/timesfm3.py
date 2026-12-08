@@ -61,6 +61,48 @@ WEIGHTS_FILENAME = "model.safetensors"
 MAX_CONTEXT = 15_360  # TimesFM3Forecaster's _MAX_CONTEXT_LENGTH
 
 
+def _sqrt_zero_grad_at_zero(v: torch.Tensor) -> torch.Tensor:
+    """sqrt(v) with the same values, but gradient 0 instead of inf where v <= 0."""
+    pos = v > 0
+    return torch.where(pos, torch.sqrt(torch.where(pos, v, 1.0)), 0.0)
+
+
+def _update_running_stats_safe(n, mu, sigma, x, mask):
+    """``util.update_running_stats`` (Welford merge of one patch, shapes (b, v) / (b, v, p)) with
+    a sqrt whose gradient is finite at variance 0; forward values are identical.
+
+    The library's ``torch.sqrt(var)`` has an infinite gradient at var = 0, which turns into NaN
+    (inf * 0) in backward. ``cpm_iterative_revin_refine`` feeds the model's own predicted patches
+    through it, and a patch predicted where the running std is 0 (constant start of a series,
+    left padding) is constant, so var = 0 exactly: the loss stays finite but every gradient is NaN.
+    """
+    is_legit = ~mask
+    inc_n = is_legit.float().sum(dim=-1)
+    inc_sum = torch.where(is_legit, x, 0.0).sum(dim=-1)
+    inc_mu = torch.where(inc_n == 0, 0.0, inc_sum / inc_n.clamp_min(1.0))
+    x_diff_sq = torch.where(is_legit, (x - inc_mu.unsqueeze(-1)) ** 2, 0.0)
+    inc_var = torch.where(inc_n == 0, 0.0, x_diff_sq.sum(dim=-1) / inc_n.clamp_min(1.0))
+    inc_sigma = _sqrt_zero_grad_at_zero(inc_var)
+
+    new_n = n + inc_n
+    safe_n = new_n.clamp_min(1.0)
+    new_mu = torch.where(new_n == 0, 0.0, (n * mu + inc_mu * inc_n) / safe_n)
+    new_var = (
+        n * sigma * sigma
+        + inc_n * inc_sigma * inc_sigma
+        + n * (mu - new_mu) * (mu - new_mu)
+        + inc_n * (inc_mu - new_mu) * (inc_mu - new_mu)
+    ) / safe_n
+    new_sigma = _sqrt_zero_grad_at_zero(torch.where(new_n == 0, 0.0, new_var))
+    return new_n, new_mu, new_sigma
+
+
+# Both util.get_running_stats and cpm_revin_refine look the function up on the util module at
+# call time, so this fixes the gradients everywhere (incl. the released TimesFM3Forecaster,
+# whose forecasts don't change).
+util.update_running_stats = _update_running_stats_safe
+
+
 def _resolve_ckpt_dir(ckpt_path: str | Path) -> Path:
     """Local checkpoint dir, or the HF snapshot dir of a repo id (downloaded if needed)."""
     path = Path(ckpt_path).expanduser()
@@ -603,18 +645,20 @@ class TimesFM3Model(TimesFM3Torch):
     ) -> torch.Tensor:
         """Inference on Samples (e.g. the test set): quantiles (N, Vt, Q, H) on the CPU.
 
-        Batches the samples with ``dataloader.to_tensors`` (same covariates as in training)
+        Batches the samples with ``dataloader.iter_batches`` (same covariates as in training;
+        samples with equal context length share a batch, output in input order)
         and calls ``forecast(**forecast_kwargs)``, e.g. ``autoregressive=True``.
         ``sort_quantiles`` sorts along Q, as ``TimesFM3Forecaster.predict_batch`` does by default.
         """
-        from ts_uncertainty.dataloader import to_tensors
+        from ts_uncertainty.dataloader import iter_batches
 
         was_training = self.training
         self.eval()
         device = next(self.parameters()).device
-        outs = []
-        for i in range(0, len(samples), batch_size):
-            batch = to_tensors(samples[i : i + batch_size], covariates)
+        if len({len(s.target) for s in samples}) > 1:
+            raise ValueError("all samples need the same horizon H (context lengths may differ)")
+        out = None
+        for idx, batch in iter_batches(samples, batch_size, covariates):
             fc = batch.get("future_covariates")
             q = self.forecast(
                 batch["context"].to(device),
@@ -624,9 +668,12 @@ class TimesFM3Model(TimesFM3Torch):
             )
             if sort_quantiles:
                 q = torch.sort(q, dim=-2).values
-            outs.append(q.float().cpu())
+            q = q.float().cpu()  # (b, Vt, Q, H)
+            if out is None:
+                out = q.new_empty((len(samples), *q.shape[1:]))  # (N, Vt, Q, H)
+            out[idx] = q
         self.train(was_training)
-        return torch.cat(outs)
+        return out
 
     def _quantile_index(self, level: float, tol: float = 1e-6) -> int:
         """Index of quantile `level` in self.quantiles."""

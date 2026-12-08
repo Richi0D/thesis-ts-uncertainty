@@ -192,6 +192,24 @@ def to_tensors(samples: Sequence[Sample], covariates: Sequence[str] = ()) -> dic
     return batch
 
 
+def iter_batches(samples: Sequence[Sample], batch_size: int = 64, covariates: Sequence[str] = ()):
+    """Yield (indices, batch) with to_tensors batches of at most batch_size Samples.
+
+    Samples may differ in T and H: they are grouped by (T, H) (groups in order of first
+    appearance, original order inside a group), so every batch has one length; `indices` are
+    the positions of the batch's samples in `samples`, to put the outputs back in order.
+    """
+    if batch_size < 1:
+        raise ValueError(f"batch_size must be >= 1, got {batch_size}")
+    groups: dict[tuple[int, int], list[int]] = {}
+    for i, s in enumerate(samples):
+        groups.setdefault((len(s.context), len(s.target)), []).append(i)
+    for idx in groups.values():
+        for j in range(0, len(idx), batch_size):
+            chunk = idx[j : j + batch_size]
+            yield chunk, to_tensors([samples[i] for i in chunk], covariates)
+
+
 def _select_covariates(s: Sample, names: Sequence[str]) -> np.ndarray:
     """(C, T + H) float32 with the covariates `names` of s, zeros for missing indicator covariates."""
     out = np.zeros((len(names), len(s.context) + len(s.target)), dtype=np.float32)

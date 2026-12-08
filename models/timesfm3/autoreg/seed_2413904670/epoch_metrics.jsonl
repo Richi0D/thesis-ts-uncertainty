@@ -1,0 +1,5 @@
+{"epoch": 1, "timestamp": "2026-12-08T03:59:40.853520", "train_loss": 195.44965816534366, "val_loss": 201.76913332939148, "learning_rate": 9.9e-06}
+{"epoch": 2, "timestamp": "2026-12-08T05:56:50.457935", "train_loss": 171.69264561071182, "val_loss": 200.48854684829712, "learning_rate": 9.801e-06}
+{"epoch": 3, "timestamp": "2026-12-08T07:54:56.333759", "train_loss": 160.3310623363184, "val_loss": 200.28612685203552, "learning_rate": 9.70299e-06}
+{"epoch": 4, "timestamp": "2026-12-08T09:53:45.115716", "train_loss": 151.82090308986153, "val_loss": 201.96197986602783, "learning_rate": 9.6059601e-06}
+{"epoch": 5, "timestamp": "2026-12-08T11:53:44.281544", "train_loss": 141.64250385075712, "val_loss": 202.98732805252075, "learning_rate": 9.509900499e-06}

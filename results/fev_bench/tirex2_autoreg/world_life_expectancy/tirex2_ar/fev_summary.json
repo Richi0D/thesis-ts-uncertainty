@@ -1,0 +1,60 @@
+[
+  {
+    "model_name": "tirex2_ar",
+    "dataset_path": "autogluon/fev_datasets",
+    "dataset_config": "world_life_expectancy",
+    "horizon": 5,
+    "num_windows": 10,
+    "initial_cutoff": -50,
+    "window_step_size": 5,
+    "min_context_length": 1,
+    "max_context_length": null,
+    "seasonality": 1,
+    "eval_metric": "SQL",
+    "extra_metrics": [
+      "MASE",
+      {
+        "name": "WAPE",
+        "epsilon": 1.0
+      },
+      {
+        "name": "WQL",
+        "epsilon": 1.0
+      }
+    ],
+    "quantile_levels": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "target",
+    "generate_univariate_targets_from": null,
+    "known_dynamic_columns": [],
+    "past_dynamic_columns": [],
+    "static_columns": [],
+    "task_name": "world_life_expectancy",
+    "test_error": 1.712140424524279,
+    "training_time_s": null,
+    "inference_time_s": 1.8063446410087636,
+    "num_forecasts": 2370,
+    "dataset_fingerprint": "34b64743f43fc2a0",
+    "trained_on_this_dataset": false,
+    "fev_version": "0.10.0",
+    "SQL": 1.712140424524279,
+    "MASE": 1.534326887054617,
+    "WAPE": 0.012091450600837463,
+    "WQL": 0.013288517648021539,
+    "run": "tirex2_autoreg",
+    "variant": null,
+    "context_length": 2048,
+    "covariates": false
+  }
+]
