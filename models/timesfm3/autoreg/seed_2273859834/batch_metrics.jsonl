@@ -1,7 +1,0 @@
-{"epoch": 0, "batch": 30, "global_step": 30, "timestamp": "2026-12-07T17:04:25.461107", "train_loss": 275.72095671776805}
-{"epoch": 0, "batch": 61, "global_step": 61, "timestamp": "2026-12-07T17:35:19.437574", "train_loss": 252.21886187022733}
-{"epoch": 0, "batch": 92, "global_step": 92, "timestamp": "2026-12-07T18:06:12.772037", "train_loss": 221.94568528283028}
-{"epoch": 0, "batch": 123, "global_step": 123, "timestamp": "2026-12-07T18:37:05.495876", "train_loss": 209.75329310567147}
-{"epoch": 0, "batch": 154, "global_step": 154, "timestamp": "2026-12-07T19:07:57.685611", "train_loss": 203.34942278938908}
-{"epoch": 0, "batch": 185, "global_step": 185, "timestamp": "2026-12-07T19:38:50.094185", "train_loss": 198.64592474955384}
-{"epoch": 0, "batch": 216, "global_step": 216, "timestamp": "2026-12-07T20:12:15.241951", "train_loss": 197.0827865726937}
