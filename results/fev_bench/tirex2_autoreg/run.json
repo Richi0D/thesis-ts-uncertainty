@@ -109,6 +109,105 @@
           0.9
         ]
       }
+    },
+    "timesfm3": {
+      "name": "timesfm3"
+    },
+    "timesfm3_ft": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/finetune/seed_2273859834/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": false,
+        "feed_median": false,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "timesfm3_ar_clean": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/clean/last_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "timesfm3_ar": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/autoreg/seed_2413904670/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "timesfm3_ar_nomedian": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/autoreg/seed_2413904670/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": false,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": false,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "timesfm3_ar_m": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/autoreg_m/seed_2690221198/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": true,
+        "quantile_bounds": false
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "timesfm3_ar_mb": {
+      "name": "timesfm3",
+      "checkpoint": "../models/timesfm3/autoreg_mb/seed_644853659/best_model.pth",
+      "model_kwargs": {
+        "autoreg_mask": true,
+        "quantile_bounds": true
+      },
+      "forecast_kwargs": {
+        "autoregressive": true,
+        "feed_median": true,
+        "bound_quantiles": [
+          0.1,
+          0.9
+        ]
+      }
     }
   },
   "created": "2026-12-08T12:12:15",
