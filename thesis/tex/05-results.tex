@@ -4,8 +4,41 @@
 \chapter{Results}
 \label{sec:results}
 
-Space for Results
+\section{Metrics}
+\label{sec:metrics}
 
+Forecasts are evaluated with two metrics, following fev-bench (\citeauthor{fevbench}~\cite{fevbench}): the mean absolute scaled error (MASE) for the point forecast and the scaled quantile loss (SQL) for the probabilistic forecast. Time series in a benchmark differ by orders of magnitude in scale, so errors in raw units cannot be averaged across series. Both metrics therefore divide the error of each series by the in-sample error of a seasonal naive forecast on its context,
+\begin{equation}
+	s = \frac{1}{T - m} \sum_{t=m+1}^{T} \left| x_t - x_{t-m} \right|,
+	\label{eq:seasonal_scale}
+\end{equation}
+where $m$ is the seasonal period of the series (e.g.\ $m = 24$ for hourly data with a daily season, $m = 1$ if the series has no seasonality). The seasonal naive forecast repeats the value observed one season earlier. The scale $s$ is computed from the observed context only and does not depend on the model, so all models are scaled by the same value. In experiments that modify a series, e.g.\ by injecting a distribution shift into the context, $s$ is computed from the unmodified context, so that the modification changes the error but not the scale it is measured against. Series with an undefined scale ($T \le m$ or $s = 0$) are excluded from aggregation.
+
+\subsection{Mean Absolute Scaled Error (MASE)}
+\label{sec:mase}
+
+The MASE (\citeauthor{hyndman2006mase}~\cite{hyndman2006mase}) measures the accuracy of a point forecast. For models with a quantile output, the point forecast is the predicted median $\hat{y}_h^{0.5}$. For a single target series, the MASE over the forecast horizon is
+\begin{equation}
+	\text{MASE} = \frac{1}{s \cdot H} \sum_{h=1}^{H} \left| y_h - \hat{y}_h^{0.5} \right|,
+	\label{eq:mase}
+\end{equation}
+with the seasonal scale $s$ from Equation~\eqref{eq:seasonal_scale}. A MASE of $1$ means that the forecast over the horizon is as accurate as the seasonal naive forecast is on average within the context, values below $1$ are better. Because the median is the minimiser of the absolute error, the MASE is consistent with the median prediction of a quantile model.
+
+\subsection{Scaled Quantile Loss (SQL)}
+\label{sec:sql}
+
+The SQL evaluates the whole predicted distribution. It is the quantile loss from Equation~\eqref{eq:quantile_loss}, scaled in the same way as the MASE:
+\begin{equation}
+	\text{SQL} = \frac{2}{s \cdot K \cdot H} \sum_{h=1}^{H} \sum_{\tau \in \mathcal{Q}}
+	\begin{cases}
+		\tau \left(y_h - \hat{y}_h^{\tau}\right) & \text{if } \hat{y}_h^{\tau} \le y_h, \\
+		(1 - \tau) \left(\hat{y}_h^{\tau} - y_h\right) & \text{otherwise.}
+	\end{cases}
+	\label{eq:sql}
+\end{equation}
+The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the absolute error, so with this factor the term of the median equals the MASE of Equation~\eqref{eq:mase}. All models are evaluated on the common set of $K = 9$ quantile levels $\mathcal{Q} = \{0.1, 0.2, \hdots, 0.9\}$, even if they predict a finer grid. The SQL rewards a sharp distribution, but only if it is calibrated: a too narrow distribution is penalised whenever the observation falls outside the predicted quantiles, a too wide distribution through the distance of the outer quantiles to the observation. Averaged over the quantile levels, the quantile loss approximates the continuous ranked probability score (CRPS), so the SQL can be read as a scaled CRPS.
+
+For both metrics, the score of a task is the mean over all its series and forecast windows. A lower value is better for both metrics.
 
 
 %% 

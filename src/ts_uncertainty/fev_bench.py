@@ -33,7 +33,7 @@ they equal `task.evaluation_summary` of the same forecasts, i.e. the official fe
 With a modification the ground truth is the modified target, and the scale of MASE / SQL comes
 from the clean history (`scale_from="clean"`), so an injection in the context doesn't change the
 denominator. `per_sample` holds the same scaled errors per Sample (from `metrics.py`, scale from
-the Sample's context, not the full history).
+the Sample's context, not the full history; null where that scale is undefined or zero).
 
 What a Sample doesn't carry is left out: past-only dynamic covariates, static covariates and
 non-numeric known covariates. Known numeric covariates are only used with `covariates=True`.
@@ -1033,8 +1033,8 @@ def _sample_scores(task, w: FevWindow, samples, fc: QuantileForecast, scale_from
         "window": w.window,
         "item_id": [s.info["item_id"] for s in samples],
         "target_column": [s.info["target_column"] for s in samples],
-        "mase": np.nanmean(np.abs(y - fc.median), axis=1) / scale,
-        "sql": np.nanmean(ql, axis=1) / scale,
+        "mase": _scaled_or_null(np.nanmean(np.abs(y - fc.median), axis=1), scale),
+        "sql": _scaled_or_null(np.nanmean(ql, axis=1), scale),
     }
     if np.isclose(levels, 0.1).any() and np.isclose(levels, 0.9).any():
         lo, hi = fc.interval(0.8)
@@ -1046,6 +1046,13 @@ def _sample_scores(task, w: FevWindow, samples, fc: QuantileForecast, scale_from
         "context_length": [len(s.context) for s in samples],
     }
     return pl.DataFrame(cols, strict=False)
+
+
+def _scaled_or_null(err: np.ndarray, scale: np.ndarray) -> list[float | None]:
+    """err / scale per sample, None (null) where the scale is undefined or zero (excluded, as in fev)."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = err / scale  # (B,)
+    return [float(v) if np.isfinite(v) else None for v in x]
 
 
 def _row(df: pl.DataFrame, col: str, i: int) -> np.ndarray:
