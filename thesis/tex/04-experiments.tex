@@ -4,7 +4,174 @@
 \chapter{Experiments}
 \label{sec:experiments}
 
-Space for your experiments
+\section{Training and Test data}
+\label{sec:data}
+
+Some experiments includes fine-tuning of foundation models, train separate models and introduce distribution shift. For this case a set of data and different generators have to be created.
+
+Data can come from three different sources each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with observation noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
+
+Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first $T$ values form the context and the last $H$ values the target, $y_h = x_{T+h}$. Optional covariates have the shape $(T + H) \times C$, so they are also known over the forecast horizon. Each series also carries a seasonal period $m$ ($m = 1$ if the series has no seasonality), which is used by the statistical models and by the scaled metrics (Section~\ref{sec:metrics}). All parameters are drawn at random for every series from fixed ranges. Each generator and the injector use their own random number generator with a fixed seed, so all generated datasets are reproducible.
+
+\begin{figure}[htbp]
+	\centering
+	\resizebox{\linewidth}{!}{\input{data_pipeline}}
+	\caption[Data generation pipeline]{Data generation in two steps: a generator produces a clean series, and the injector optionally adds a distribution shift, observation noise, spikes and indicator covariates. The injector can also be applied to existing series, such as those from fev-bench. The curves are schematic.}
+	\label{fig:data_pipeline}
+\end{figure}
+
+
+\subsection{Synthetic Data}
+\label{sec:syntheticdata}
+
+The synthetic generator produces clean series that consist of a linear trend and seasonal patterns:
+\begin{equation}
+	x_t = c + b \, t + \sum_{p \in \mathcal{P}} A_p \, s_p(t + \varphi), \qquad t = 1, \hdots, T + H,
+	\label{eq:synthetic}
+\end{equation}
+where $c \sim \mathcal{U}(c_{\min}, c_{\max})$ is the level, $b \sim \mathcal{U}(b_{\min}, b_{\max})$ the slope per time step, $\mathcal{P}$ a set of $n_p$ seasonal periods drawn without replacement from a set of candidate periods, $A_p \sim \mathcal{U}(A_{\min}, A_{\max})$ the amplitude of period $p$ and $\varphi$ a random phase offset, so that the series do not all start at the same phase. The shape of each seasonal pattern is a random truncated Fourier series with $n_h$ harmonics,
+\begin{equation}
+	s_p(t) \propto \sum_{k=1}^{n_h} \alpha_k \sin\left(\frac{2 \pi k t}{p}\right) + \beta_k \cos\left(\frac{2 \pi k t}{p}\right), \qquad \alpha_k, \beta_k \sim \mathcal{N}\left(0, \frac{1}{k^2}\right),
+	\label{eq:seasonal_shape}
+\end{equation}
+normalised to a maximum absolute value of one. The variance of the coefficients decreases with $k$, so higher harmonics are weaker. A single harmonic gives a pure sine, more harmonics give sharper and less regular shapes. Noise, spikes and shifts are added afterwards by the injector.
+
+All ranges and the number of periods and harmonics are parameters of the generator and are adapted to each experiment. The default values, given in \autoref{tab:synthetic_params}, produce series with a scale of about one. The settings used in each experiment are stated with the experiment.
+
+\begin{table}[htbp]
+	\centering
+	\caption[Parameters of the synthetic generator]{Parameters of the synthetic generator and their default values.}
+	\label{tab:synthetic_params}
+	\begin{tabular}{llp{0.45\linewidth}}
+		\toprule
+		Parameter & Default & Description \\
+		\midrule
+		$(c_{\min}, c_{\max})$ & $(-1, 1)$ & range of the level \\
+		$(b_{\min}, b_{\max})$ & $(-0.01, 0.01)$ & range of the slope per time step \\
+		$(A_{\min}, A_{\max})$ & $(0.5, 2)$ & range of the amplitude per period \\
+		candidate periods & $\{7, 12, 24, 52\}$ & periods $\mathcal{P}$ is drawn from \\
+		$n_p$ & $1$ & number of superimposed periods \\
+		$n_h$ & $3$ & number of harmonics per period \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Optionally, the generator returns the sine and cosine of the seasonal phase $2 \pi (t + \varphi) / p$ of every period as covariates over the full window. Like calendar features, they are known in advance and give the timing of the season, but not its amplitude or shape. The seasonal period $m$ of a series is the period with the largest amplitude, or $m = 1$ without a seasonal component.
+
+
+\subsection{Chaotic Data}
+\label{sec:chaoticdata}
+
+Synthetic series of the form of Equation~\eqref{eq:synthetic} are easy to forecast once the period is known. As a harder but still controlled source, the chaotic generator uses trajectories of chaotic dynamical systems from dysts (\citeauthor{dysts}~\cite{dysts}). These series are deterministic, but aperiodic and sensitive to the initial condition, so the future cannot be extrapolated from a repeating pattern.
+
+The generator draws from 121 continuous-time chaotic systems of dysts, such as the Lorenz and the R\"ossler system, which were selected because they can be integrated reliably with the LSODA solver. For every series it draws the system, the observed coordinate, the sampling rate as the number of points per dominant period of the system, and the initial condition. The initial condition is the default of dysts, perturbed by $10\%$ and integrated for 20 dominant periods. This part of the trajectory is discarded, so the series starts on the attractor. The clean series is
+\begin{equation}
+	x_t = c + b \, t + A \, \tilde{z}_t,
+	\label{eq:chaotic}
+\end{equation}
+where $\tilde{z}_t$ is the observed coordinate, z-normalised with the mean and standard deviation of the context, $A \sim \mathcal{U}(0.5, 2)$ its amplitude, and $c$ and $b$ the level and the slope as in Equation~\eqref{eq:synthetic} (by default without trend). Few points per period give irregular series, many points smooth ones. The systems are aperiodic, so the seasonal period is $m = 1$.
+
+Some distribution shifts change the dynamics of the system itself. They cannot be added to a finished series and are therefore applied in the generator:
+\begin{itemize}
+	\item \textbf{Timescale}: while the shift is active, the integration step between two samples is multiplied by a factor $f \in [2, 4]$ or by $1/f$, so the system runs faster or slower.
+	\item \textbf{Parameter}: one parameter of the system is changed by $10$--$30\%$ with a random sign, and the trajectory continues from its current state under the new equations. This changes the geometry of the attractor.
+\end{itemize}
+The shift episodes are drawn in the same way as in the injector (Section~\ref{sec:injection}). Draws whose trajectory diverges or collapses onto a fixed point are rejected and redrawn. A series with a dynamics shift receives no second shift from the injector.
+
+In the experiments of this work, the first coordinate is observed with $20$ to $30$ points per dominant period, without level and trend and with $A = 1$, so the context has a mean of zero and a standard deviation of one.
+
+\begin{figure}[htbp]
+	\centering
+	\fbox{\parbox[c][5cm][c]{0.9\linewidth}{\centering
+		\textbf{Placeholder:} examples of chaotic series (\texttt{plot\_sample}), e.g.\ Lorenz, R\"ossler and two other systems; optionally one series with a timescale and one with a parameter shift.}}
+	\caption[Examples of chaotic series]{Examples of clean series from chaotic systems of dysts. The vertical line marks the forecast start.}
+	\label{fig:chaotic_examples}
+\end{figure}
+
+
+\subsection{Real Data}
+\label{sec:realdata}
+
+All datasets used in this work are from the energy domain. They contain time series at various intervals ranging from 5 to 60 minutes. 
+
+\begin{itemize}[]
+	\item OPSD Time Series (Europe)~\cite{opsd}: Energy load, energy generation, and price time series from 32 European countries. Only the stacked 15- and 60-minute datasets are used.
+	\item Open Energy Hub~\cite{openenergyhub}: A renewable energy and electricity demand dataset with exogenous variables at 5-minute intervals. Only the production and demand columns are used.
+	\item FETS Dataset~\cite{fetsdataset}: Contains time series from the European and international energy domain.
+\end{itemize}
+
+These individual sources were combined into a single dataset containing 361 different series in total. For each series, the last 30\% of timestamps are held out for testing and evaluation and further split with a ratio of 50\%. While the remaining 70\% are used for training. This creates a 70\%, 15\%, 15\% dataset split. In total, this amounts to around 17.7 million timesteps for training and around 7.6 million timesteps for testing and evaluation.
+
+A fixed random seed is used across all experiments to make the data splits deterministic and reproducible, which allows the different models to be compared on the exact same test dataset.
+
+For the experiments, windows of length $T + H$ are drawn at random from the test split. Every series is drawn with the same probability, independent of its length. Windows with missing values, with gaps in the timestamps or with a constant context are rejected and redrawn. The values can be z-normalised with the mean and standard deviation of the context, which gives them the same scale as the generated series. In the experiments of this work the raw values are kept, and the injector scales its perturbations relative to each series instead (Section~\ref{sec:injection}). The seasonal period is one day divided by the sampling interval, which gives $m = 288$, $96$ and $24$ for intervals of 5, 15 and 60 minutes. With a context of $T = 256$ steps, the daily season of the 5-minute series is longer than the context. These series have no seasonal scale and receive no score (Section~\ref{sec:metrics}).
+
+
+\subsection{Injection of Distribution Shifts}
+\label{sec:injection}
+
+The injector maps a clean series to a perturbed one. It applies, in this order, one distribution shift, observation noise and spikes, and appends indicator covariates. It works on any series, regardless of the generator. Every injected perturbation is stored together with the series, i.e.\ the shift type, the time steps of the shift and its magnitude, and the positions of the spikes. A series carries at most one shift.
+
+\paragraph{Shift episodes.}
+A shift is active during an episode $[\tau, e)$ that starts at a change point $\tau$. The change point is drawn uniformly from a range given as a fraction of a region of the window, by default from $0.5$ to $1.0$ of the whole window. The region defines where a shift is placed and whether the model can see it (\autoref{tab:shift_regions}). A shift only in the horizon cannot be detected from the context, so it tests whether the predicted uncertainty covers an unseen change. A shift only in the context tests whether a model recovers after the series returns to normal, and a shift that starts in the context and persists tests whether a model adapts to the new regime.
+
+\begin{table}[htbp]
+	\centering
+	\caption[Regions of the shift episodes]{Placement of a shift episode $[\tau, e)$ in the window of length $T + H$.}
+	\label{tab:shift_regions}
+	\begin{tabular}{llp{0.45\linewidth}}
+		\toprule
+		Region & Change point $\tau$ & Episode \\
+		\midrule
+		any & in $T + H$ & until the end of the window \\
+		horizon & in the horizon & until the end of the window, never visible in the context \\
+		context & in the context & until the forecast start, the horizon is back to normal \\
+		both & in the context & until the end of the window, visible in the context and persists \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Alternatively, a shift can be recurring. It then has two episodes with the same type and magnitude. The first one lies entirely in the context, its length $d$ is drawn as $10$ to $25\%$ of $T$, and it is followed by at least $d$ normal time steps before the forecast start. The second episode starts at a random time step in the horizon and has the same length $d$, unless the window ends first. This tests whether a model learns the shift from the context and expects it again in the horizon.
+
+\paragraph{Shift types.}
+For every series, one of four shift types is drawn. With $I_t = 1$ inside an episode and $I_t = 0$ otherwise, the shifted series is
+\begin{align}
+	\text{level:} & \quad x'_t = x_t + \delta \, I_t, \label{eq:shift_level} \\
+	\text{trend:} & \quad x'_t = x_t + \delta_b \, (t - \tau) \, I_t, \label{eq:shift_trend} \\
+	\text{amplitude:} & \quad x'_t = \ell_t + f^{I_t} \left(x_t - \ell_t\right), \label{eq:shift_amplitude} \\
+	\text{noise:} & \quad \sigma'_t = f^{I_t} \, \sigma, \label{eq:shift_noise}
+\end{align}
+where $|\delta| \in [1, 3]$ is the level jump and $|\delta_b| \in [0.01, 0.05]$ the change of the slope per time step, both with a random sign. The factor $f \in [2, 4]$ is used directly or as $1/f$ with equal probability, so the amplitude or the noise increases or decreases. For the amplitude shift, $\ell_t$ is a linear trend fitted to the series outside the episodes, so the deviation from the trend is scaled. On a series without a periodic or chaotic component it has almost no effect. The noise shift scales the standard deviation $\sigma$ of the observation noise. If no observation noise is added otherwise, it adds noise only during the episode. For a recurring trend shift, the added ramp starts at zero at the beginning of each episode, and the series returns to its normal path at the end of it.
+
+\paragraph{Observation noise and spikes.}
+Gaussian observation noise $x'_t = x_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, 1)$ and $\sigma \sim \mathcal{U}(0.05, 0.3)$ can be added to the whole window, only to the context or only to the horizon. Spikes are sparse outliers $x'_t = x_t + s_t$ with a height $|s_t| \in [2, 5]$ and a random sign. They occur either at random, at every time step with probability $p$, or periodically every $k$ time steps from a random phase. All periodic spikes of a series share the same height and sign, and their pattern continues across the forecast start, so it can be learned from the context. Like noise, spikes can be restricted to the context or to the horizon.
+
+\paragraph{Relative magnitudes.}
+All default magnitudes assume a series with a scale of about one, as produced by the generators. For real series of any scale, all additive magnitudes ($\sigma$, $s_t$, $\delta$ and $\delta_b$) are multiplied by the standard deviation of the clean context. Models that standardise their input with the context statistics then see the same perturbation strength on every series. The factors $f$ are relative already and are not scaled.
+
+\paragraph{Indicator covariates.}
+The injector can append covariates over the full window of length $T + H$, so they are also known over the forecast horizon. The shift indicator is $I_t$, one while a shift episode is active and zero otherwise. The spike indicator is $+1$ at upward spikes, $-1$ at downward spikes and zero otherwise, similar to a known event calendar. Both indicators tell the model when a change happens, but not its type or magnitude. They are appended after the covariates of the source, e.g.\ the seasonal phase features of the synthetic generator.
+
+\paragraph{Missing values.}
+Missing values in real series are kept. The standard deviation of the context and the linear trend of the amplitude shift are computed from the observed values only, spikes are only placed on observed values, and a missing value stays missing.
+
+\begin{figure}[htbp]
+	\centering
+	\fbox{\parbox[c][7cm][c]{0.9\linewidth}{\centering
+		\textbf{Placeholder:} one series per shift type (level, trend, amplitude, noise) and one recurring shift (\texttt{plot\_sample}), with the shift episode shaded; optionally one panel with random and one with periodic spikes, and the shift / spike indicator covariates below.}}
+	\caption[Examples of injected shifts]{The same clean series with each shift type, a recurring shift and spikes. Shaded areas mark the shift episodes, the vertical line marks the forecast start.}
+	\label{fig:injection_examples}
+\end{figure}
+
+
+\begin{figure}[htbp]
+	\centering
+	\fbox{\parbox[c][5cm][c]{0.9\linewidth}{\centering
+			\textbf{Placeholder:} examples of synthetic series (\texttt{plot\_sample}), e.g.\ $n_h = 1$ (pure sine), $n_h = 3$, two superimposed periods, with trend; context and target marked.}}
+	\caption[Examples of synthetic series]{Examples of clean synthetic series with different numbers of harmonics and periods. The vertical line marks the forecast start.}
+	\label{fig:synthetic_examples}
+\end{figure}
+
 
 
 

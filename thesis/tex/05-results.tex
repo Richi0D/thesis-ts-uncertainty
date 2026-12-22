@@ -4,6 +4,8 @@
 \chapter{Results}
 \label{sec:results}
 
+
+
 \section{Metrics}
 \label{sec:metrics}
 
@@ -12,7 +14,7 @@ Forecasts are evaluated with two metrics, following fev-bench (\citeauthor{fevbe
 	s = \frac{1}{T - m} \sum_{t=m+1}^{T} \left| x_t - x_{t-m} \right|,
 	\label{eq:seasonal_scale}
 \end{equation}
-where $m$ is the seasonal period of the series (e.g.\ $m = 24$ for hourly data with a daily season, $m = 1$ if the series has no seasonality). The seasonal naive forecast repeats the value observed one season earlier. The scale $s$ is computed from the observed context only and does not depend on the model, so all models are scaled by the same value. In experiments that modify a series, e.g.\ by injecting a distribution shift into the context, $s$ is computed from the unmodified context, so that the modification changes the error but not the scale it is measured against. Series with an undefined scale ($T \le m$ or $s = 0$) are excluded from aggregation.
+where $m$ is the seasonal period of the series (e.g.\ $m = 24$ for hourly data with a daily season, $m = 1$ if the series has no seasonality). The scale $s$ is only computed from the observed context and does not depend on the model, so all models are scaled by the same value. In experiments that modify a series, e.g.\ by injecting a distribution shift into the context, $s$ is computed from the unmodified context, so that the modification changes the error but not the scale it is measured against. Series with an undefined scale ($T \le m$ or $s = 0$) receive no score and do not contribute to any aggregation. For both metrics, the score of a task is the mean over all its series and forecast windows. A lower value is better for both metrics.
 
 \subsection{Mean Absolute Scaled Error (MASE)}
 \label{sec:mase}
@@ -22,7 +24,7 @@ The MASE (\citeauthor{hyndman2006mase}~\cite{hyndman2006mase}) measures the accu
 	\text{MASE} = \frac{1}{s \cdot H} \sum_{h=1}^{H} \left| y_h - \hat{y}_h^{0.5} \right|,
 	\label{eq:mase}
 \end{equation}
-with the seasonal scale $s$ from Equation~\eqref{eq:seasonal_scale}. A MASE of $1$ means that the forecast over the horizon is as accurate as the seasonal naive forecast is on average within the context, values below $1$ are better. Because the median is the minimiser of the absolute error, the MASE is consistent with the median prediction of a quantile model.
+with the seasonal scale $s$ from Equation~\eqref{eq:seasonal_scale}.
 
 \subsection{Scaled Quantile Loss (SQL)}
 \label{sec:sql}
@@ -36,9 +38,13 @@ The SQL evaluates the whole predicted distribution. It is the quantile loss from
 	\end{cases}
 	\label{eq:sql}
 \end{equation}
-The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the absolute error, so with this factor the term of the median equals the MASE of Equation~\eqref{eq:mase}. All models are evaluated on the common set of $K = 9$ quantile levels $\mathcal{Q} = \{0.1, 0.2, \hdots, 0.9\}$, even if they predict a finer grid. The SQL rewards a sharp distribution, but only if it is calibrated: a too narrow distribution is penalised whenever the observation falls outside the predicted quantiles, a too wide distribution through the distance of the outer quantiles to the observation. Averaged over the quantile levels, the quantile loss approximates the continuous ranked probability score (CRPS), so the SQL can be read as a scaled CRPS.
+The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the absolute error, so with this factor the term of the median equals the MASE of Equation~\eqref{eq:mase}. All models are evaluated on the common set of $K = 9$ quantile levels $\mathcal{Q} = \{0.1, 0.2, \hdots, 0.9\}$, even if they predict a finer grid. The SQL rewards a confident model with a sharp distribution, but only if it is calibrated. If all predicted quantiles equal the observed value, the loss is zero, which is the best possible score. But the SQL penalises wrong forecasts heavily, so it is better for the model to predict a calibrated distribution that reflects the actual uncertainty.
 
-For both metrics, the score of a task is the mean over all its series and forecast windows. A lower value is better for both metrics.
+
+\subsection{fev-bench}
+\label{sec:fevbench}
+
+Experiments and models are evaluated on fev-bench (\citeauthor{fevbench}~\cite{fevbench}), a benchmark of 100 forecasting tasks from seven application domains with different frequencies, forecast horizons and seasonal periods. Although 46 of the tasks provide covariates, these are not used in this thesis. The tasks are kept, but the models only receive the past values of the target series. All time series foundation models described in \autoref{sec:foundationmodels} report results on fev-bench, which provides a reference for the results in this thesis. Unless stated otherwise, MASE and SQL are reported as the arithmetic mean over all tasks. Each experiment section states whether the full benchmark or a subset is used.
 
 
 %% 

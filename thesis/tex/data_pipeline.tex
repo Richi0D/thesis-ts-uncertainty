@@ -1,0 +1,65 @@
+% Data generation pipeline (Figure fig:data_pipeline)
+% Preamble: \usepackage{tikz}
+%           \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{dpBlue}{HTML}{2F5D8A}
+\definecolor{dpOrange}{HTML}{B8601B}
+\definecolor{dpGray}{HTML}{6B6B6B}
+\begin{tikzpicture}[
+	font=\footnotesize,
+	box/.style={draw=dpBlue, fill=white, rounded corners=2pt, line width=.6pt, inner sep=4pt, align=center},
+	src/.style={box, minimum width=3.7cm, minimum height=1.75cm},
+	flow/.style={-{Stealth[length=5pt]}, line width=.7pt, draw=black!75},
+	curve/.style={line width=.6pt, line join=round},
+	lab/.style={align=center, inner sep=1pt},
+]
+	% --- sources ---
+	\node[src] (syn) at (0,0) {};
+	\node[src] (cha) at (0,-1.95) {};
+	\node[src] (real) at (0,-3.9) {};
+	\node[src, draw=dpGray, dashed] (fev) at (0,-6.45) {};
+	\foreach \n/\t/\s in {
+		syn/Synthetic/trend + seasonality,
+		cha/Chaotic/trajectory of a system,
+		real/Real/window of a real series,
+		fev/fev-bench/existing benchmark series}
+		\node[lab, anchor=north] at ([yshift=-3pt]\n.north) {\textbf{\t}\\[-1pt]{\scriptsize \s}};
+	\draw[curve, dpBlue, shift={([xshift=-1.45cm,yshift=.14cm]syn.south)}] plot coordinates {(0.00,0.14) (0.06,0.25) (0.12,0.33) (0.19,0.36) (0.25,0.34) (0.31,0.28) (0.37,0.18) (0.43,0.09) (0.49,0.02) (0.56,0.00) (0.62,0.03) (0.68,0.12) (0.74,0.22) (0.80,0.33) (0.86,0.41) (0.93,0.45) (0.99,0.43) (1.05,0.36) (1.11,0.27) (1.17,0.17) (1.23,0.11) (1.30,0.09) (1.36,0.12) (1.42,0.20) (1.48,0.31) (1.54,0.42) (1.60,0.50) (1.67,0.53) (1.73,0.51) (1.79,0.45) (1.85,0.35) (1.91,0.26) (1.97,0.19) (2.04,0.17) (2.10,0.21) (2.16,0.29) (2.22,0.40) (2.28,0.50) (2.34,0.59) (2.41,0.62) (2.47,0.60) (2.53,0.53) (2.59,0.44) (2.65,0.34) (2.71,0.28) (2.78,0.26) (2.84,0.29) (2.90,0.37)};
+	\draw[curve, dpBlue, shift={([xshift=-1.45cm,yshift=.14cm]cha.south)}] plot coordinates {(0.00,0.36) (0.03,0.42) (0.06,0.51) (0.09,0.59) (0.12,0.54) (0.15,0.41) (0.18,0.33) (0.21,0.29) (0.24,0.27) (0.27,0.25) (0.31,0.21) (0.34,0.14) (0.37,0.05) (0.40,0.02) (0.43,0.12) (0.46,0.23) (0.49,0.29) (0.52,0.31) (0.55,0.32) (0.58,0.33) (0.61,0.36) (0.64,0.42) (0.67,0.52) (0.70,0.61) (0.73,0.53) (0.76,0.39) (0.79,0.31) (0.82,0.27) (0.85,0.25) (0.89,0.22) (0.92,0.16) (0.95,0.08) (0.98,0.03) (1.01,0.10) (1.04,0.20) (1.07,0.26) (1.10,0.28) (1.13,0.28) (1.16,0.27) (1.19,0.24) (1.22,0.18) (1.25,0.09) (1.28,0.00) (1.31,0.06) (1.34,0.20) (1.37,0.28) (1.40,0.32) (1.43,0.34) (1.47,0.37) (1.50,0.42) (1.53,0.50) (1.56,0.57) (1.59,0.54) (1.62,0.43) (1.65,0.35) (1.68,0.32) (1.71,0.31) (1.74,0.31) (1.77,0.32) (1.80,0.33) (1.83,0.37) (1.86,0.44) (1.89,0.56) (1.92,0.62) (1.95,0.48) (1.98,0.34) (2.01,0.27) (2.05,0.24) (2.08,0.20) (2.11,0.15) (2.14,0.09) (2.17,0.05) (2.20,0.10) (2.23,0.18) (2.26,0.23) (2.29,0.24) (2.32,0.23) (2.35,0.19) (2.38,0.13) (2.41,0.06) (2.44,0.05) (2.47,0.13) (2.50,0.21) (2.53,0.25) (2.56,0.26) (2.59,0.24) (2.63,0.21) (2.66,0.14) (2.69,0.06) (2.72,0.03) (2.75,0.12) (2.78,0.22) (2.81,0.27) (2.84,0.28) (2.87,0.28) (2.90,0.28)};
+	\draw[curve, dpBlue, shift={([xshift=-1.45cm,yshift=.14cm]real.south)}] plot coordinates {(0.00,0.34) (0.06,0.42) (0.12,0.44) (0.19,0.48) (0.25,0.38) (0.31,0.17) (0.37,0.20) (0.43,0.28) (0.49,0.42) (0.56,0.35) (0.62,0.31) (0.68,0.22) (0.74,0.25) (0.80,0.29) (0.86,0.43) (0.93,0.43) (0.99,0.62) (1.05,0.38) (1.11,0.33) (1.17,0.22) (1.23,0.18) (1.30,0.26) (1.36,0.35) (1.42,0.43) (1.48,0.35) (1.54,0.33) (1.60,0.11) (1.67,0.16) (1.73,0.23) (1.79,0.42) (1.85,0.31) (1.91,0.24) (1.97,0.16) (2.04,0.00) (2.10,0.14) (2.16,0.28) (2.22,0.48) (2.28,0.57) (2.34,0.41) (2.41,0.22) (2.47,0.14) (2.53,0.23) (2.59,0.40) (2.65,0.46) (2.71,0.45) (2.78,0.32) (2.84,0.17) (2.90,0.09)};
+	\draw[curve, dpGray, shift={([xshift=-1.45cm,yshift=.14cm]fev.south)}] plot coordinates {(0.00,0.27) (0.06,0.34) (0.12,0.52) (0.19,0.53) (0.25,0.52) (0.31,0.53) (0.37,0.43) (0.43,0.34) (0.49,0.27) (0.56,0.31) (0.62,0.23) (0.68,0.31) (0.74,0.29) (0.80,0.30) (0.86,0.35) (0.93,0.38) (0.99,0.43) (1.05,0.51) (1.11,0.57) (1.17,0.62) (1.23,0.57) (1.30,0.62) (1.36,0.52) (1.42,0.38) (1.48,0.42) (1.54,0.40) (1.60,0.33) (1.67,0.43) (1.73,0.40) (1.79,0.46) (1.85,0.40) (1.91,0.38) (1.97,0.28) (2.04,0.25) (2.10,0.27) (2.16,0.31) (2.22,0.38) (2.28,0.50) (2.34,0.40) (2.41,0.39) (2.47,0.28) (2.53,0.27) (2.59,0.19) (2.65,0.11) (2.71,0.07) (2.78,0.01) (2.84,0.03) (2.90,0.00)};
+	\begin{scope}[on background layer]
+		\node[fit=(syn)(cha)(real), inner sep=5pt, fill=dpBlue!8, rounded corners=3pt] (gen) {};
+	\end{scope}
+	\node[lab, anchor=south, text=dpBlue] at (gen.north) {\textbf{Generators}};
+
+	% --- clean series ---
+	\node[box, minimum width=2.9cm, minimum height=1.9cm] (clean) at (4.05,-1.95) {};
+	\node[lab, anchor=north] at ([yshift=-4pt]clean.north) {\textbf{Clean series}\\[-1pt]{\scriptsize $x_1,\dots,x_{T+H}$}};
+	\draw[curve, dpBlue, shift={([xshift=-1.25cm,yshift=.16cm]clean.south)}] plot coordinates {(0.00,0.17) (0.05,0.30) (0.11,0.40) (0.16,0.44) (0.21,0.42) (0.27,0.33) (0.32,0.22) (0.37,0.11) (0.43,0.02) (0.48,0.00) (0.53,0.04) (0.59,0.14) (0.64,0.27) (0.69,0.40) (0.74,0.50) (0.80,0.54) (0.85,0.52) (0.90,0.44) (0.96,0.32) (1.01,0.21) (1.06,0.13) (1.12,0.10) (1.17,0.14) (1.22,0.24) (1.28,0.37) (1.33,0.51) (1.38,0.61) (1.44,0.65) (1.49,0.62) (1.54,0.54) (1.60,0.43) (1.65,0.31) (1.70,0.23) (1.76,0.21) (1.81,0.25) (1.86,0.35) (1.91,0.48) (1.97,0.61) (2.02,0.71) (2.07,0.75) (2.13,0.73) (2.18,0.64) (2.23,0.53) (2.29,0.42) (2.34,0.33) (2.39,0.31) (2.45,0.35) (2.50,0.45)};
+
+	% --- injector ---
+	\node[box, draw=dpOrange, fill=dpOrange!8, minimum width=2.7cm, inner sep=5pt] (inj) at (7.6,-1.95)
+		{\textbf{Injector}\\[3pt]
+		 distribution shift\\ observation noise\\ spikes\\ indicator covariates};
+
+	% --- output ---
+	\node[box, draw=black!75, minimum width=3.1cm, minimum height=3.5cm] (out) at (11.35,-1.95) {};
+	\node[lab, anchor=north] at ([yshift=-4pt]out.north) {\textbf{Final series}};
+	\begin{scope}[shift={([xshift=-1.35cm,yshift=1.45cm]out.south)}]
+		\fill[black!8] (2.05,-.05) rectangle (2.7,1.25);
+		\draw[curve, dpOrange] plot coordinates {(0.00,0.42) (0.06,0.46) (0.11,0.53) (0.17,0.58) (0.23,0.55) (0.29,0.48) (0.34,0.41) (0.40,0.34) (0.46,0.33) (0.52,0.30) (0.57,0.31) (0.63,0.78) (0.69,0.42) (0.75,0.54) (0.80,0.54) (0.86,0.65) (0.92,0.60) (0.98,0.55) (1.03,0.49) (1.09,0.40) (1.15,0.00) (1.21,0.38) (1.26,0.37) (1.32,0.39) (1.38,0.52) (1.44,0.53) (1.49,0.70) (1.55,1.06) (1.61,1.05) (1.67,1.07) (1.72,1.00) (1.78,0.86) (1.84,0.83) (1.90,0.83) (1.95,0.87) (2.01,0.87) (2.07,0.96) (2.13,1.08) (2.18,1.11) (2.24,1.15) (2.30,1.13) (2.36,1.02) (2.41,0.96) (2.47,0.83) (2.53,0.86) (2.59,0.90) (2.64,0.84) (2.70,0.98)};
+		\draw[densely dashed, dpGray, line width=.5pt] (2.05,-.05) -- (2.05,1.25);
+		\node[lab, anchor=north, font=\scriptsize] at (1.02,-.08) {\strut context $T$};
+		\node[lab, anchor=north, font=\scriptsize] at (2.37,-.08) {\strut$H$};
+	\end{scope}
+	\node[lab, anchor=south, font=\scriptsize] at ([yshift=4pt]out.south)
+		{covariates, period $m$,\\ shift labels};
+
+	% --- flow ---
+	\draw[flow] (gen.east |- clean) -- (clean);
+	\draw[flow] (clean) -- (inj);
+	\draw[flow] (inj) -- (out);
+	\draw[flow, dashed, draw=dpGray] (fev.east) -| (inj.south);
+	%\draw[flow] (clean.north) -- ++(0,.95) coordinate (by) -- (by -| out.north) -- (out.north);
+	%\node[lab, anchor=south, font=\scriptsize] at ([yshift=1pt]by -| inj) {without perturbation};
+\end{tikzpicture}
