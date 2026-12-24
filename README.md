@@ -151,7 +151,7 @@ Series without a valid window are dropped (`sampler.series_ids` lists the rest).
 | `spike_period` | `None` | If set, spikes occur every `spike_period` steps from a random phase (over the whole window, so the pattern continues across the forecast start) instead of at random steps. All periodic spikes of a series share one height and sign, so the pattern can be learned from the context. `spike_prob` is then ignored. |
 | `shift` | `False` | One abrupt distribution shift at a random change point τ (see below). |
 | `shift_covariate` | `False` | Adds shift covariates over T + H (all zeros if the series has no shift). `True` means `"step"`; a string or a list of variants adds one column each, in the given order (see the table below). |
-| `relative` | `False` | Multiplies all additive magnitudes (noise std, spike height, level jump, slope change) by the std of the clean context, stored as `info["injection_scale"]`. Use it for unnormalised series of any scale, e.g. `RealSampler(normalize="none")`. Models that standardise with the context then see the same perturbation strength on every series. Scale factors (`shift_scale_range`) are already relative. `inj(sample, relative=True)` overrides it per sample, so one injector can serve normalised and unnormalised sources. |
+| `relative` | `True` | Multiplies all additive magnitudes (noise std, spike height, level jump, slope change) by the std of the clean context, stored as `info["injection_scale"]`. Use it for unnormalised series of any scale, e.g. `RealSampler(normalize="none")`. Models that standardise with the context then see the same perturbation strength on every series. Scale factors (`shift_scale_range`) are already relative. `inj(sample, relative=True)` overrides it per sample, so one injector can serve normalised and unnormalised sources. |
 | `spike_covariate` | `False` | Adds a signed pulse-indicator covariate over T + H that is +1 at upward and −1 at downward spikes (0 elsewhere), like a known event calendar with the event direction. It does not give the spike height. Requires `spikes=True`. |
 
 Indicator covariates are appended after any covariates the source already returned.
@@ -185,12 +185,12 @@ For each series, the injector draws one shift type from `shift_types`:
 | --- | --- | --- |
 | `level` | level jumps up or down | `shift_level_range` |
 | `trend` | slope changes | `shift_slope_range` |
-| `noise` | noise std is multiplied or divided by a factor | `shift_scale_range` |
+| `noise` | noise std is multiplied by a factor > 1 (always more noise) | `shift_scale_range` |
 | `amplitude` | deviation from the linear trend (fitted outside the shift) is multiplied or divided by a factor | `shift_scale_range` |
 
-`noise` with `noise=False` adds noise only during the shift. `amplitude` on a series without a periodic or chaotic component has almost no effect. The default magnitude ranges assume the series has a scale of about 1. For other series, use `relative=True`, standardise first, or rescale the shift and spike ranges. Missing values (NaN) are ignored: the context std and the amplitude baseline use the observed values only, spikes land only on observed values, and a missing value stays missing.
+`noise` multiplies the std of the added noise (drawn from `noise_std_range`) by the factor inside the episodes. With `noise=False`, no noise is added anywhere else, so the episodes get noise with std factor × drawn std and the rest of the series stays clean; likewise an episode outside `noise_region`. `shift_scale_range` must have a lower bound of at least 1. `amplitude` on a series without a periodic or chaotic component has almost no effect. The default magnitude ranges assume the series has a scale of about 1. For other series, use `relative=True`, standardise first, or rescale the shift and spike ranges. Missing values (NaN) are ignored: the context std and the amplitude baseline use the observed values only, spikes land only on observed values, and a missing value stays missing.
 
-`inj(sample, shift_point=0.6, shift_type="level", shift_sign=1)` forces a specific shift on one sample, even with `shift=False`. `shift_sign` fixes the direction: `+1` shifts the level or slope up or multiplies the noise / amplitude by the factor, `-1` shifts down or divides by it; `None` (default) picks the direction at random.
+`inj(sample, shift_point=0.6, shift_type="level", shift_sign=1)` forces a specific shift on one sample, even with `shift=False`. `shift_sign` fixes the direction: `+1` shifts the level or slope up or multiplies the noise / amplitude by the factor, `-1` shifts down or divides by it; `None` (default) picks the direction at random. A `noise` shift always goes up: `shift_sign=-1` is refused for `shift_type="noise"` and ignored when the noise type is drawn.
 
 #### Recurring Shifts
 

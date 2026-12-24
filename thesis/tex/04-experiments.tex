@@ -9,14 +9,14 @@
 
 Some experiments includes fine-tuning of foundation models, train separate models and introduce distribution shift. For this case a set of data and different generators have to be created.
 
-Data can come from three different sources each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with observation noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
+Data can come from three different sources each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with  noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
 
 Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first $T$ values form the context and the last $H$ values the target, $y_h = x_{T+h}$. Optional covariates have the shape $(T + H) \times C$, so they are also known over the forecast horizon. Each series also carries a seasonal period $m$ ($m = 1$ if the series has no seasonality), which is used by the statistical models and by the scaled metrics (Section~\ref{sec:metrics}). All parameters are drawn at random for every series from fixed ranges. Each generator and the injector use their own random number generator with a fixed seed, so all generated datasets are reproducible.
 
 \begin{figure}[htbp]
 	\centering
 	\resizebox{\linewidth}{!}{\input{data_pipeline}}
-	\caption[Data generation pipeline]{Data generation in two steps: a generator produces a clean series, and the injector optionally adds a distribution shift, observation noise, spikes and indicator covariates. The injector can also be applied to existing series, such as those from fev-bench. The curves are schematic.}
+	\caption[Data generation pipeline]{Data generation in two steps: a generator produces a clean series, and the injector optionally adds a distribution shift, noise, spikes and indicator covariates. The injector can also be applied to existing series, such as those from fev-bench. The curves are schematic.}
 	\label{fig:data_pipeline}
 \end{figure}
 
@@ -124,7 +124,7 @@ For the experiments, windows of length $T + H$ are drawn at random from the test
 \subsection{Injection of Distribution Shifts}
 \label{sec:injection}
 
-The injector maps a clean series to a perturbed one. It helps to experiment with different distribution shifts on the time series models. It applies one or multiple changes to a time series. First, a distribution shift (noise, level, trend, or amplitude) for a specific start point in the time series is applied. Then, noise and spikes can be added. Optionally, it appends indicator covariates for a distribution shift and spikes. It works on any series, regardless of the generator. A series carries at most one distribution shift. The modifications can be applied to different regions of the time series: context, horizon or both.
+The injector maps a clean series to a perturbed one. It helps to experiment with different distribution shifts on the time series models. It applies one or multiple changes to a time series. First, a distribution shift (noise, level, trend, or amplitude) for a specific start point in the time series is applied. Then, additive noise and spikes can be added to a whole region in the time series. Optionally, it appends indicator covariates for a distribution shift and spikes. It works on any series, regardless of the generator. A series carries at most one distribution shift. The modifications can be applied to different regions of the time series: context, horizon or both.
 
 \paragraph{Shift episodes.}
 The shift episodes defines where a distribution shift in the time series is active. A shift is active during an episode $[t_s, t_e)$ that starts at a change point $t_s$. The change point is drawn uniformly from a range given as a fraction of a region of the window, by default from $0.5$ to $1.0$ of the whole window. The region defines where a shift is placed and whether the model can see it (\autoref{tab:shift_regions}). A shift only in the horizon cannot be detected from the context, so it tests whether the predicted uncertainty covers an unseen change. A shift only in the context tests whether a model recovers after the series returns to normal, and a shift that starts in the context and persists tests whether a model adapts to the new regime.
@@ -147,6 +147,7 @@ The shift episodes defines where a distribution shift in the time series is acti
 
 Alternatively, a shift can be recurring. It then has two episodes with the same type and magnitude. The first one lies entirely in the context. Its length $d = \lfloor r\, T \rfloor$ is drawn with $r \sim \mathcal{U}(r_{\min}, r_{\max})$, and it is followed by at least $d$ normal time steps before the forecast start. The second episode starts at a random time step in the horizon and has the same length $d$, unless the window ends first. This tests whether a model learns the shift from the context and expects it again in the horizon.
 
+
 \paragraph{Shift types.}
 For every series, one of four shift types is drawn. With $I_t = 1$ inside an episode and $I_t = 0$ otherwise, the shifted series is
 \begin{align}
@@ -155,31 +156,33 @@ For every series, one of four shift types is drawn. With $I_t = 1$ inside an epi
 	\text{amplitude:} & \quad x'_t = \ell_t + f^{I_t} \left(x_t - \ell_t\right), \label{eq:shift_amplitude} \\
 	\text{noise:} & \quad \sigma'_t = f^{I_t} \, \sigma, \label{eq:shift_noise}
 \end{align}
-where $|\delta| \sim \mathcal{U}(\delta_{\min}, \delta_{\max})$ is the level jump and $|\delta_b| \sim \mathcal{U}(b_{\min}, b_{\max})$ the change of the slope per time step, both with a random sign and in units of the standard deviation of the clean context. The factor $f \sim \mathcal{U}(f_{\min}, f_{\max})$ is used directly or as $1/f$ with equal probability, so the amplitude or the noise increases or decreases. For the trend shift, $t_s$ is the start of the episode that contains $t$. For a recurring shift, the added ramp therefore starts at zero at the beginning of each episode, and the series returns to its normal path at the end of it. For the amplitude shift, $\ell_t$ is a linear trend fitted to the series outside the episodes, so the deviation from the trend is scaled. On a series without a periodic or chaotic component it has almost no effect. The noise shift scales the standard deviation $\sigma$ of the observation noise. If no observation noise is added otherwise, it adds noise with standard deviation $\sigma$ only during the episode.
+where $|\delta| \sim \mathcal{U}(\delta_{\min}, \delta_{\max})$ is the level jump and $|\delta_b| \sim \mathcal{U}(b_{\min}, b_{\max})$ the change of the slope per time step, both with a random sign. The scale factor $f \sim \mathcal{U}(f_{\min}, f_{\max})$ with $f_{\min} \geq 1$ is used directly for the noise shift, so the noise always increases. For the amplitude shift it is replaced by $1/f$ with probability $0.5$, so the variation around the trend either grows or is damped. For the trend shift, $t_s$ is the start of the episode that contains $t$. For a recurring shift, the added ramp therefore starts at zero at the beginning of each episode, and the series returns to its normal path at the end of it. For the amplitude shift, $\ell_t$ is a linear trend fitted to the series outside the episodes, so the deviation from the trend is scaled. On a series without a periodic or chaotic component it has almost no effect. The noise shift changes the additive noise with standard deviation $\sigma$ (see below) inside the episode. If the series has additive noise, its standard deviation inside the episode is $f\sigma$ instead of $\sigma$. If it has no additive noise, noise with standard deviation $f\sigma$ is added only inside the episode, and the rest of the series stays unchanged.
 
-\paragraph{Observation noise and spikes.}
-Gaussian observation noise $x'_t = x_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, 1)$ and $\sigma \sim \mathcal{U}(\sigma_{\min}, \sigma_{\max})$ can be added to the whole window, only to the context or only to the horizon. Spikes are sparse outliers $x'_t = x_t + s_t$ with a height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\max})$ and a random sign. They occur either at random, at every time step with probability $p$, or periodically every $k$ time steps from a random phase. All periodic spikes of a series share the same height and sign, and their pattern continues across the forecast start, so it can be learned from the context. Like noise, spikes can be restricted to the context or to the horizon. As for the shifts, $\sigma$ and $s_t$ are given in units of the standard deviation of the clean context.
+\paragraph{Additive noise and spikes.}
+Gaussian noise $x'_t = x_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, 1)$ and $\sigma \sim \mathcal{U}(\sigma_{\min}, \sigma_{\max})$ perturbs the series without a change in its dynamics. It can be added to the whole window, only to the context or only to the horizon.
+Spikes are sparse outliers $x'_t = x_t + s_t$ with a height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\max})$ and a random sign. They occur either at random, at every time step with probability $p$, or periodically every $k$ time steps from a random phase. Random spikes have independent heights and signs. All periodic spikes of a series share one height and one sign, both drawn at random per series, and their pattern continues across the forecast start, so it can be learned from the context. Like noise, spikes can be restricted to the context or to the horizon.
 
 \begin{table}[htbp]
 	\centering
-\caption[Default parameters of the injection]{Default parameters of the injection, for a series with a scale of about one (see relative magnitudes); $r$ is a fraction of $T$.}
+	\caption[Default parameters of the injection]{Default parameters of the injection, for a series with a scale of about one (see relative magnitudes); $r$ is a fraction of $T$.}
 	\label{tab:injection_defaults}
 	\begin{tabular}{llll}
 		\toprule
 		Component & Parameter & Symbol & Default \\
 		\midrule
-		change point     & position (fraction of the region) & $t_s$                         & $\mathcal{U}(0.5, 1.0)$ \\
-		recurring shift  & episode length                    & $r_{\min}, r_{\max}$          & $0.1, 0.25$ \\
-		level shift      & jump                              & $\delta_{\min}, \delta_{\max}$ & $1, 3$ \\
-		trend shift      & slope change per step             & $b_{\min}, b_{\max}$          & $0.01, 0.05$ \\
-		amplitude, noise shift & factor                      & $f_{\min}, f_{\max}$          & $2, 4$ \\
-		observation noise & standard deviation               & $\sigma_{\min}, \sigma_{\max}$ & $0.05, 0.3$ \\
-		spikes           & height                            & $s_{\min}, s_{\max}$          & $2, 5$ \\
-		spikes           & probability per step              & $p$                           & $0.01$ \\
-		spikes           & period                            & $k$                           & none (random) \\
+		change point           & position (fraction of the region) & $t_s$                          & $\mathcal{U}(0.5, 1.0)$ \\
+		recurring shift        & episode length                    & $r_{\min}, r_{\max}$           & $0.1, 0.25$ \\
+		level shift            & jump                              & $\delta_{\min}, \delta_{\max}$ & $1, 3$ \\
+		trend shift            & slope change per step             & $b_{\min}, b_{\max}$           & $0.01, 0.05$ \\
+		amplitude, noise shift & scale factor                      & $f_{\min}, f_{\max}$           & $2, 4$ \\
+		additive noise         & standard deviation                & $\sigma_{\min}, \sigma_{\max}$ & $0.05, 0.3$ \\
+		spikes                 & height                            & $s_{\min}, s_{\max}$           & $2, 5$ \\
+		spikes                 & probability per step              & $p$                            & $0.01$ \\
+		spikes                 & period                            & $k$                            & none (random) \\
 		\bottomrule
 	\end{tabular}
 \end{table}
+
 
 \paragraph{Relative magnitudes.}
 All default magnitudes assume a series with a scale of about one, as produced by the generators. For real series of any scale, all additive magnitudes ($\sigma$, $s_t$, $\delta$ and $\delta_b$) are multiplied by the standard deviation of the clean context, computed over its observed values. Models that standardise their input with the context statistics then see the same perturbation strength on every series. The factors $f$ are relative already and are not scaled. The synthetic series are perturbed with the absolute magnitudes, the fev-bench series or real series with relative ones.
@@ -192,27 +195,9 @@ Missing values in real series are kept. The standard deviation of the context an
 
 \begin{figure}[htbp]
 	\centering
-	\fbox{\parbox[c][7cm][c]{0.9\linewidth}{\centering
-		\textbf{Placeholder:} one series per shift type (level, trend, amplitude, noise) and one recurring shift (\texttt{plot\_sample}), with the shift episode shaded; optionally one panel with random and one with periodic spikes, and the shift / spike indicator covariates below.}}
-	\caption[Examples of injected shifts]{The same clean series with each shift type, a recurring shift and spikes. Shaded areas mark the shift episodes, the vertical line marks the forecast start.}
-	\label{fig:injection_examples}
-\end{figure}
-
-
-\begin{figure}[htbp]
-	\centering
-	\fbox{\parbox[c][5cm][c]{0.9\linewidth}{\centering
-			\textbf{Placeholder:} examples of synthetic series (\texttt{plot\_sample}), e.g.\ $n_h = 1$ (pure sine), $n_h = 3$, two superimposed periods, with trend; context and target marked.}}
-	\caption[Examples of synthetic series]{Examples of clean synthetic series with different numbers of harmonics and periods. The vertical line marks the forecast start.}
-	\label{fig:synthetic_examples}
-\end{figure}
-
-\begin{figure}[htbp]
-	\centering
-	\fbox{\parbox[c][5cm][c]{0.9\linewidth}{\centering
-			\textbf{Placeholder:} examples of chaotic series (\texttt{plot\_sample}), e.g.\ Lorenz, R\"ossler and two other systems; optionally one series with a timescale and one with a parameter shift.}}
-	\caption[Examples of chaotic series]{Examples of clean series from chaotic systems of dysts. The vertical line marks the forecast start.}
-	\label{fig:chaotic_examples}
+	\includesvg[width=1.0\linewidth]{images/samples_generator_covariate}
+	\caption[Examples of data samples]{The clean series on left and the perturbed series on the right with a generated covariate.}
+	\label{fig:samples_generator}
 \end{figure}
 
 

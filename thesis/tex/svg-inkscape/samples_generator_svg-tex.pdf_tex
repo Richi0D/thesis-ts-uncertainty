@@ -1,0 +1,253 @@
+%% Creator: Inkscape 1.2.2 (b0a8486541, 2022-12-01), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'samples_generator_svg-tex.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{748.5bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.91382766)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{samples_generator_svg-tex.pdf}}%
+    \put(0.05761523,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.08624392,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.1148726,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.14350129,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.17212997,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20075866,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.22938735,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25801603,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.28664472,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.3152734,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.34390209,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.37253078,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.40115946,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.42978815,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.45841683,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{samples_generator_svg-tex.pdf}}%
+    \put(0.26803607,0.59368737){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{samples_generator_svg-tex.pdf}}%
+    \put(0.0506012,0.64300824){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0.0506012,0.69867513){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.5\end{tabular}}}}%
+    \put(0.0506012,0.75434202){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0.0506012,0.81000891){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.5\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{samples_generator_svg-tex.pdf}}%
+    \put(0.03161401,0.7239479){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{samples_generator_svg-tex.pdf}}%
+    \put(0.42613799,0.81162325){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{samples_generator_svg-tex.pdf}}%
+    \put(0.02209497,0.84639279){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Synthetic: original}\end{tabular}}}}%
+    \put(0.02209497,0.83136273){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}periods: 7 · season: 7\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{samples_generator_svg-tex.pdf}}%
+    \put(0.54759519,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.57622388,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.60485256,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.63348125,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.66210993,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.69073862,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.71936731,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.74799599,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.77662468,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.80525336,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.83388205,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.86251074,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.89113942,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.91976811,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.94839679,0.60871743){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{samples_generator_svg-tex.pdf}}%
+    \put(0.75801603,0.59368737){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{samples_generator_svg-tex.pdf}}%
+    \put(0.54058116,0.63895974){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0.54058116,0.68450537){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.5\end{tabular}}}}%
+    \put(0.54058116,0.73005101){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0.54058116,0.77559665){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.5\end{tabular}}}}%
+    \put(0.54058116,0.82114228){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{samples_generator_svg-tex.pdf}}%
+    \put(0.52159397,0.7239479){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{samples_generator_svg-tex.pdf}}%
+    \put(0.91611795,0.81162325){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.76152305,0.79759519){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{samples_generator_svg-tex.pdf}}%
+    \put(0.51207493,0.8507014){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Synthetic: injected}\end{tabular}}}}%
+    \put(0.51207493,0.83567134){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}periods: 7 · season: 7 · trend shift at t = 74\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{samples_generator_svg-tex.pdf}}%
+    \put(0.05761523,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.08624392,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.1148726,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.14350129,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.17212997,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20075866,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.22938735,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25801603,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.28664472,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.3152734,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.34390209,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.37253078,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.40115946,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.42978815,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.45841683,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{samples_generator_svg-tex.pdf}}%
+    \put(0.26803607,0.3001002){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{samples_generator_svg-tex.pdf}}%
+    \put(0.0506012,0.34942106){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2\end{tabular}}}}%
+    \put(0.0506012,0.39395458){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1\end{tabular}}}}%
+    \put(0.0506012,0.43848809){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.0506012,0.4830216){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0.0506012,0.52755511){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{samples_generator_svg-tex.pdf}}%
+    \put(0.03233322,0.43036072){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=17]{samples_generator_svg-tex.pdf}}%
+    \put(0.42613799,0.51803607){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=18]{samples_generator_svg-tex.pdf}}%
+    \put(0.02281418,0.55711423){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Chaotic: original}\end{tabular}}}}%
+    \put(0.02281418,0.54208417){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}system: FluidTrampoline\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=19]{samples_generator_svg-tex.pdf}}%
+    \put(0.54759519,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.57622388,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.60485256,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.63348125,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.66210993,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.69073862,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.71936731,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.74799599,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.77662468,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.80525336,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.83388205,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.86251074,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.89113942,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.91976811,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.94839679,0.31513026){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=20]{samples_generator_svg-tex.pdf}}%
+    \put(0.75801603,0.3001002){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=21]{samples_generator_svg-tex.pdf}}%
+    \put(0.54058116,0.34537256){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2\end{tabular}}}}%
+    \put(0.54058116,0.38180907){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1\end{tabular}}}}%
+    \put(0.54058116,0.41824558){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.54058116,0.45468209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0.54058116,0.4911186){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0.54058116,0.52755511){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}3\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=22]{samples_generator_svg-tex.pdf}}%
+    \put(0.52231318,0.43036072){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=23]{samples_generator_svg-tex.pdf}}%
+    \put(0.91611795,0.51803607){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.76152305,0.50400802){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=24]{samples_generator_svg-tex.pdf}}%
+    \put(0.51279414,0.55711423){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Chaotic: injected}\end{tabular}}}}%
+    \put(0.51279414,0.54208417){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}system: FluidTrampoline · trend shift at t = 74\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=25]{samples_generator_svg-tex.pdf}}%
+    \put(0.05761523,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.08624392,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.1148726,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.14350129,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.17212997,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20075866,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.22938735,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25801603,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.28664472,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.3152734,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.34390209,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.37253078,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.40115946,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.42978815,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.45841683,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=26]{samples_generator_svg-tex.pdf}}%
+    \put(0.26803607,0.00651303){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=27]{samples_generator_svg-tex.pdf}}%
+    \put(0.0506012,0.03356713){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.0506012,0.07210575){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}5,000\end{tabular}}}}%
+    \put(0.0506012,0.11064437){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}10,000\end{tabular}}}}%
+    \put(0.0506012,0.14918298){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}15,000\end{tabular}}}}%
+    \put(0.0506012,0.1877216){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}20,000\end{tabular}}}}%
+    \put(0.0506012,0.22626021){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}25,000\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=28]{samples_generator_svg-tex.pdf}}%
+    \put(0.01540973,0.13677355){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=29]{samples_generator_svg-tex.pdf}}%
+    \put(0.42613799,0.2244489){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=30]{samples_generator_svg-tex.pdf}}%
+    \put(0.00589069,0.26021997){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Real: original}\end{tabular}}}}%
+    \put(0.00589069,0.24518991){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}series: DE_LU_solar_generation_actual_15 · season: 96\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=31]{samples_generator_svg-tex.pdf}}%
+    \put(0.56462926,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.59325794,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}10\end{tabular}}}}%
+    \put(0.62188663,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.65051532,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}30\end{tabular}}}}%
+    \put(0.679144,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.70777269,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0.73640137,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.76503006,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}70\end{tabular}}}}%
+    \put(0.79365875,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.82228743,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}90\end{tabular}}}}%
+    \put(0.85091612,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.8795448,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}110\end{tabular}}}}%
+    \put(0.90817349,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.93680218,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}130\end{tabular}}}}%
+    \put(0.96543086,0.02154309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=32]{samples_generator_svg-tex.pdf}}%
+    \put(0.7750501,0.00651303){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=33]{samples_generator_svg-tex.pdf}}%
+    \put(0.55761523,0.03356713){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.55761523,0.08366733){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}10,000\end{tabular}}}}%
+    \put(0.55761523,0.13376754){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}20,000\end{tabular}}}}%
+    \put(0.55761523,0.18386774){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}30,000\end{tabular}}}}%
+    \put(0.55761523,0.23396794){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}40,000\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=34]{samples_generator_svg-tex.pdf}}%
+    \put(0.52242375,0.13677355){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=35]{samples_generator_svg-tex.pdf}}%
+    \put(0.93315202,0.2244489){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.77855711,0.21042084){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=36]{samples_generator_svg-tex.pdf}}%
+    \put(0.51290472,0.26352705){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Real: injected}\end{tabular}}}}%
+    \put(0.51290472,0.24849699){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}series: DE_LU_solar_generation_actual_15 · season: 96 · trend shift at t = 74\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=37]{samples_generator_svg-tex.pdf}}%
+    \put(0.07314629,0.88176353){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}context\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=38]{samples_generator_svg-tex.pdf}}%
+    \put(0.13326653,0.88176353){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}target\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=39]{samples_generator_svg-tex.pdf}}%
+    \put(0.00589069,0.89779559){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Original vs. injected samples}\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

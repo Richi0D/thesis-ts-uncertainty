@@ -16,7 +16,8 @@ Shift types (all work on any series):
 
     level      y_t += delta                         for t in [tau, end)
     trend      y_t += delta_slope * (t - tau)       for t in [tau, end)
-    noise      noise std scaled by a factor         for t in [tau, end)
+    noise      noise std multiplied by a factor > 1 for t in [tau, end)
+               (with noise=False: noise with std factor * std only in the episodes)
     amplitude  deviation from the linear trend      for t in [tau, end)
                (fitted outside the episodes) scaled by a factor
 
@@ -97,8 +98,9 @@ class Injector:
             Anything but "any" requires shift_recurring_prob=0.
         shift_level_range: range of the absolute level jump (sign is random).
         shift_slope_range: range of the absolute slope change (sign is random).
-        shift_scale_range: range of the scale factor for noise / amplitude shifts;
-            with probability 0.5 the reciprocal is used, so shifts go both up and down.
+        shift_scale_range: range of the scale factor (>= 1) for noise / amplitude shifts.
+            For amplitude the reciprocal is used with probability 0.5, so the variation
+            around the trend grows or is damped; noise shifts only increase the noise.
         shift_recurring_prob: probability that a drawn shift is recurring: one episode in the
             context, back to normal, then the same shift again from a random start in the horizon.
         shift_duration_range: range of the length of each recurring episode as a fraction of T;
@@ -151,6 +153,8 @@ class Injector:
         check_episode_ranges(shift_recurring_prob, shift_duration_range)
         if shift and not shift_types:
             raise ValueError("shift=True needs at least one shift type")
+        if not 1 <= shift_scale_range[0] <= shift_scale_range[1]:
+            raise ValueError("shift_scale_range must satisfy 1 <= low <= high")
         for name, region in (("noise_region", noise_region), ("spike_region", spike_region)):
             if region not in REGIONS:
                 raise ValueError(f"{name} {region!r} not in {REGIONS}")
@@ -199,8 +203,8 @@ class Injector:
         """Return a perturbed copy of sample.
 
         Passing any shift argument forces a shift, even if the injector has shift=False.
-        An explicit shift_type may be any of SHIFT_TYPES; "noise" with noise=False adds
-        noise only during the shift episodes.
+        An explicit shift_type may be any of SHIFT_TYPES; "noise" always increases the
+        noise, with noise=False it adds noise (std factor * drawn std) only in the episodes.
 
         Args:
             shift_point: change point as a fraction of T + H in [0, 1]; drawn from
@@ -213,7 +217,8 @@ class Injector:
                 sorted and non-overlapping, all with the same shift type and magnitude.
                 Can't be combined with shift_point or recurring.
             shift_sign: +1 for an upward shift (level/slope up, noise/amplitude factor >= 1),
-                -1 for a downward one (factor <= 1); random if None.
+                -1 for a downward one (factor <= 1); random if None. Noise shifts are
+                always upward: -1 is refused for an explicit "noise" and ignored for a drawn one.
             relative: overrides the injector's relative setting for this sample, e.g.
                 True for an unnormalised real sample with an injector shared across sources.
         """
@@ -248,6 +253,8 @@ class Injector:
                 shift_type = str(rng.choice(self.shift_types))
             elif shift_type not in SHIFT_TYPES:
                 raise ValueError(f"shift_type {shift_type} not in {SHIFT_TYPES}")
+            elif shift_type == "noise" and shift_sign == -1:
+                raise ValueError("a noise shift only increases the noise, shift_sign=-1 not allowed")
             own_shift = shift_type
 
         active = np.zeros(length, dtype=bool)  # mask of time steps inside a shift episode
@@ -278,12 +285,12 @@ class Injector:
 
         if self.noise or own_shift == "noise":
             noise_std = np.full(length, scale * rng.uniform(*self.noise_std_range))
+            # without additive noise only the episodes are noisy
             noisy = _region_mask(self.noise_region, T, H) if self.noise else np.zeros(length, dtype=bool)
             if own_shift == "noise":
-                factor = scale_factor(rng, self.shift_scale_range, shift_sign)
-                if self.noise:
-                    noise_std *= np.where(active, factor, 1.0)
-                noisy |= active
+                factor = scale_factor(rng, self.shift_scale_range, 1)  # always more noise
+                noise_std *= np.where(active, factor, 1.0)
+                noisy |= active  # the episode is noisy even outside noise_region
                 effect = np.log(factor) * active
                 shift_info = {"factor": factor}
             y += rng.normal(0.0, noise_std * noisy)

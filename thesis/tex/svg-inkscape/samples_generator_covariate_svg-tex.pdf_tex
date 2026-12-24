@@ -1,0 +1,269 @@
+%% Creator: Inkscape 1.2.2 (b0a8486541, 2022-12-01), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'samples_generator_covariate_svg-tex.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{770.25bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,1.14800389)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.05014606,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.10158733,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.15302861,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20446988,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25591115,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.30735243,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.3587937,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.41023498,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.25462512,0.83982473){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.04333009,0.89393518){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2.0\end{tabular}}}}%
+    \put(0.04333009,0.92871053){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1.5\end{tabular}}}}%
+    \put(0.04333009,0.96348588){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1.0\end{tabular}}}}%
+    \put(0.04333009,0.99826123){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−0.5\end{tabular}}}}%
+    \put(0.04333009,1.03303658){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.01821807,0.96640701){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.38149216,1.05160662){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.00896783,1.08617709){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Synthetic: original}\end{tabular}}}}%
+    \put(0.00896783,1.07157144){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}periods: 12 · season: 12\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.85443038){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.83982473){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.8661149){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−4\end{tabular}}}}%
+    \put(0.57010711,0.90939089){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−3\end{tabular}}}}%
+    \put(0.57010711,0.95266688){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2\end{tabular}}}}%
+    \put(0.57010711,0.99594288){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1\end{tabular}}}}%
+    \put(0.57010711,1.03921887){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.55235497,0.96640701){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.90826918,1.05160662){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.78481013,1.03797468){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.50048685,0.8023369){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}covariate\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.77945472){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1.0\end{tabular}}}}%
+    \put(0.57010711,0.79892892){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0.57010711,0.81840312){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.52226601,0.79941577){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.7677702){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.75316456){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=17]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.49172347,1.08539435){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Synthetic: injected}\end{tabular}}}}%
+    \put(0.49172347,1.0707887){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}periods: 12 · season: 12 · trend shift at t = 80\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=18]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.05014606,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.10158733,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.15302861,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20446988,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25591115,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.30735243,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.3587937,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.41023498,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=19]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.25462512,0.46494645){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=20]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.04333009,0.50746511){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−3\end{tabular}}}}%
+    \put(0.04333009,0.5399221){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2\end{tabular}}}}%
+    \put(0.04333009,0.5723791){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1\end{tabular}}}}%
+    \put(0.04333009,0.60483609){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.04333009,0.63729309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0.04333009,0.66975008){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=21]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.02557795,0.59152872){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=22]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.38149216,0.67672833){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=23]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.01632771,0.71051607){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Chaotic: original}\end{tabular}}}}%
+    \put(0.01632771,0.69591042){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}system: GuckenheimerHolmes\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=24]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.47955209){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=25]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.46494645){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=26]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.50746511){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−3\end{tabular}}}}%
+    \put(0.57010711,0.5399221){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−2\end{tabular}}}}%
+    \put(0.57010711,0.5723791){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1\end{tabular}}}}%
+    \put(0.57010711,0.60483609){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.57010711,0.63729309){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0.57010711,0.66975008){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=27]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.55235497,0.59152872){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=28]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.90826918,0.67672833){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.78481013,0.6630964){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=29]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.50048685,0.42745862){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}covariate\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=30]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.40457644){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1.0\end{tabular}}}}%
+    \put(0.57010711,0.42405063){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0.57010711,0.44352483){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=31]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.52226601,0.42453749){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=32]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.39289192){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=33]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.37828627){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=34]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.49172347,0.71674548){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Chaotic: injected}\end{tabular}}}}%
+    \put(0.49172347,0.70213984){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}system: GuckenheimerHolmes · trend shift at t = 80\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=35]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.05014606,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.10158733,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.15302861,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.20446988,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.25591115,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.30735243,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.3587937,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.41023498,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=36]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.25462512,0.09298929){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=37]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.04333009,0.11927945){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.04333009,0.16796495){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1,000\end{tabular}}}}%
+    \put(0.04333009,0.21665044){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2,000\end{tabular}}}}%
+    \put(0.04333009,0.26533593){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}3,000\end{tabular}}}}%
+    \put(0.04333009,0.31402142){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}4,000\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=38]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.01438124,0.21957157){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=39]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.38149216,0.30477118){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=40]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.00513099,0.34274586){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Real: original}\end{tabular}}}}%
+    \put(0.00513099,0.32814021){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}series: SK_load_forecast_entsoe_transparency_60 · season: 24\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=41]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.10759494){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=42]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.09298929){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=43]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.11927945){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0.57010711,0.16796495){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1,000\end{tabular}}}}%
+    \put(0.57010711,0.21665044){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2,000\end{tabular}}}}%
+    \put(0.57010711,0.26533593){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}3,000\end{tabular}}}}%
+    \put(0.57010711,0.31402142){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}4,000\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=44]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.54115826,0.21957157){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}value\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=45]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.90826918,0.30477118){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}forecast start\end{tabular}}}}%
+    \put(0.78481013,0.29113924){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift: trend\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=46]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.50048685,0.05550146){\color[rgb]{0.32156863,0.31764706,0.30588235}\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}covariate\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=47]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57010711,0.03261928){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}−1.0\end{tabular}}}}%
+    \put(0.57010711,0.05209348){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0.57010711,0.07156767){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=48]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.52226601,0.05258033){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}shift\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=49]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.57692308,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.62836435,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0.67980563,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0.7312469,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0.78268817,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0.83412945,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.88557072,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}120\end{tabular}}}}%
+    \put(0.937012,0.02093476){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}140\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=50]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.78140214,0.00632911){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}time step\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=51]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.49172347,0.34274586){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Real: injected}\end{tabular}}}}%
+    \put(0.49172347,0.32814021){\color[rgb]{0.32156863,0.31764706,0.30588235}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}series: SK_load_forecast_entsoe_transparency_60 · season: 24 · trend shift at t = 80\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=52]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.06523856,1.11684518){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}context\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=53]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.12366115,1.11684518){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}target\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=54]{samples_generator_covariate_svg-tex.pdf}}%
+    \put(0.00513099,1.13242454){\color[rgb]{0.04313725,0.04313725,0.04313725}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Original vs. injected samples}\end{tabular}}}}%
+  \end{picture}%
+\endgroup%
