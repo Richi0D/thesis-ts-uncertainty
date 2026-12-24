@@ -4,9 +4,20 @@
 \chapter{An Appendix}
 \label{app:an-appendix}
 
-Space for an appendix.
-You can have more than one appendix chapter.
-Appendices are, of course, optional.
+\section{Missing Values Experiment}
+\label{sec:appmissingdata}
+
+\autoref{fig:missing_data_model_output} shows the forecast result of all tested models with 60\% missing data in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} shows the errors in 10\% steps for each of the datasets.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/missing_data_model_result}
+	\caption[Forecast result with 60\% missing values in the context]{Forecast result with 60\% missing values in the context}
+	\label{fig:missing_data_model_output}
+\end{figure}
+
+\input{tables/dataloss_sql}
+\input{tables/dataloss_mase}
 
 
 

@@ -1,4 +1,4 @@
-"""Scaled forecast metrics, matching fev-bench (`fev.metrics.MASE` / `SQL`) by default.
+"""Scaled forecast metrics, matching fev-bench (`fev.metrics.MASE` / `SQL`) with `fallback=False`.
 
 Per target j with seasonal period m_j, history x (before the forecast start) and horizon H:
 
@@ -6,9 +6,10 @@ Per target j with seasonal period m_j, history x (before the forecast start) and
     MASE_j  = 1/a_j * 1/H * sum_h |y_hj - f_hj|
     SQL_j   = 1/a_j * 1/H * sum_h 1/|Q| * sum_q 2 * rho_q(y_hj, f^q_hj)
 
-NaNs in the horizon are skipped. As in fev, a target whose scale is undefined (history not longer
-than m) or zero gets a NaN score and is left out when averaging over targets (mean of the per-target
-ratios). `fallback=True` replaces such scales instead (see `seasonal_scale`), so every target is kept.
+NaNs in the horizon are skipped. By default (`fallback=True`) a scale that is undefined (history not
+longer than m), zero or degenerate is replaced (see `seasonal_scale`), so every target gets a finite
+score. With `fallback=False`, as in fev, such a target gets a NaN score and is left out when averaging
+over targets (mean of the per-target ratios).
 """
 
 import warnings
@@ -28,16 +29,16 @@ def _naive_scale(y_past: np.ndarray, m: int) -> np.ndarray:
 def seasonal_scale(
     y_past: np.ndarray,
     seasonal_period: int | np.ndarray = 1,
-    fallback: bool = False,
+    fallback: bool = True,
     rel_tol: float = 1e-3,
 ) -> np.ndarray:
     """
     In-sample mean absolute seasonal-naive error per target (the MASE / SQL denominator):
         a_j = 1/(T-m_j) * sum_{t=m_j+1}^{T} |y_{t,j} - y_{t-m_j,j}|
 
-    fallback=False (default, as fev-bench): the plain scale; NaN if the history is not longer than
+    fallback=False (as fev-bench): the plain scale; NaN if the history is not longer than
         m_j or has no observed lag-m pair, 0 for a series the seasonal naive forecasts perfectly.
-    fallback=True: a missing or degenerate scale (<= rel_tol * std of the history, e.g. a noise-free
+    fallback=True (default): a missing or degenerate scale (<= rel_tol * std of the history, e.g. a noise-free
         periodic series) is replaced, so a tiny forecast error doesn't blow up the scaled metric:
             seasonal naive (m) -> naive (m = 1) -> std of the history -> 1 (series scale ≈ 1)
         Then the result is always > 0.
@@ -114,7 +115,7 @@ def mean_absolute_scaled_error(
     sp: int | np.ndarray = 1,
     multioutput: str = "raw_values",
     eps: float = 0.0,
-    fallback: bool = False,
+    fallback: bool = True,
 ) -> np.ndarray | float:
     """
     MASE (Hyndman & Koehler), identical to fev.metrics.MASE per target.
@@ -124,7 +125,8 @@ def mean_absolute_scaled_error(
     multioutput: "raw_values" -> (n_targets,), NaN for targets without a valid scale;
         anything else -> mean over the valid targets
     eps: lower bound of the scale (fev's `epsilon`, default 0)
-    fallback: replace missing / degenerate scales instead of excluding the target, see seasonal_scale
+    fallback: replace missing / degenerate scales (default) instead of excluding the target as fev does,
+        see seasonal_scale
     """
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
@@ -179,7 +181,7 @@ def scaled_quantile_loss(
     seasonal_period: int | np.ndarray = 1,
     multioutput: str = "raw_values",
     eps: float = 0.0,
-    fallback: bool = False,
+    fallback: bool = True,
 ) -> np.ndarray | float:
     """
     Scaled quantile loss (SQL), identical to fev.metrics.SQL per target:

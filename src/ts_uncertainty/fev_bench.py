@@ -64,13 +64,8 @@ from tqdm.auto import tqdm
 
 from ts_uncertainty.forecasting import STAT_MODELS, ForecastModel, QuantileForecast
 from ts_uncertainty.metrics import seasonal_scale
+from ts_uncertainty.results import _jsonable, _results_root, _write_json
 from ts_uncertainty.sample import Sample
-
-
-def _results_root() -> Path:
-    """<repo>/results when the package runs from the repo (editable install), else ./results."""
-    repo = Path(__file__).resolve().parents[2]
-    return (repo if (repo / "pyproject.toml").exists() else Path.cwd()) / "results"
 
 
 RESULTS_DIR = _results_root() / "fev_bench"
@@ -648,29 +643,8 @@ def _model_config(m: ForecastModel | Mapping) -> dict:
     return dict(m)
 
 
-def _jsonable(x):
-    if isinstance(x, (str, int, float, bool)) or x is None:
-        return x
-    if isinstance(x, (list, tuple)):
-        return [_jsonable(v) for v in x]
-    if isinstance(x, Mapping):
-        return {str(k): _jsonable(v) for k, v in x.items()}
-    if isinstance(x, np.generic):
-        return x.item()
-    if isinstance(x, np.ndarray):
-        return x.tolist()
-    return repr(x)
-
-
 def _normalized(x):
     return json.loads(json.dumps(_jsonable(x)))
-
-
-def _write_json(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(_jsonable(data), indent=2))
-    tmp.replace(path)
 
 
 def _check_run_config(run_dir: Path, settings: dict, model_configs: dict) -> None:
@@ -1018,9 +992,9 @@ def _fev_scores(task, w: FevWindow, samples, fc: QuantileForecast, metrics, scal
 
 
 def _sample_scores(task, w: FevWindow, samples, fc: QuantileForecast, scale_from, run, model, variant) -> pl.DataFrame:
-    """Per-sample MASE / SQL (metrics.py conventions, scale from the sample's context) and coverage."""
+    """Per-sample MASE / SQL (fev conventions: no scale fallback, scale from the sample's context) and coverage."""
     contexts = [c.context for c in (w.samples if scale_from == "clean" else samples)]
-    scale = np.array([seasonal_scale(c[:, None], s.season_length)[0] for c, s in zip(contexts, samples)])  # (B,)
+    scale = np.array([seasonal_scale(c[:, None], s.season_length, fallback=False)[0] for c, s in zip(contexts, samples)])  # (B,)
     y = np.stack([s.target for s in samples])  # (B, H)
     levels = fc.quantile_levels
     diff = y[:, None, :] - fc.quantiles  # (B, Q, H)

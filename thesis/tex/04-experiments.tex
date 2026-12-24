@@ -24,7 +24,7 @@ Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first
 \subsection{Synthetic Data}
 \label{sec:syntheticdata}
 
-The synthetic generator produces clean series that consist of a linear trend and seasonal patterns:
+The synthetic generator follows the classical additive decomposition into trend and seasonal components (\citeauthor{fpp3}~\cite{fpp3}). Modelling seasonality as a truncated Fourier series is common in TBATS (\citeauthor{tbats}~\cite{tbats}), and similar trend–seasonality generators are used to pre-train time series foundation models (\citeauthor{forecastpfn}~\cite{forecastpfn}). It produces clean series that consist of a linear trend and seasonal patterns:
 \begin{equation}
 	x_t = c + b \, t + \sum_{p \in \mathcal{P}} A_p \, s_p(t + \varphi), \qquad t = 1, \hdots, T + H,
 	\label{eq:synthetic}
@@ -106,7 +106,7 @@ As for the synthetic generator, all parameters can be adapted to each experiment
 \subsection{Real Data}
 \label{sec:realdata}
 
-All real datasets used in this work are from the energy domain. They contain time series at various intervals ranging from 5 to 60 minutes. 
+All real datasets used in this work are from the energy domain. They contain time series at various intervals ranging from 5 to 60 minutes.
 
 \begin{itemize}[]
 	\item OPSD Time Series (Europe)~\cite{opsd}: Energy load, energy generation, and price time series from 32 European countries. Only the stacked 15- and 60-minute datasets are used.
@@ -114,7 +114,9 @@ All real datasets used in this work are from the energy domain. They contain tim
 	\item FETS Dataset~\cite{fetsdataset}: Contains time series from the European and international energy domain.
 \end{itemize}
 
-These individual sources were combined into a single dataset containing 361 different series in total. For each series, the last 30\% of timestamps are held out for testing and evaluation and further split with a ratio of 50\%. While the remaining 70\% are used for training. This creates a 70\%, 15\%, 15\% dataset split. In total, this amounts to around 17.7 million timesteps for training and around 7.6 million timesteps for testing and evaluation.
+To reduce the risk of data leakage, all datasets are compared with the disclosed training corpora of the evaluated models. A overlap was found for data from Spain. TiRex-2 was pretrained on a dataset containing Spanish load, generation, and price data~\cite{tirex2}. Therefore all Spanish time series are excluded from the OPSD dataset. The real-world data used for training Timestral~\cite{timestral} and ci-proto~\cite{ciproto} is not fully disclosed. An overlap cannot be ruled out completely for all models.
+
+The individual sources are combined into a single dataset containing 356 different series in total. For each series, the last 30\% of timestamps are held out for testing and evaluation and further split with a ratio of 50\%. While the remaining 70\% are used for training. This creates a 70\%, 15\%, 15\% dataset split. In total, this amounts to around 17.6 million timesteps for training and around 7.5 million timesteps for testing and evaluation.
 
 A fixed random seed is used to make the data splits deterministic and reproducible, which allows the different models to be compared on the exact same test dataset.
 
@@ -199,6 +201,40 @@ Missing values in real series are kept. The standard deviation of the context an
 	\caption[Examples of data samples]{The clean series on left and the perturbed series on the right with a generated covariate.}
 	\label{fig:samples_generator}
 \end{figure}
+
+
+
+\section{Missing Values Experiment}
+\label{sec:missingvalues}
+
+This experiment tests how much missing context a model can compensate. All foundation models in this selection add a mask of missing values to their input patches (\autoref{sec:foundationmodels}), so they should still produce reasonable forecasts as long as enough of the context is observed.
+
+The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 1000 series with a context length of $T = 256$ and a horizon of $H = 128$.
+For every series, the context values are replaced with missing values step by step, from no missing value up to a completely missing context in steps of one percent of $T$. A fraction $p$ corresponds to $k = \operatorname{round}(p\,T)$ missing time steps, so one percent of $T = 256$ amounts to three time steps. The positions are drawn once per series as a random permutation of the context, and step $k$ removes its first $k$ positions. The missing values at a larger fraction therefore always include those at a smaller one, and the target is never modified. This gives 101 variants of each series and $3 \times 1000 \times 101$ forecasts per model.
+
+The foundation models receive the missing values directly. AutoTheta cannot handle missing values, so each missing value is replaced by the last observed value (forward fill), any remaining missing values where a last observed value is not available are filled with the first oberserved value (backward fill). A completely missing context is set to zero. MASE and SQL are computed with the scale of the complete context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/missing_data_sample}
+	\caption[Sample with 60\% missing values in the context]{Sample with 60\% missing values in the context}
+	\label{fig:missing_data_sample}
+\end{figure}
+
+\section{Known Context Experiment}
+\label{sec:knowncontext}
+how much known context does improve the forecast results. context patch vs. horizon length
+
+
+
+
+\section{Trend Detection Experiment}
+\label{sec:trendrecognition}
+
+
+
+\section{Perturbed fev-bench Experiment}
+\label{sec:perturbedfev}
 
 
 

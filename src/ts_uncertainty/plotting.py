@@ -241,6 +241,7 @@ def plot_forecasts(
     pad: float = 0.05,
     x_range: tuple[int | None, int | None] | None = None,
     zoom: bool = False,
+    title: str | None = None,
 ) -> alt.TopLevelMixin:
     """Stack one panel per model, each showing sample with that model's forecast of it.
 
@@ -257,6 +258,7 @@ def plot_forecasts(
             (len(sample.context), None) shows only the horizon. See plot_sample.
         zoom: pan (drag) and zoom (scroll) all panels together, double-click resets. The
             y-range stays the one fitted to x_range, so prefer x_range to look at a part.
+        title: overall title above the panels (left-aligned); each panel keeps its model name.
     """
     context_length = len(sample.context)
     series = np.concatenate([sample.context, sample.target])  # (T + H,)
@@ -294,7 +296,10 @@ def plot_forecasts(
         )
         c.config = alt.Undefined  # styling is applied once to the concatenation
         charts.append(c)
-    return _style(alt.concat(*charts, columns=1, spacing=24))
+    chart = alt.concat(*charts, columns=1, spacing=24)
+    if title is not None:
+        chart = chart.properties(title=alt.Title(title, anchor="start"))
+    return _style(chart)
 
 
 def plot_scores_per_sample(
@@ -303,6 +308,7 @@ def plot_scores_per_sample(
     x: Sequence[float] | None = None,
     x_title: str = "sample",
     y_title: str = "MASE",
+    x_format: str | None = None,
     forecast_start: float | None = None,
     log_y: bool = False,
     y_domain: tuple[float, float] | None = None,
@@ -321,6 +327,8 @@ def plot_scores_per_sample(
         model_names: model names, e.g. list(models.keys()).
         x: x value per sample (B,) (e.g. the shift time step of each sample), may repeat;
             defaults to the sample index.
+        x_format: d3 format of the x axis labels and tooltip, e.g. ".0%" for fractions in [0, 1]
+            shown as percentages; None keeps Altair's default.
         forecast_start: x value of the beginning of the horizon (in the units of x), marked
             with a vertical line like in plot_sample; None draws no line.
         log_y: logarithmic y axis (scores must be > 0).
@@ -354,7 +362,12 @@ def plot_scores_per_sample(
     )
     hover = alt.selection_point(fields=["x"], nearest=True, on="pointerover", empty=False, clear="pointerout")
     base = alt.Chart(df).encode(
-        x=alt.X("x:Q", title=x_title, scale=alt.Scale(nice=False)),
+        x=alt.X(
+            "x:Q",
+            title=x_title,
+            scale=alt.Scale(nice=False),
+            axis=alt.Axis(format=x_format) if x_format is not None else alt.Undefined,
+        ),
         y=alt.Y(
             "score:Q",
             title=y_title,
@@ -372,7 +385,7 @@ def plot_scores_per_sample(
         opacity=alt.condition(hover, alt.value(1), alt.value(0)),
         tooltip=[
             alt.Tooltip("model:N"),
-            alt.Tooltip("x:Q", title=x_title),
+            alt.Tooltip("x:Q", title=x_title, format=x_format if x_format is not None else alt.Undefined),
             alt.Tooltip("score:Q", title=f"mean {y_title}", format=".3f"),
             alt.Tooltip("n:Q", title="samples"),
         ],

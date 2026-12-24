@@ -14,7 +14,7 @@ Forecasts are evaluated with two metrics, following fev-bench (\citeauthor{fevbe
 	s = \frac{1}{T - m} \sum_{t=m+1}^{T} \left| x_t - x_{t-m} \right|,
 	\label{eq:seasonal_scale}
 \end{equation}
-where $m$ is the seasonal period of the series (e.g.\ $m = 24$ for hourly data with a daily season, $m = 1$ if the series has no seasonality). The scale $s$ is only computed from the observed context and does not depend on the model, so all models are scaled by the same value. In experiments that modify a series, e.g.\ by injecting a distribution shift into the context, $s$ is computed from the unmodified context, so that the modification changes the error but not the scale it is measured against. Series with an undefined scale ($T \le m$ or $s = 0$) receive no score and do not contribute to any aggregation. For both metrics, the score of a task is the mean over all its series and forecast windows. A lower value is better for both metrics.
+where $m$ is the seasonal period of the series (e.g.\ $m = 24$ for hourly data with a daily season, $m = 1$ if the series has no seasonality). The scale $s$ is only computed from the observed context and does not depend on the model, so all models are scaled by the same value. In experiments that modify a series, e.g.\ by injecting a distribution shift into the context, $s$ is computed from the unmodified context, so that the modification changes the error but not the scale it is measured against. On fev-bench, series with an undefined scale ($T \le m$ or $s = 0$) receive no score and do not contribute to any aggregation, as in fev-bench itself. In the experiments on generated and sampled series, such scales occur systematically. There, a missing or degenerate scale ($s$ undefined or $s \le 10^{-3}$ times the standard deviation of the context) is replaced by the naive scale with $m = 1$. If that is degenerate as well, the standard deviation of the context is used, and only for a constant context the scale is set to one, so every series receives a score. For both metrics, the score of a task is the mean over all its series and forecast windows. A lower value is better for both metrics.
 
 \subsection{Mean Absolute Scaled Error (MASE)}
 \label{sec:mase}
@@ -45,6 +45,30 @@ The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the
 \label{sec:fevbench}
 
 Experiments and models are evaluated on fev-bench (\citeauthor{fevbench}~\cite{fevbench}), a benchmark of 100 forecasting tasks from seven application domains with different frequencies, forecast horizons and seasonal periods. Although 46 of the tasks provide covariates, these are not used in this thesis. The tasks are kept, but the models only receive the past values of the target series. All time series foundation models described in \autoref{sec:foundationmodels} report results on fev-bench, which provides a reference for the results in this thesis. Unless stated otherwise, MASE and SQL are reported as the arithmetic mean over all tasks. Each experiment section states whether the full benchmark or a subset is used.
+
+
+\section{Missing Values Experiment}
+\label{sec:resultmissingdata}
+
+In general all foundation models allow a large amount of missing values in the context. Up to 70\% missing context still gives reasonable and good forecasts based on the error measures. In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not start with the best error measure, but it kept the most stable with the lowest errors up to around 75\% of missing context. Since missing values are removed randomly and the structure of a time series is kept mostly intact, the result might slightly change if large chunks are missing in the context. This is visible in the area of $>75\%$ of missing context values where TimesFM-3 fall behind all other tested foundation models. But the results show another field where time series foundation models can be very useful other than forecasting tasks. In interpolating data, filling gaps of missing data or reconstruction of time series. Some adaption would be needed to the architecture in this case, since most models are causal. Chronos-2 seems to be a good fitting architecture due to bi-directional attention but also Tirex-2 with the bi-directional xLSTM.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/missing_data_result}
+	\caption[MASE and SQL errors vs. missing values in the context]{MASE and SQL errors vs. missing values in the context}
+	\label{fig:missing_data_result}
+\end{figure}
+
+\section{Known Context Experiment}
+\label{sec:resultknowncontext}
+
+
+\section{Trend Recognition Experiment}
+\label{sec:resulttrendrecognition}
+
+
+\section{Perturbed fev-bench Experiment}
+\label{sec:resultperturbedfev}
 
 
 %% 
