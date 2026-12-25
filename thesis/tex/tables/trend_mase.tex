@@ -1,0 +1,56 @@
+\begin{table}[htbp]
+	\centering
+	\caption[MASE per shift point]{Mean MASE per range of 32 shift points, positive and negative trends pooled; \emph{none} is the unmodified series. The best model per row is marked in bold.}
+	\label{tab:shiftpoint_mase_binned}
+	\renewcommand{\arraystretch}{0.85}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Shift point & TiRex-2 & TimesFM-3 & ci-proto & Timestral (209M) & Chronos-2 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_w (without covariate)}} \\
+		0--31 & 3.43 & 2.85 & 3.88 & \textbf{2.46} & 2.98 \\
+		32--63 & 3.59 & 3.12 & 4.31 & \textbf{2.80} & 3.54 \\
+		64--95 & 3.91 & 3.62 & 4.49 & \textbf{3.23} & 3.97 \\
+		96--127 & 4.25 & 4.12 & 5.05 & \textbf{3.58} & 4.31 \\
+		128--159 & 4.59 & 4.52 & 5.69 & \textbf{4.11} & 4.82 \\
+		160--191 & 5.05 & 4.79 & 6.18 & \textbf{4.28} & 5.71 \\
+		192--223 & 6.11 & 5.09 & 6.74 & \textbf{4.41} & 6.39 \\
+		224--255 & 6.55 & 5.37 & 6.66 & \textbf{4.62} & 6.35 \\
+		256--287 & 4.90 & 4.97 & \textbf{4.82} & 4.86 & 4.97 \\
+		288--319 & 3.11 & 3.19 & \textbf{3.02} & 3.07 & 3.19 \\
+		320--351 & 2.03 & 2.11 & \textbf{1.93} & 1.97 & 2.11 \\
+		352--382 & 1.57 & 1.63 & \textbf{1.46} & 1.49 & 1.63 \\
+		none & 1.51 & 1.57 & \textbf{1.39} & 1.42 & 1.56 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_wb (with step covariate)}} \\
+		0--31 & 3.42 & 2.61 & 3.27 & \textbf{2.37} & 3.29 \\
+		32--63 & 3.64 & 2.95 & 3.76 & \textbf{2.60} & 3.86 \\
+		64--95 & 4.01 & 3.51 & 4.10 & \textbf{2.84} & 4.19 \\
+		96--127 & 4.37 & 4.10 & 4.69 & \textbf{3.18} & 4.43 \\
+		128--159 & 4.68 & 4.65 & 5.29 & \textbf{3.58} & 4.70 \\
+		160--191 & 5.01 & 5.01 & 5.77 & \textbf{3.80} & 5.08 \\
+		192--223 & 5.61 & 5.46 & 6.35 & \textbf{4.10} & 5.31 \\
+		224--255 & 6.25 & 5.95 & 6.47 & \textbf{4.78} & 6.00 \\
+		256--287 & 4.91 & 5.07 & \textbf{4.87} & 5.09 & 4.92 \\
+		288--319 & 3.12 & 3.25 & \textbf{3.06} & 3.18 & 3.14 \\
+		320--351 & 2.04 & 2.02 & \textbf{1.97} & 2.17 & 2.05 \\
+		352--382 & 1.57 & 1.54 & \textbf{1.48} & 1.57 & 1.58 \\
+		none & 1.50 & 1.47 & \textbf{1.40} & 1.43 & 1.51 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_wr (with ramp covariate)}} \\
+		0--31 & 3.13 & 2.47 & 2.86 & \textbf{2.08} & 2.28 \\
+		32--63 & 3.20 & 2.70 & 2.97 & \textbf{2.15} & 2.35 \\
+		64--95 & 3.29 & 3.12 & 3.03 & \textbf{2.24} & 2.40 \\
+		96--127 & 3.41 & 3.50 & 3.27 & 2.44 & \textbf{2.43} \\
+		128--159 & 3.58 & 3.50 & 3.61 & 2.67 & \textbf{2.49} \\
+		160--191 & 3.85 & 3.58 & 3.90 & 2.94 & \textbf{2.69} \\
+		192--223 & 4.39 & 4.02 & 4.47 & 3.27 & \textbf{3.10} \\
+		224--255 & 5.85 & 5.04 & 6.14 & \textbf{4.29} & 5.40 \\
+		256--287 & \textbf{4.90} & 6.07 & 8.78 & 6.16 & 4.92 \\
+		288--319 & \textbf{3.12} & 4.63 & 5.31 & 3.40 & 3.13 \\
+		320--351 & \textbf{2.05} & 2.06 & 2.38 & 2.17 & \textbf{2.05} \\
+		352--382 & 1.58 & 1.59 & \textbf{1.48} & 1.60 & 1.58 \\
+		none & 1.50 & 1.47 & \textbf{1.40} & 1.41 & 1.50 \\
+		\bottomrule
+	\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "context_length": 256,
+    "horizon": 128,
+    "seed": 42,
+    "batch_size": 200,
+    "models": {
+      "AutoTheta": {
+        "name": "autotheta"
+      },
+      "Chronos-2": {
+        "name": "chronos2"
+      },
+      "TiRex-2": {
+        "name": "tirex2"
+      },
+      "TimesFM-3": {
+        "name": "timesfm3"
+      },
+      "Timestral (209M)": {
+        "name": "timestral",
+        "size": "209M"
+      },
+      "ci-proto": {
+        "name": "ciproto"
+      }
+    }
+  },
+  "created": "2026-12-25T10:26:34.259422+00:00"
+}

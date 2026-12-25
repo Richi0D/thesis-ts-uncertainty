@@ -1,0 +1,56 @@
+\begin{table}[htbp]
+	\centering
+	\caption[SQL per shift point]{Mean SQL per range of 32 shift points, positive and negative trends pooled; \emph{none} is the unmodified series. The best model per row is marked in bold.}
+	\label{tab:shiftpoint_sql_binned}
+	\renewcommand{\arraystretch}{0.85}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Shift point & Chronos-2 & TiRex-2 & TimesFM-3 & Timestral (209M) & ci-proto \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_w (without covariate)}} \\
+		0--31 & 2.56 & 2.65 & 2.25 & \textbf{1.97} & 3.02 \\
+		32--63 & 2.98 & 2.75 & 2.48 & \textbf{2.24} & 3.35 \\
+		64--95 & 3.19 & 2.96 & 2.87 & \textbf{2.56} & 3.52 \\
+		96--127 & 3.40 & 3.22 & 3.25 & \textbf{2.80} & 3.99 \\
+		128--159 & 3.79 & 3.49 & 3.58 & \textbf{3.18} & 4.59 \\
+		160--191 & 4.50 & 3.88 & 3.89 & \textbf{3.36} & 5.14 \\
+		192--223 & 5.07 & 4.87 & 4.21 & \textbf{3.57} & 5.85 \\
+		224--255 & 5.40 & 5.72 & 4.57 & \textbf{3.98} & 5.99 \\
+		256--287 & 4.57 & \textbf{4.37} & 4.51 & 4.41 & 4.38 \\
+		288--319 & 2.85 & 2.69 & 2.81 & 2.69 & \textbf{2.66} \\
+		320--351 & 1.80 & 1.69 & 1.78 & 1.64 & \textbf{1.61} \\
+		352--382 & 1.34 & 1.27 & 1.33 & 1.18 & \textbf{1.16} \\
+		none & 1.27 & 1.22 & 1.26 & 1.12 & \textbf{1.10} \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_wb (with step covariate)}} \\
+		0--31 & 2.79 & 2.65 & 2.06 & \textbf{1.89} & 2.56 \\
+		32--63 & 3.21 & 2.79 & 2.34 & \textbf{2.07} & 2.92 \\
+		64--95 & 3.40 & 3.03 & 2.78 & \textbf{2.25} & 3.20 \\
+		96--127 & 3.59 & 3.31 & 3.20 & \textbf{2.50} & 3.70 \\
+		128--159 & 3.81 & 3.57 & 3.63 & \textbf{2.79} & 4.29 \\
+		160--191 & 4.17 & 3.86 & 3.95 & \textbf{3.00} & 4.81 \\
+		192--223 & 4.39 & 4.49 & 4.41 & \textbf{3.32} & 5.50 \\
+		224--255 & 5.14 & 5.45 & 5.00 & \textbf{4.01} & 5.80 \\
+		256--287 & 4.38 & 4.36 & 4.71 & 11.49 & \textbf{4.28} \\
+		288--319 & 2.74 & 2.68 & 3.24 & 5.91 & \textbf{2.54} \\
+		320--351 & 1.73 & 1.68 & 1.81 & 6.11 & \textbf{1.57} \\
+		352--382 & 1.28 & 1.27 & 1.35 & 3.10 & \textbf{1.17} \\
+		none & 1.21 & 1.21 & 1.20 & 1.24 & \textbf{1.10} \\
+		\midrule
+		\multicolumn{6}{l}{\emph{trend\_wr (with ramp covariate)}} \\
+		0--31 & 1.85 & 2.46 & 1.94 & \textbf{1.68} & 2.20 \\
+		32--63 & 1.89 & 2.51 & 2.12 & \textbf{1.74} & 2.28 \\
+		64--95 & 1.93 & 2.58 & 2.46 & \textbf{1.81} & 2.33 \\
+		96--127 & 1.97 & 2.68 & 2.75 & \textbf{1.96} & 2.51 \\
+		128--159 & \textbf{2.03} & 2.83 & 2.76 & 2.13 & 2.79 \\
+		160--191 & \textbf{2.18} & 3.04 & 2.85 & 2.33 & 3.01 \\
+		192--223 & \textbf{2.49} & 3.50 & 3.27 & 2.62 & 3.49 \\
+		224--255 & 4.42 & 5.00 & 4.27 & \textbf{4.13} & 4.99 \\
+		256--287 & 4.36 & \textbf{4.33} & 6.00 & 26.33 & 7.57 \\
+		288--319 & 2.72 & \textbf{2.68} & 5.06 & 13.85 & 4.53 \\
+		320--351 & 1.72 & \textbf{1.69} & 2.28 & 7.34 & 1.96 \\
+		352--382 & 1.28 & 1.28 & 1.60 & 3.53 & \textbf{1.17} \\
+		none & 1.20 & 1.21 & 1.19 & 1.11 & \textbf{1.10} \\
+		\bottomrule
+	\end{tabular}
+\end{table}

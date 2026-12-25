@@ -212,7 +212,7 @@ This experiment tests how much missing context a model can compensate. All found
 The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 1000 series with a context length of $T = 256$ and a horizon of $H = 128$.
 For every series, the context values are replaced with missing values step by step, from no missing value up to a completely missing context in steps of one percent of $T$. A fraction $p$ corresponds to $k = \operatorname{round}(p\,T)$ missing time steps, so one percent of $T = 256$ amounts to three time steps. The positions are drawn once per series as a random permutation of the context, and step $k$ removes its first $k$ positions. The missing values at a larger fraction therefore always include those at a smaller one, and the target is never modified. This gives 101 variants of each series and $3 \times 1000 \times 101$ forecasts per model.
 
-The foundation models receive the missing values directly. AutoTheta cannot handle missing values, so each missing value is replaced by the last observed value (forward fill), any remaining missing values where a last observed value is not available are filled with the first oberserved value (backward fill). A completely missing context is set to zero. MASE and SQL are computed with the scale of the complete context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
+The foundation models receive the missing values directly. Any replacement of missing values is the models choice. MASE and SQL are computed with the scale of the complete context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
 
 \begin{figure}[htbp]
 	\centering
@@ -229,14 +229,67 @@ how much known context does improve the forecast results. context patch vs. hori
 
 
 \section{Trend Detection Experiment}
-\label{sec:trendrecognition}
+\label{sec:trenddetection}
 
+This experiment tests how quickly a model detects a new trend and continues it in the forecast. It also tests whether a known covariate that marks the trend helps.
+
+The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 200 series with a context length of $T = 256$ and a horizon of $H = 128$. The synthetic and chaotic series are generated without a trend of their own. The injector (\autoref{sec:injection}) then adds a trend shift (\autoref{eq:shift_trend}) that starts at $t_s$ and lasts until the end of the window. The slope change is fixed to $|\delta_b| = 0.02$ per time step, so the trend adds $2.56$ over 128 time steps. For the real series, the slope is multiplied by the standard deviation of the clean context.
+
+For every series, the start point $t_s$ is moved in single steps over the whole window, $t_s = 1, \hdots, T + H$. This gives 384 variants of each series, which differ only in the start of the trend. The start point determines how much of the trend the model can observe:
+\begin{itemize}
+	\item $t_s < T$: the trend starts in the context and affects its last $T - t_s$ time steps. The closer $t_s$ is to the forecast start, the less evidence the model has for the new trend.
+	\item $t_s \geq T$: the context is unchanged, so the trend cannot be detected from the past values. Only a covariate can indicate it.
+\end{itemize}
+
+Each variant is created with a positive and a negative trend and forecast in three settings:
+\begin{itemize}
+	\item \textbf{No covariate:} the model only receives the context of the series.
+	\item \textbf{Step covariate:} an indicator that is one while the trend is active and zero otherwise.
+	\item \textbf{Ramp covariate:} the time since the start of the trend, $(t - t_s) / (T + H)$, and zero before $t_s$. It has the same shape as the added trend.
+\end{itemize}
+Both covariates are known over the full window, including the horizon. They show when the trend starts, but not its sign or slope. If the trend starts in the context, a model can infer both by relating the covariate to the observed values. If it starts in the horizon, the covariate only announces a change of unknown direction and size.
+
+In total, this gives $3 \times 200 \times 384 = 230\,400$ forecasts per model for each combination of trend direction and covariate setting. MASE and SQL are computed with the scale of the unmodified context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.  
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_sample}
+	\caption[Sample with changing trend]{Sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_sample}
+\end{figure}
 
 
 \section{Perturbed fev-bench Experiment}
 \label{sec:perturbedfev}
 
+To test how each model handles a distribution shift several modified fev-bench runs are created. Each one testing a special case of distribution shift. All runs and models are limited to the same context length of $T=2048$. So, each model receives the same information of the time series. 
 
+\begin{itemize}
+	\item \textbf{Clean:} A clean fev-bench run without modifications.
+	
+	\item \textbf{Noise:} Three noise injected runs.
+	\begin{itemize}
+		\item \textbf{Context only:} Noise only in the context with clean horizon to check how a noisy context changes the output. 
+		\item \textbf{Horizon only:} Noise only in the horizon.
+		\item \textbf{Both:} Noise in both context and horizon. Are models be able to adapt to noise.
+	\end{itemize}
+	
+	\item \textbf{Spikes:} In total 8 spike injected runs with and without covariates.
+	\begin{itemize}
+		\item \textbf{Context only:} Spikes only in the context. Will models hallucinate?. 
+		\item \textbf{Horizon only:} Spikes only in the horizon. 
+		\item \textbf{Both (periodic):} Spikes in both context and horizon on a specific period. Are models be able to adapt to spikes.
+		\item \textbf{Both (random):} Spikes in both context and horizon in random pattern. Are models be able to adapt to spikes, specially with the help of covariates.		
+	\end{itemize}
+	
+	\item \textbf{Shift:} In total 8 shift injected runs with and without covariates. These runs use a random distribution shift.
+	\begin{itemize}
+		\item \textbf{Context only:} Shift only in the context. Will models hallucinate?. 
+		\item \textbf{Horizon only:} Shift only in the horizon. 
+		\item \textbf{Both:} Shift in both context and horizon on a specific period. Are models be able to adapt to a distribution shift.
+		\item \textbf{Both (recurrent):} Recurrent shift in both context and horizon in random position. Are models be able to adapt to shifts, specially with the help of covariates.		
+	\end{itemize}	
+\end{itemize}
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

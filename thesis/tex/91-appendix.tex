@@ -4,7 +4,7 @@
 \chapter{An Appendix}
 \label{app:an-appendix}
 
-\section{Missing Values Experiment}
+\section{Additional Results Missing Values Experiment}
 \label{sec:appmissingdata}
 
 \autoref{fig:missing_data_model_output} shows the forecast result of all tested models with 60\% missing data in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} shows the errors in 10\% steps for each of the datasets.
@@ -20,6 +20,28 @@
 \input{tables/dataloss_mase}
 
 
+\section{Additional Results Trend Detection Experiment}
+\label{sec:apptrenddetection}
+
+\autoref{fig:trend_detection_model_output} shows the forecast result of all tested models with a trend change at $t=200$ in the context and a covariate that indicate the trend when active. \autoref{fig:trend_detection_model_output_horizon} shows the forecast result of all tested models with a trend change at $t=280$ in the forecast horizon and a covariate that indicate the trend when active. 
+\autoref{tab:trend_sql} and \autoref{tab:trend_mase} shows the errors in bins of 32 steps for each of the runs. Increasing and decreasing trend changes are combined and the errors show the mean of both in the tables.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result}
+	\caption[Forecast result with changing trend]{Forecast result with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result_horizon}
+	\caption[Forecast result with changing trend in the horizon]{Forecast result with changing trend at $t=280$ in the horizon and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output_horizon}
+\end{figure}
+
+\input{tables/trend_sql}
+\input{tables/trend_mase}
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

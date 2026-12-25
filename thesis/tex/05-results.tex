@@ -44,18 +44,18 @@ The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the
 \subsection{fev-bench}
 \label{sec:fevbench}
 
-Experiments and models are evaluated on fev-bench (\citeauthor{fevbench}~\cite{fevbench}), a benchmark of 100 forecasting tasks from seven application domains with different frequencies, forecast horizons and seasonal periods. Although 46 of the tasks provide covariates, these are not used in this thesis. The tasks are kept, but the models only receive the past values of the target series. All time series foundation models described in \autoref{sec:foundationmodels} report results on fev-bench, which provides a reference for the results in this thesis. Unless stated otherwise, MASE and SQL are reported as the arithmetic mean over all tasks. Each experiment section states whether the full benchmark or a subset is used.
+Some experiments and models are evaluated on fev-bench (\citeauthor{fevbench}~\cite{fevbench}), a benchmark of 100 forecasting tasks from seven application domains with different frequencies, forecast horizons and seasonal periods. Although 46 of the tasks provide covariates, these are not used in this thesis. The tasks are kept, but the models only receive the past values of the target series. All time series foundation models described in \autoref{sec:foundationmodels} report results on fev-bench, which provides a reference for the results in this thesis. Unless stated otherwise, MASE and SQL are reported as the arithmetic mean over all tasks. Each experiment section states whether the full benchmark or a subset is used.
 
 
 \section{Missing Values Experiment}
 \label{sec:resultmissingdata}
 
-In general all foundation models allow a large amount of missing values in the context. Up to 70\% missing context still gives reasonable and good forecasts based on the error measures. In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not start with the best error measure, but it kept the most stable with the lowest errors up to around 75\% of missing context. Since missing values are removed randomly and the structure of a time series is kept mostly intact, the result might slightly change if large chunks are missing in the context. This is visible in the area of $>75\%$ of missing context values where TimesFM-3 fall behind all other tested foundation models. But the results show another field where time series foundation models can be very useful other than forecasting tasks. In interpolating data, filling gaps of missing data or reconstruction of time series. Some adaption would be needed to the architecture in this case, since most models are causal. Chronos-2 seems to be a good fitting architecture due to bi-directional attention but also Tirex-2 with the bi-directional xLSTM.
+In general all foundation models allow a large amount of missing values in the context. Up to 70\% missing context still gives reasonable and good forecasts based on the error measures. In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not start with the best error measure, but it kept the most stable with the lowest errors up to around 75\% of missing context. Since missing values are removed randomly and the structure of a time series is kept mostly intact, the result might slightly change if large chunks are missing in the context. This is visible in the area of $>75\%$ of missing context values where TimesFM-3 fall behind all other tested foundation models. But the results show another field where time series foundation models can be very useful other than forecasting tasks. In interpolating data, filling gaps of missing data or reconstruction of time series. Some adaption would be needed to the architecture in this case, since most models are causal. Chronos-2 seems to be a good fitting architecture due to bi-directional attention but also Tirex-2 with the bi-directional xLSTM. More detailed results can be found in \autoref{sec:appmissingdata}.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/missing_data_result}
-	\caption[MASE and SQL errors vs. missing values in the context]{MASE and SQL errors vs. missing values in the context}
+	\caption[SQL and MASE errors vs. missing values in the context]{SQL and MASE errors vs. missing values in the context}
 	\label{fig:missing_data_result}
 \end{figure}
 
@@ -63,9 +63,24 @@ In general all foundation models allow a large amount of missing values in the c
 \label{sec:resultknowncontext}
 
 
-\section{Trend Recognition Experiment}
-\label{sec:resulttrendrecognition}
+\section{Trend Detection Experiment}
+\label{sec:resulttrenddetection}
 
+Abrupt trend changes can be quiet important in real world cases. With an injected trend all models perform worse than the original series. Increasing or decreasing trends result in a similar behavior, therefore \autoref{fig:trend_detection_result_w} and \autoref{fig:trend_detection_result_wb} shows the mean of both. In \autoref{fig:trend_detection_result_w} we can see that as longer the trend is visible in the context, as better the prediction gets. With Timestral(209M) the best performing model on changing trend. It detect the change the fastest with the biggest decrease in error after around 10 timesteps before the forecast starts and keeps the lowest error overall. With an additional covariate as indicator the results almost stay identical. This could be the fact, that training data with additional covariates is sparse. One thing that stands out is the SQL error in \autoref{fig:trend_detection_result_wb} for Timestral. With an additional covariate this is the only model that is influenced really heavy on quantiles when the trend change only happens in the forecast horizon. At first look the error is high but in \autoref{fig:trend_detection_model_output_horizon} we can see that it is the only model that increases the uncertainty with wider quantile bands and adapt to the changing trend. This test shows that Timestral is the only model that adapt to an unseen future if additional covariates are added even when it comes to a cost with higher error.   
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_result_w}
+	\caption[SQL and MASE errors vs. trend change at timestep $t$ without covariate]{SQL and MASE errors vs. trend change at timestep $t$ without covariate. At $t=0$ the trend is included in the full context and horizon. At $t=384$ the original series.}
+	\label{fig:trend_detection_result_w}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_result_wb}
+	\caption[SQL and MASE errors vs. trend change at timestep $t$ with covariate]{SQL and MASE errors vs. trend change at timestep $t$ with covariate. At $t=0$ the trend is included in the full context and horizon. At $t=384$ the original series.}
+	\label{fig:trend_detection_result_wb}
+\end{figure}
 
 \section{Perturbed fev-bench Experiment}
 \label{sec:resultperturbedfev}

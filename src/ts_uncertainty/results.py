@@ -198,6 +198,9 @@ def model_scores(
 _LATEX_ESCAPES = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
+_FONT_SIZES = ("tiny", "scriptsize", "footnotesize", "small", "normalsize", "large")
+
+
 def _latex_escape(text) -> str:
     return "".join(_LATEX_ESCAPES.get(c, c) for c in str(text))
 
@@ -216,6 +219,8 @@ def latex_table(
     caption: str | None = None,
     short_caption: str | None = None,
     label: str | None = None,
+    font_size: str | None = None,
+    row_stretch: float | None = None,
 ) -> str:
     """LaTeX (booktabs) table of one value per (row, column), e.g. mean SQL per missing fraction x model.
 
@@ -228,10 +233,17 @@ def latex_table(
     row_format: formats a row value for the first column (LaTeX, not escaped), e.g.
         lambda p: f"{p:.0f}\\,\\%".
     best: "min" or "max" marks the best value of each row in bold (ties all bold), None marks none.
+    font_size: LaTeX size command for the table, e.g. "small" or "footnotesize"; None keeps the text size.
+    row_stretch: \\arraystretch for the table, e.g. 0.9 for tighter rows; None keeps LaTeX's 1.0.
+        Both apply only inside this table.
     Missing or NaN cells are shown as "--". Returns the table as a string, ready for \\input.
     """
     if best not in ("min", "max", None):
         raise ValueError(f"best must be 'min', 'max' or None, got {best!r}")
+    if row_stretch is not None and row_stretch <= 0:
+        raise ValueError(f"row_stretch must be > 0, got {row_stretch}")
+    if font_size is not None and font_size not in _FONT_SIZES:
+        raise ValueError(f"font_size must be one of {_FONT_SIZES}, got {font_size!r}")
     if decimals < 0:
         raise ValueError(f"decimals must be >= 0, got {decimals}")
     keys = [c for c in (group, row, column) if c is not None]
@@ -257,6 +269,10 @@ def latex_table(
         lines.append("\t" + rf"\caption{short}{{{caption}}}")
     if label is not None:
         lines.append("\t" + rf"\label{{{label}}}")
+    if font_size is not None:  # after the caption, so only the tabular is resized
+        lines.append("\t" + rf"\{font_size}")
+    if row_stretch is not None:
+        lines.append("\t" + rf"\renewcommand{{\arraystretch}}{{{row_stretch:g}}}")
     lines += [
         "\t" + rf"\begin{{tabular}}{{l{'r' * len(cols)}}}",
         "\t\t" + r"\toprule",
