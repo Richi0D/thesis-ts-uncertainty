@@ -1,0 +1,49 @@
+\begin{table}[htbp]
+	\centering
+	\caption[Results on the perturbed fev-bench runs]{Results on the perturbed fev-bench runs, averaged over the runs of each group. MASE and SQL are means over all tasks. The ratio is the error relative to the clean run of the same model (geometric mean, lower is better). The win rate is the share of pairwise comparisons with the other models that a model wins (higher is better). The horizon-only shift run with covariate is excluded for all models. The best model per row is marked in bold.}
+	\label{tab:fev_injection_summary}
+	\renewcommand{\arraystretch}{0.9}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Metric & Chronos-2 & TiRex-2 & TimesFM-3 & Timestral (209M) & ci-proto \\
+		\midrule
+		\multicolumn{6}{l}{\emph{Clean}} \\
+		MASE & 1.63 & 1.56 & 1.52 & 1.53 & \textbf{1.49} \\
+		SQL & 1.34 & 1.30 & 1.26 & 1.26 & \textbf{1.25} \\
+		MASE win rate & 0.40 & 0.33 & 0.47 & \textbf{0.74} & 0.55 \\
+		SQL win rate & 0.41 & 0.31 & 0.47 & \textbf{0.76} & 0.55 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{Noise}} \\
+		MASE & 2.15 & 2.14 & \textbf{2.10} & \textbf{2.10} & 2.11 \\
+		SQL & 1.78 & 1.96 & 1.75 & \textbf{1.74} & 2.01 \\
+		MASE ratio & \textbf{1.16} & 1.18 & 1.18 & 1.19 & 1.19 \\
+		SQL ratio & \textbf{1.17} & 1.20 & 1.19 & 1.20 & 1.22 \\
+		MASE win rate & 0.43 & 0.35 & 0.49 & \textbf{0.72} & 0.52 \\
+		SQL win rate & 0.46 & 0.35 & 0.48 & \textbf{0.73} & 0.49 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{Spikes}} \\
+		MASE & 2.19 & 2.11 & 2.04 & \textbf{2.00} & 2.05 \\
+		SQL & 1.86 & 1.81 & 1.76 & \textbf{1.74} & 1.76 \\
+		MASE ratio & 1.21 & 1.22 & 1.21 & \textbf{1.20} & 1.21 \\
+		SQL ratio & 1.25 & 1.25 & \textbf{1.24} & 1.26 & \textbf{1.24} \\
+		MASE win rate & 0.35 & 0.30 & 0.52 & \textbf{0.75} & 0.58 \\
+		SQL win rate & 0.36 & 0.29 & 0.51 & \textbf{0.75} & 0.58 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{Shift}} \\
+		MASE & 2.80 & \textbf{2.75} & 2.90 & 2.76 & 2.97 \\
+		SQL & 2.42 & 2.42 & 2.49 & \textbf{2.36} & 2.64 \\
+		MASE ratio & \textbf{1.49} & 1.53 & 1.55 & 1.52 & 1.55 \\
+		SQL ratio & \textbf{1.54} & 1.58 & 1.57 & 1.55 & 1.59 \\
+		MASE win rate & 0.39 & 0.35 & 0.53 & \textbf{0.72} & 0.51 \\
+		SQL win rate & 0.40 & 0.35 & 0.53 & \textbf{0.76} & 0.46 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{Average (noise, spikes, shift)}} \\
+		MASE & 2.38 & 2.33 & 2.35 & \textbf{2.29} & 2.38 \\
+		SQL & 2.02 & 2.06 & 2.00 & \textbf{1.95} & 2.13 \\
+		MASE ratio & \textbf{1.28} & 1.30 & 1.31 & 1.30 & 1.31 \\
+		SQL ratio & \textbf{1.31} & 1.33 & 1.32 & 1.33 & 1.34 \\
+		MASE win rate & 0.39 & 0.33 & 0.51 & \textbf{0.73} & 0.54 \\
+		SQL win rate & 0.41 & 0.33 & 0.51 & \textbf{0.74} & 0.51 \\
+		\bottomrule
+	\end{tabular}
+\end{table}

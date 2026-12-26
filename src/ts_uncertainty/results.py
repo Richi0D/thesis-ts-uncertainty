@@ -215,7 +215,7 @@ def latex_table(
     row_title: str | None = None,
     row_format: Callable[[object], str] = str,
     decimals: int = 2,
-    best: str | None = "min",
+    best: str | Mapping[object, str | None] | None = "min",
     caption: str | None = None,
     short_caption: str | None = None,
     label: str | None = None,
@@ -233,13 +233,16 @@ def latex_table(
     row_format: formats a row value for the first column (LaTeX, not escaped), e.g.
         lambda p: f"{p:.0f}\\,\\%".
     best: "min" or "max" marks the best value of each row in bold (ties all bold), None marks none.
+        A mapping {row value: "min" / "max" / None} sets it per row, e.g. for rows of different metrics;
+        rows not in it are not marked.
     font_size: LaTeX size command for the table, e.g. "small" or "footnotesize"; None keeps the text size.
     row_stretch: \\arraystretch for the table, e.g. 0.9 for tighter rows; None keeps LaTeX's 1.0.
         Both apply only inside this table.
     Missing or NaN cells are shown as "--". Returns the table as a string, ready for \\input.
     """
-    if best not in ("min", "max", None):
-        raise ValueError(f"best must be 'min', 'max' or None, got {best!r}")
+    for b in best.values() if isinstance(best, Mapping) else [best]:
+        if b not in ("min", "max", None):
+            raise ValueError(f"best must be 'min', 'max' or None, got {b!r}")
     if row_stretch is not None and row_stretch <= 0:
         raise ValueError(f"row_stretch must be > 0, got {row_stretch}")
     if font_size is not None and font_size not in _FONT_SIZES:
@@ -286,7 +289,8 @@ def latex_table(
         for r in rows[row].unique(maintain_order=True).to_list():
             vals = [cells.get((g, r, c) if g is not None else (r, c)) for c in cols]
             finite = [v for v in vals if v is not None and np.isfinite(v)]
-            target = (min if best == "min" else max)(finite) if best and finite else None
+            row_best = best.get(r) if isinstance(best, Mapping) else best
+            target = (min if row_best == "min" else max)(finite) if row_best and finite else None
             rounded = None if target is None else round(target, decimals)
             marks = [v is not None and rounded is not None and np.isfinite(v) and round(v, decimals) == rounded for v in vals]
             lines.append("\t\t" + " & ".join([row_format(r), *(fmt(v, m) for v, m in zip(vals, marks))]) + r" \\")

@@ -7,7 +7,7 @@
 \section{Training and Test data}
 \label{sec:data}
 
-Some experiments includes fine-tuning of foundation models, train separate models and introduce distribution shift. For this case a set of data and different generators have to be created.
+To fulfill the different needs for experiments such as fine-tuning of foundation models and experiment with different distribution shifts a set of data is needed. Since it is not feasible to run each modification on the full fev-bench with 100 different tasks a smaller set has to be selected. For this case different data generators are created.
 
 Data can come from three different sources each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with  noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
 
@@ -262,34 +262,88 @@ In total, this gives $3 \times 200 \times 384 = 230\,400$ forecasts per model fo
 \section{Perturbed fev-bench Experiment}
 \label{sec:perturbedfev}
 
-To test how each model handles a distribution shift several modified fev-bench runs are created. Each one testing a special case of distribution shift. All runs and models are limited to the same context length of $T=2048$. So, each model receives the same information of the time series. 
+This experiment tests how the models handle distribution shifts, noise and spikes on real data. The injector (\autoref{sec:injection}) perturbs the series of all 100 fev-bench tasks (\autoref{sec:fevbench}), and each run covers one type and placement of the perturbation. Together with an unmodified reference run, this gives 20 runs. Each run evaluates the five foundation models (\autoref{sec:foundationmodels}).
+The context is limited to the last $T = 2048$ time steps, and shorter series are used in full. All foundation models therefore receive the same part of each series. 
+Unless stated otherwise, the parameters are the defaults in \autoref{tab:injection_defaults}. The random generator is seeded per task, so within a run all models are evaluated on identical perturbed series.
 
 \begin{itemize}
-	\item \textbf{Clean:} A clean fev-bench run without modifications.
+	\item \textbf{Clean:} fev-bench without modifications, as the reference for all other runs.
 	
-	\item \textbf{Noise:} Three noise injected runs.
+	\item \textbf{Noise (3 runs):} additive Gaussian noise.
 	\begin{itemize}
-		\item \textbf{Context only:} Noise only in the context with clean horizon to check how a noisy context changes the output. 
-		\item \textbf{Horizon only:} Noise only in the horizon.
-		\item \textbf{Both:} Noise in both context and horizon. Are models be able to adapt to noise.
+		\item \textbf{Context only:} the horizon stays clean. This tests how much a noisy context degrades the forecast.
+		\item \textbf{Horizon only:} the context gives no indication of the noise. In theory this should not change the predictions to a clean run, since a model never sees the future horizon.
+		\item \textbf{Both:} the noise is visible in the context. This tests if a model adapts its prediction to noise.
 	\end{itemize}
 	
-	\item \textbf{Spikes:} In total 8 spike injected runs with and without covariates.
+	\item \textbf{Spikes (8 runs):} four modifications, each with and without the spike covariate. Random spikes occur with probability $p = 0.04$ per time step.
 	\begin{itemize}
-		\item \textbf{Context only:} Spikes only in the context. Will models hallucinate?. 
-		\item \textbf{Horizon only:} Spikes only in the horizon. 
-		\item \textbf{Both (periodic):} Spikes in both context and horizon on a specific period. Are models be able to adapt to spikes.
-		\item \textbf{Both (random):} Spikes in both context and horizon in random pattern. Are models be able to adapt to spikes, specially with the help of covariates.		
+		\item \textbf{Context only:} random spikes in the context. This tests whether a model ignores past outliers or wrongly continues them in the forecast.
+		\item \textbf{Horizon only:} random spikes in the horizon, which cannot be predicted from the context and are only indicated via a covariate.
+		\item \textbf{Both (periodic):} a spike of constant height and sign every $k = 48$ time steps. This tests whether a model learns the pattern from the context and continues it.
+		\item \textbf{Both (random):} random spikes in the whole window. Their positions in the horizon are only known through the covariate.
 	\end{itemize}
 	
-	\item \textbf{Shift:} In total 8 shift injected runs with and without covariates. These runs use a random distribution shift.
+	\item \textbf{Shift (8 runs):} four modifications, each with and without the step covariate. The shift type (level, trend, amplitude or noise) is drawn at random for every series.
 	\begin{itemize}
-		\item \textbf{Context only:} Shift only in the context. Will models hallucinate?. 
-		\item \textbf{Horizon only:} Shift only in the horizon. 
-		\item \textbf{Both:} Shift in both context and horizon on a specific period. Are models be able to adapt to a distribution shift.
-		\item \textbf{Both (recurrent):} Recurrent shift in both context and horizon in random position. Are models be able to adapt to shifts, specially with the help of covariates.		
-	\end{itemize}	
+		\item \textbf{Context only:} one episode with a length of $0.1\,T$ to $0.25\,T$, which starts at $0.3\,T$ or later and ends at least $0.1\,T$ before the forecast start. This tests whether a model recovers after the series returns to normal.
+		\item \textbf{Horizon only:} the shift starts between $0.1\,H$ and $0.6\,H$ of the horizon and lasts until its end. It cannot be detected from the context and is only indicated via a covariate.
+		\item \textbf{Both (persistent):} the shift starts between $0.1\,T$ and $0.9\,T$ and lasts until the end of the horizon. This tests whether a model adapts to the new regime.
+		\item \textbf{Both (recurring):} one episode in the context, a return to normal, and a second episode with the same type and magnitude that starts at a random position in the horizon. The episode length is $0.1\,T$ to $0.35\,T$. This tests whether a model transfers the shift from the context to the horizon, especially when the covariate marks its start.
+	\end{itemize}
 \end{itemize}
+
+The covariates are known over the full window, including the horizon. The step covariate marks when a shift is active, but not its type, direction or magnitude. The spike covariate gives the position and sign of each spike, but not its height. If a perturbation only occurs in the horizon, the covariate is zero in the whole context, so a model cannot learn its effect from the series. The runs with and without covariates use identical perturbed series, so any difference between them is caused by the covariate. 
+
+MASE and SQL are computed with the scale of the clean context (\autoref{sec:metrics}). The results are reported relative to the clean run of the same model. If the horizon is perturbed, part of the increase is unavoidable, because the injected noise and the random spikes cannot be predicted.
+
+
+\section{Autoregressive Masking}
+\label{sec:autoregressivemasking}
+
+This experiment tests whether a model produces better autoregressive forecasts if it knows which context values are its own predictions and how uncertain they were.
+
+In autoregressive forecasting, a model predicts one part of the horizon, appends the prediction to the context and repeats this until the full horizon $H$ is covered. Current time series foundation models largely avoid this, because prediction errors accumulate and every step needs an additional forward pass. A further problem is quantile collapse which can be seen in \autoref{fig:autoreg_tirex2_result_sample} where Tirex-2 was fed back with the median for each patch.
+
+TimesFM-3 (\citeauthor{timesfm3}~\cite{timesfm3}) replaces the autoregressive decoding of its predecessors with masked placeholder patches and forecasts the whole horizon in a single pass. Timestral (\citeauthor{timestral}~\cite{timestral}) still feeds back the median if the horizon exceeds its decode block of 1024 time steps. Autoregressive forecasting can remain useful for long horizons where certain models reach its horizon limit.
+
+\paragraph{Method.}
+All selected foundation models already receive a mask for missing values as part of their input patches (\autoref{sec:foundationmodels}). The same principle is used here to mark predicted values. Two inputs are concatenated to each patch before the embedding:
+\begin{itemize}
+	\item \textbf{Autoregressive mask:} one if the value is a prediction of the model and zero if it was observed.
+	\item \textbf{Quantile values:} the predicted $0.1$- and $0.9$-quantiles of each time step, scaled in the same way as the series. For observed values, both are set to the value itself, which corresponds to an interval of zero width.
+\end{itemize}
+The mask adds $P$ and the quantile values add $2P$ input dimensions to the patch embedding. The new weights are initialised with zero and all other weights are taken from the pretrained checkpoint. Before training, the extended models therefore produce the same forecasts as the original ones.
+
+The method is tested on TiRex-2 and TimesFM-3. Each pretrained model is fine-tuned in the four variants listed in \autoref{tab:autoreg_variants}. The direct variant separates the effect of fine-tuning from the effect of autoregressive training. The original models without fine-tuning serve as an additional reference, with both direct and autoregressive forecasting.
+
+In each autoregressive step, the model predicts one output patch, which has 32 time steps for TiRex-2 and 64 for TimesFM-3. The median is appended to the context, together with the mask and the quantile values if the model uses them. A horizon of $H = 320$ thus requires 10 steps with TiRex-2 and 5 steps with TimesFM-3.
+
+\begin{table}[htbp]
+	\centering
+	\caption[Variants of the autoregressive experiment]{Fine-tuned variants of TiRex-2 and TimesFM-3.}
+	\label{tab:autoreg_variants}
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Variant} & \textbf{Autoregressive} & \textbf{Median} & \textbf{Mask} & \textbf{Quantiles} \\
+		\hline
+		Direct & -- & -- & -- & -- \\
+		Median feedback & \checkmark & \checkmark & -- & -- \\
+		Median + mask & \checkmark & \checkmark & \checkmark & -- \\
+		Median + mask + quantiles & \checkmark & \checkmark & \checkmark & \checkmark \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\paragraph{Training data.}
+The training set contains $10\,000$ series with a context length of $T = 2048$ and a horizon of $H = 320$. They are drawn from the synthetic, chaotic and real generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) with a ratio of $1:1:2$. Each training series is perturbed with a probability of $0.5$ by the injector (\autoref{sec:injection}), which adds noise, spikes and a distribution shift. The models do not receive any covariates. The validation and test sets each contain $1000$ unperturbed windows from the respective splits of the real data.
+
+\paragraph{Training.}
+All weights are trained with the quantile loss (\autoref{eq:quantile_loss}) over the full horizon and all quantile levels of the model. The autoregressive variants are trained on their own predictions, so they see the same kind of input during training and inference. AdamW (\citeauthor{adamw}~\cite{adamw}) is used as optimizer with a learning rate of $10^{-5}$, which decays by a factor of $0.99$ per epoch, a weight decay of $0.01$ and gradient clipping at a norm of $1.0$. The batch size is 64 for TiRex-2 and 32 for TimesFM-3.
+
+For each variant, the checkpoint with the lowest validation loss is used. The validation loss stopped improving early, after 6 to 7 epochs for TiRex-2 and 2 to 3 epochs for TimesFM-3. Autoregressive training is considerably more expensive, because every step requires a separate forward and backward pass. An epoch took about 9 times as long as direct fine-tuning for TiRex-2 and about 7 times as long for TimesFM-3.
+
+
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

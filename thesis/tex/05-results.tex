@@ -50,7 +50,8 @@ Some experiments and models are evaluated on fev-bench (\citeauthor{fevbench}~\c
 \section{Missing Values Experiment}
 \label{sec:resultmissingdata}
 
-In general all foundation models allow a large amount of missing values in the context. Up to 70\% missing context still gives reasonable and good forecasts based on the error measures. In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not start with the best error measure, but it kept the most stable with the lowest errors up to around 75\% of missing context. Since missing values are removed randomly and the structure of a time series is kept mostly intact, the result might slightly change if large chunks are missing in the context. This is visible in the area of $>75\%$ of missing context values where TimesFM-3 fall behind all other tested foundation models. But the results show another field where time series foundation models can be very useful other than forecasting tasks. In interpolating data, filling gaps of missing data or reconstruction of time series. Some adaption would be needed to the architecture in this case, since most models are causal. Chronos-2 seems to be a good fitting architecture due to bi-directional attention but also Tirex-2 with the bi-directional xLSTM. More detailed results can be found in \autoref{sec:appmissingdata}.
+In general all foundation models allow a large amount of missing values in the context. Up to 70\% missing context still gives reasonable and good forecasts based on the error measures. \citeauthor{simeonebenchmark}~\cite{simeonebenchmark} had a similar outcome on Chronos-2 with up to 20\% missing values.
+In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not start with the best error measure, but it kept the most stable with the lowest errors up to around 75\% of missing context. Since missing values are removed randomly and the structure of a time series is kept mostly intact, the result might slightly change if large chunks are missing in the context. This is visible in the area of $>75\%$ of missing context values where TimesFM-3 fall behind all other tested foundation models. But the results show another field where time series foundation models can be very useful other than forecasting tasks. In interpolating data, filling gaps of missing data or reconstruction of time series. Some adaption would be needed to the architecture in this case, since most models are causal. Chronos-2 seems to be a good fitting architecture due to bi-directional attention but also Tirex-2 with the bi-directional xLSTM. More detailed results can be found in \autoref{sec:appmissingdata}.
 
 \begin{figure}[htbp]
 	\centering
@@ -66,7 +67,7 @@ In general all foundation models allow a large amount of missing values in the c
 \section{Trend Detection Experiment}
 \label{sec:resulttrenddetection}
 
-Abrupt trend changes can be quiet important in real world cases. With an injected trend all models perform worse than the original series. Increasing or decreasing trends result in a similar behavior, therefore \autoref{fig:trend_detection_result_w} and \autoref{fig:trend_detection_result_wb} shows the mean of both. In \autoref{fig:trend_detection_result_w} we can see that as longer the trend is visible in the context, as better the prediction gets. With Timestral(209M) the best performing model on changing trend. It detect the change the fastest with the biggest decrease in error after around 10 timesteps before the forecast starts and keeps the lowest error overall. With an additional covariate as indicator the results almost stay identical. This could be the fact, that training data with additional covariates is sparse. One thing that stands out is the SQL error in \autoref{fig:trend_detection_result_wb} for Timestral. With an additional covariate this is the only model that is influenced really heavy on quantiles when the trend change only happens in the forecast horizon. At first look the error is high but in \autoref{fig:trend_detection_model_output_horizon} we can see that it is the only model that increases the uncertainty with wider quantile bands and adapt to the changing trend. This test shows that Timestral is the only model that adapt to an unseen future if additional covariates are added even when it comes to a cost with higher error.   
+Abrupt trend changes can be quiet important in real world cases. With an injected trend all models perform worse than the original series. While they adapt to a change in trend all models not fully commit to a trend even when its visible in the full context. Increasing or decreasing trends result in a similar behavior, therefore \autoref{fig:trend_detection_result_w} and \autoref{fig:trend_detection_result_wb} shows the mean of both. In \autoref{fig:trend_detection_result_w} we can see that as longer the trend is visible in the context, as better the prediction gets. With Timestral(209M) the best performing model on changing trend. It detect the change the fastest with the biggest decrease in error after around 10 timesteps before the forecast starts and keeps the lowest error overall. With an additional covariate as indicator the results almost stay identical. This could be the fact, that training data with additional covariates is sparse. One thing that stands out is the SQL error in \autoref{fig:trend_detection_result_wb} for Timestral. With an additional covariate this is the only model that is influenced really heavy on quantiles when the trend change only happens in the forecast horizon. At first look the error is high but in \autoref{fig:trend_detection_model_output_horizon} we can see that it is the only model that increases the uncertainty with wider quantile bands and adapt to the changing trend. This test shows that Timestral is the only model that adapt to an unseen future if additional covariates are added even when it comes to a cost with higher error.   
 
 \begin{figure}[htbp]
 	\centering
@@ -84,6 +85,43 @@ Abrupt trend changes can be quiet important in real world cases. With an injecte
 
 \section{Perturbed fev-bench Experiment}
 \label{sec:resultperturbedfev}
+
+\autoref{fig:fev_injection_sql_ratio} and \autoref{fig:fev_injection_mase_ratio} shows the different effects of each modification on fev-bench for each tested model. Not a single model can improve results on any perturbed run. The smallest effect hast context only modifications. A bigger effect was expected due to the fact that models should adapt to the visible context, specially without covariates as extra inputs. A possible reason could be that foundation models are trained to slightly overfit and a overlap of training data with fev-bench can not be certainly ruled out.
+
+Another part is that Tirex-2 and ci-proto are more affected with noisy context than the other models. Both models do not use the transformer architecture and specially Tirex-2 that uses xLSTM with exponential gates to adapt faster to changes might be the possible reason in this case.
+
+As expected, covariates help to improve the forecast accuracy. The biggest effect is visible on random spikes. But as already noticed in \autoref{sec:resulttrenddetection}, Timestral is the only model that has a noticeable effect when changes affect only the forecast horizon which makes use of the covariates.
+
+The rest of the different tests, affects the different models quiet similar. If we exclude the outlier run (shift: horizon only with covariate) where Timestral is affected most. Then, overall Timestral is the best performing model but Chronos-2 is the least affected model from all perpetuated runs. See \autoref{tab:fev_injection_summary} fro more details.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/fev_injection_sql_ratio}
+	\caption[SQL on the perturbed fev-bench runs relative to the clean run]{SQL on the perturbed fev-bench runs relative to the clean run of the same model (geometric mean over all tasks, lower is better). Each block has its own scale. Bars marked with an arrow are cut.}
+	\label{fig:fev_injection_sql_ratio}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/fev_injection_mase_ratio}
+	\caption[MASE on the perturbed fev-bench runs relative to the clean run]{MASE on the perturbed fev-bench runs relative to the clean run of the same model (geometric mean over all tasks, lower is better). Each block has its own scale. Bars marked with an arrow are cut.}
+	\label{fig:fev_injection_mase_ratio}
+\end{figure}
+
+
+\section{Autoregressive Masking}
+\label{sec:resultautoregressivemasking}
+
+
+\paragraph{Evaluation.}
+All variants are evaluated on the test set and on fev-bench (\autoref{sec:fevbench}) with the context limited to the last $2048$ time steps. MASE and SQL are used as metrics (\autoref{sec:metrics}). On fev-bench, autoregressive forecasting only differs from direct forecasting if the horizon is longer than one output patch. This applies to 38 of the 100 tasks for TiRex-2 and to 28 tasks for TimesFM-3.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/autoreg_tirex2_result_sample}
+	\caption[Autoregressive masking forecast result for a single sample from Tirex-2]{Forecast results for a single sample on different variants for autoregressive masking.}
+	\label{fig:autoreg_tirex2_result_sample}
+\end{figure}
 
 
 %% 

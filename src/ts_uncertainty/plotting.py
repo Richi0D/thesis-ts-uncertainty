@@ -410,6 +410,130 @@ def plot_scores_per_sample(
     return _style(chart)
 
 
+def plot_run_comparison(
+    df: pl.DataFrame,
+    value: str,
+    groups: Mapping[str, Mapping[str, str | tuple[str, str]]],
+    models: Sequence[str] | None = None,
+    baseline: float | None = None,
+    x_max: float | Mapping[str, float] | None = None,
+    x_title: str | None = None,
+    column_titles: tuple[str, str] = ("without covariate", "with covariate"),
+    title: str | None = None,
+    width: int = 235,
+    bar_height: int = 7,
+) -> alt.TopLevelMixin:
+    """Horizontal bars per run and model, e.g. of compare_to_run: one row per run, one bar per model.
+
+    Each group is a block with its own x axis. Runs with a covariate version are drawn as a
+    second column on the same axis, so the effect of the covariate is read across the row.
+    Every bar is labelled with its value, so the chart can replace a table.
+
+    Args:
+        df: one row per (run, model) with the columns run, model and value.
+        value: column to plot, e.g. "SQL_ratio" or "SQL_mean_diff".
+        groups: group title -> {row label: run, or (run, run with covariate)}, in plot order.
+        models: models to show, in bar order; None shows all in the order of df. Colours are assigned
+            in this order as in plot_scores_per_sample, so put models that are sometimes left out last.
+        baseline: value where the bars start; None is 1 for "*_ratio" columns and 0 otherwise.
+        x_max: end of the x axis, one number or one per group title. Longer bars are cut there
+            and their label, which keeps the true value, is marked with an arrow. None fits the data.
+        width: width of one column in pixels.
+    """
+    if missing := {"run", "model", value} - set(df.columns):
+        raise ValueError(f"df has no columns {sorted(missing)}")
+    all_models = df["model"].unique(maintain_order=True).to_list()
+    names = all_models if models is None else list(models)
+    if unknown := set(names) - set(all_models):
+        raise ValueError(f"unknown models {sorted(unknown)}, choose from {all_models}")
+    if baseline is None:
+        baseline = 1.0 if value.endswith("_ratio") else 0.0
+    colors = {m: MODEL_COLORS[i % len(MODEL_COLORS)] for i, m in enumerate(names)}
+    color = alt.Color(
+        "model:N",
+        sort=names,
+        scale=alt.Scale(domain=names, range=[colors[m] for m in names]),
+        legend=alt.Legend(title=None, orient="top", columns=len(names), symbolType="square"),
+    )
+    label_space = 36  # pixels right of the longest bar, for its label
+
+    blocks = []
+    for group, rows in groups.items():
+        pairs = {label: (runs,) if isinstance(runs, str) else tuple(runs) for label, runs in rows.items()}
+        frame = pl.DataFrame(
+            [{"label": label, "column": i, "run": run} for label, runs in pairs.items() for i, run in enumerate(runs)]
+        )
+        data = frame.join(df.select("run", "model", value), on="run", how="left").filter(
+            pl.col("model").is_in(names) | pl.col("model").is_null()
+        )
+        if absent := data.filter(pl.col("model").is_null())["run"].to_list():
+            raise ValueError(f"runs {absent} not in df")
+        if data.select("run", "model", "column", "label").is_duplicated().any():
+            raise ValueError("df needs one row per (run, model), filter it to one variant first")
+
+        limit = x_max.get(group) if isinstance(x_max, Mapping) else x_max
+        lo = min(baseline, data[value].min())
+        hi = max(baseline, data[value].max()) if limit is None else limit
+        if hi <= lo:
+            raise ValueError(f"x_max of {group!r} must be larger than {lo}")
+        text = pl.col(value).map_elements(lambda v: f"{v:.2f}", return_dtype=pl.String)
+        data = data.with_columns(
+            start=pl.lit(baseline),
+            end=pl.col(value).clip(upper_bound=hi),
+            text_x=pl.max_horizontal(pl.col(value).clip(upper_bound=hi), pl.lit(baseline)),
+            text=pl.when(pl.col(value) > hi).then(text + " \u2192").otherwise(text),
+        )
+        domain = [lo, lo + (hi - lo) * width / (width - label_space)]
+
+        panels = []
+        for i in range(data["column"].max() + 1):
+            y_axis = alt.Axis(ticks=False, domain=False, labelPadding=6, minExtent=95, maxExtent=95)
+            base = alt.Chart(data.filter(pl.col("column") == i)).encode(
+                y=alt.Y(
+                    "label:N",
+                    title=None,
+                    sort=None,
+                    scale=alt.Scale(domain=list(pairs), paddingInner=0.16, paddingOuter=0.08),
+                    axis=y_axis if i == 0 else None,
+                ),
+                yOffset=alt.YOffset("model:N", sort=names, scale=alt.Scale(domain=names)),
+                tooltip=[
+                    alt.Tooltip("run:N"),
+                    alt.Tooltip("model:N"),
+                    alt.Tooltip(f"{value}:Q", format=".3f"),
+                ],
+            )
+            bars = base.mark_bar().encode(
+                x=alt.X(
+                    "start:Q",
+                    title=x_title or value,
+                    scale=alt.Scale(domain=domain, nice=False, zero=False),
+                    axis=alt.Axis(tickCount=5),
+                ),
+                x2="end:Q",
+                color=color,
+            )
+            labels = base.mark_text(align="left", baseline="middle", dx=3, fontSize=7.5, color=TEXT_SECONDARY).encode(
+                x="text_x:Q", text="text:N"
+            )
+            rule = (
+                alt.Chart(pl.DataFrame({"x": [baseline]})).mark_rule(color=TEXT_SECONDARY, strokeWidth=1).encode(x="x:Q")
+            )
+            heading = f"{group}: {column_titles[i]}" if data["column"].max() else group
+            panels.append(
+                alt.layer(bars, rule, labels).properties(
+                    width=width,
+                    height=round(len(pairs) * (len(names) * bar_height + 8)),
+                    title=alt.Title(heading, anchor="start", fontSize=11),
+                )
+            )
+        blocks.append(alt.hconcat(*panels, spacing=16))
+    chart = alt.vconcat(*blocks, spacing=14)
+    if title is not None:
+        chart = chart.properties(title=alt.Title(title, anchor="start"))
+    return _style(chart)
+
+
 def _forecast_frame(
     prediction,
     quantiles: Sequence[float] | None,

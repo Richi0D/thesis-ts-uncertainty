@@ -43,5 +43,27 @@
 \input{tables/trend_sql}
 \input{tables/trend_mase}
 
+
+\section{Additional Results Perturbed fev-bench Experiment}
+\label{sec:appresultperturbedfev}
+
+\autoref{fig:fev_injection_sql_mean} shows the SQL on the perturbed fev-bench runs and \autoref{fig:fev_injection_sql_mean} shows the MASE on the perturbed fev-bench runs. Both show the geometric mean over all tasks. \autoref{tab:fev_injection_summary} shows a summary table over all runs.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/fev_injection_sql_mean}
+	\caption[SQL on the perturbed fev-bench runs]{SQL on the perturbed fev-bench runs (geometric mean over all tasks, lower is better). Each block has its own scale. Bars marked with an arrow are cut.}
+	\label{fig:fev_injection_sql_mean}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/fev_injection_mase_mean}
+	\caption[MASE on the perturbed fev-bench runs]{MASE on the perturbed fev-bench runs (geometric mean over all tasks, lower is better). Each block has its own scale. Bars marked with an arrow are cut.}
+	\label{fig:fev_injection_mase_mean}
+\end{figure}
+
+\input{tables/fev_injection_summary}
+
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
