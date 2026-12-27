@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+	\centering
+	\caption[Autoregressive experiment on the test set]{Autoregressive experiment on the test set, mean MASE and SQL over 1000 series. Direct is the released model with its own pre- and postprocessing. AR uses the same weights with autoregressive forecasting and median feedback. FT-AR is fine-tuned autoregressively with median feedback. FT-AR-M adds the autoregressive mask. FT-AR-MQ adds the mask and the quantile values. Lower is better, the best variant per row is marked in bold.}
+	\label{tab:autoreg_test}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Metric & Direct & AR & FT-AR & FT-AR-M & FT-AR-MQ \\
+		\midrule
+		\multicolumn{6}{l}{\emph{TiRex-2}} \\
+		MASE & 1.893 & 2.009 & 1.914 & 1.918 & \textbf{1.868} \\
+		SQL & 1.662 & 1.885 & 1.689 & 1.685 & \textbf{1.655} \\
+		\midrule
+		\multicolumn{6}{l}{\emph{TimesFM-3}} \\
+		MASE & \textbf{1.838} & 1.865 & 1.847 & 1.842 & 1.842 \\
+		SQL & \textbf{1.600} & 1.743 & 1.633 & 1.631 & 1.629 \\
+		\bottomrule
+	\end{tabular}
+\end{table}

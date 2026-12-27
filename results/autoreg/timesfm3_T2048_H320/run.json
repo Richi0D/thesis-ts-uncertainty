@@ -1,0 +1,76 @@
+{
+  "settings": {
+    "models": {
+      "timesfm3 (original, one-shot)": {
+        "name": "timesfm3"
+      },
+      "timesfm3 (original, autoregressive prediction, median feedback)": {
+        "name": "timesfm3",
+        "checkpoint": "../models/timesfm3/clean/last_model.pth",
+        "model_kwargs": {
+          "autoreg_mask": false,
+          "quantile_bounds": false
+        },
+        "forecast_kwargs": {
+          "autoregressive": true,
+          "feed_median": true,
+          "bound_quantiles": [
+            0.1,
+            0.9
+          ]
+        }
+      },
+      "timesfm3 (fine-tuned, autoregressive prediction, median feedback)": {
+        "name": "timesfm3",
+        "checkpoint": "../models/timesfm3/autoreg/seed_2413904670/best_model.pth",
+        "model_kwargs": {
+          "autoreg_mask": false,
+          "quantile_bounds": false
+        },
+        "forecast_kwargs": {
+          "autoregressive": true,
+          "feed_median": true,
+          "bound_quantiles": [
+            0.1,
+            0.9
+          ]
+        }
+      },
+      "timesfm3 (fine-tuned, autoregressive prediction with autoregression mask)": {
+        "name": "timesfm3",
+        "checkpoint": "../models/timesfm3/autoreg_m/seed_2690221198/best_model.pth",
+        "model_kwargs": {
+          "autoreg_mask": true,
+          "quantile_bounds": false
+        },
+        "forecast_kwargs": {
+          "autoregressive": true,
+          "feed_median": true,
+          "bound_quantiles": [
+            0.1,
+            0.9
+          ]
+        }
+      },
+      "timesfm3 (fine-tuned, autoregressive prediction with autoregression mask and quantile bounds)": {
+        "name": "timesfm3",
+        "checkpoint": "../models/timesfm3/autoreg_mb/seed_644853659/best_model.pth",
+        "model_kwargs": {
+          "autoreg_mask": true,
+          "quantile_bounds": true
+        },
+        "forecast_kwargs": {
+          "autoregressive": true,
+          "feed_median": true,
+          "bound_quantiles": [
+            0.1,
+            0.9
+          ]
+        }
+      }
+    },
+    "data": "T2048_H320",
+    "split": "test"
+  },
+  "created": "2026-12-27T14:30:56.059497+00:00"
+}

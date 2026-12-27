@@ -315,7 +315,7 @@ All selected foundation models already receive a mask for missing values as part
 \end{itemize}
 The mask adds $P$ and the quantile values add $2P$ input dimensions to the patch embedding. The new weights are initialised with zero and all other weights are taken from the pretrained checkpoint. Before training, the extended models therefore produce the same forecasts as the original ones.
 
-The method is tested on TiRex-2 and TimesFM-3. Each pretrained model is fine-tuned in the four variants listed in \autoref{tab:autoreg_variants}. The direct variant separates the effect of fine-tuning from the effect of autoregressive training. The original models without fine-tuning serve as an additional reference, with both direct and autoregressive forecasting.
+The method is tested on TiRex-2 and TimesFM-3 such as 2 different architectures are tested, the xLSTM and a transformer. Each pretrained model is fine-tuned in the four variants listed in \autoref{tab:autoreg_variants}. The direct variant separates the effect of fine-tuning from the effect of autoregressive training. The original models without fine-tuning serve as an additional reference, with both direct and autoregressive forecasting.
 
 In each autoregressive step, the model predicts one output patch, which has 32 time steps for TiRex-2 and 64 for TimesFM-3. The median is appended to the context, together with the mask and the quantile values if the model uses them. A horizon of $H = 320$ thus requires 10 steps with TiRex-2 and 5 steps with TimesFM-3.
 
@@ -336,10 +336,10 @@ In each autoregressive step, the model predicts one output patch, which has 32 t
 \end{table}
 
 \paragraph{Training data.}
-The training set contains $10\,000$ series with a context length of $T = 2048$ and a horizon of $H = 320$. They are drawn from the synthetic, chaotic and real generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) with a ratio of $1:1:2$. Each training series is perturbed with a probability of $0.5$ by the injector (\autoref{sec:injection}), which adds noise, spikes and a distribution shift. The models do not receive any covariates. The validation and test sets each contain $1000$ unperturbed windows from the respective splits of the real data.
+The training set contains $10\,000$ series with a context length of $T = 2048$ and a horizon of $H = 320$. They are drawn from the synthetic, chaotic and real generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) with a ratio of $1:1:2$. Each training series is perturbed with a probability of $0.5$ by the injector (\autoref{sec:injection}), which adds noise, spikes and a distribution shift. The models do not receive any covariates. The validation and test sets each contain $1000$ unperturbed series from the respective splits of the real data.
 
 \paragraph{Training.}
-All weights are trained with the quantile loss (\autoref{eq:quantile_loss}) over the full horizon and all quantile levels of the model. The autoregressive variants are trained on their own predictions, so they see the same kind of input during training and inference. AdamW (\citeauthor{adamw}~\cite{adamw}) is used as optimizer with a learning rate of $10^{-5}$, which decays by a factor of $0.99$ per epoch, a weight decay of $0.01$ and gradient clipping at a norm of $1.0$. The batch size is 64 for TiRex-2 and 32 for TimesFM-3.
+All weights are trained with the quantile loss (\autoref{eq:quantile_loss}) over the full horizon and all quantile levels of the model. AdamW (\citeauthor{adamw}~\cite{adamw}) is used as optimizer with a learning rate of $10^{-5}$, which decays by a factor of $0.99$ per epoch, a weight decay of $0.01$ and gradient clipping at a norm of $1.0$. The batch size is 64 for TiRex-2 and 32 for TimesFM-3.
 
 For each variant, the checkpoint with the lowest validation loss is used. The validation loss stopped improving early, after 6 to 7 epochs for TiRex-2 and 2 to 3 epochs for TimesFM-3. Autoregressive training is considerably more expensive, because every step requires a separate forward and backward pass. An epoch took about 9 times as long as direct fine-tuning for TiRex-2 and about 7 times as long for TimesFM-3.
 

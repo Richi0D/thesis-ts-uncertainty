@@ -112,17 +112,30 @@ The rest of the different tests, affects the different models quiet similar. If 
 \section{Autoregressive Masking}
 \label{sec:resultautoregressivemasking}
 
+All variants are evaluated on the test set and on fev-bench (\autoref{sec:fevbench}) with the context limited to the last $2048$ time steps. On fev-bench, autoregressive forecasting only differs from direct forecasting if the horizon is longer than one output patch. This applies to 38 of the 100 tasks for TiRex-2 and to 28 tasks for TimesFM-3. Only around 1.5\% of series in fev-bench contain a longer horizon than 64 time steps.
 
-\paragraph{Evaluation.}
-All variants are evaluated on the test set and on fev-bench (\autoref{sec:fevbench}) with the context limited to the last $2048$ time steps. MASE and SQL are used as metrics (\autoref{sec:metrics}). On fev-bench, autoregressive forecasting only differs from direct forecasting if the horizon is longer than one output patch. This applies to 38 of the 100 tasks for TiRex-2 and to 28 tasks for TimesFM-3.
+Visually (\autoref{fig:autoreg_tirex2_result_sample} and \autoref{fig:autoreg_timesfm3_result_sample}) both models improve on quantile collapse compared to autoregressive forecasting. The biggest visual improvement makes the change with additional autoregressive mask and quantile values. 
+
+In pure numbers the picture changes a bit. A fine-tuned autoregressive model can not beat the standard behavior on fev-bench. But a autoregressive mask can improve the SQL if only autoregressive methods are used (\autoref{tab:autoreg_fev_long}). MASE get a bit worse, which might due to additional information the model need to process. On the test set \autoref{tab:autoreg_test} the improvements are even better since all series have a long horizon ($H=320$). Tirex-2 with autoregressive masking and quantile values even beat the original one-shot model on MASE and SQL.
+
+While it comes with additional computational costs it makes sense to fine-tune foundation models for long horizon forecasting with autoregressive masking, specially if the model is used for a single domain such as energy forecasting. 
+
+\input{tables/autoreg_fev_long}  % fev-bench, 28 tasks with H > 64
+\input{tables/autoreg_test}      % test set, 1000 series
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/autoreg_tirex2_result_sample}
-	\caption[Autoregressive masking forecast result for a single sample from Tirex-2]{Forecast results for a single sample on different variants for autoregressive masking.}
+	\caption[Autoregressive masking forecast result for a single sample from Tirex-2]{Forecast results for a single sample on different variants for autoregressive masking with Tirex-2.}
 	\label{fig:autoreg_tirex2_result_sample}
 \end{figure}
 
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/autoreg_timesfm3_result_sample}
+	\caption[Autoregressive masking forecast result for a single sample from TimesFM-3]{Forecast results for a single sample on different variants for autoregressive masking with TimesFM-3.}
+	\label{fig:autoreg_timesfm3_result_sample}
+\end{figure}
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

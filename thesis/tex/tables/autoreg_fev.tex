@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+	\centering
+	\caption[Autoregressive experiment on fev-bench]{Autoregressive experiment on fev-bench, mean MASE and SQL over all 100 tasks. Direct is the released model with its own pre- and postprocessing. AR uses the same weights with autoregressive forecasting and median feedback. FT is fine-tuned for direct forecasting. FT-AR is fine-tuned autoregressively with median feedback. FT-AR-M adds the autoregressive mask. FT-AR-MQ adds the mask and the quantile values. Lower is better, the best variant per row is marked in bold.}
+	\label{tab:autoreg_fev}
+	\begin{tabular}{lrrrrr}
+		\toprule
+		Metric & Direct & AR &  FT-AR & FT-AR-M & FT-AR-MQ \\
+		\midrule
+		\multicolumn{6}{l}{\emph{TiRex-2}} \\
+		MASE & \textbf{1.559} & 1.615 &  1.730 & 1.702 & 1.735 \\
+		SQL & \textbf{1.301} & 1.362 &  1.543 & 1.481 & 1.488 \\
+		\midrule
+		\multicolumn{6}{l}{\emph{TimesFM-3}} \\
+		MASE & \textbf{1.518} & 1.519 &  1.539 & 1.531 & 1.536 \\
+		SQL & \textbf{1.259} & 1.274 &  1.303 & 1.298 & 1.300 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
