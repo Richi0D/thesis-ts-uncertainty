@@ -7,7 +7,7 @@
 \section{Additional Results Missing Values Experiment}
 \label{sec:appmissingdata}
 
-\autoref{fig:missing_data_model_output} shows the forecast result of all tested models with 60\% missing data in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} shows the errors in 10\% steps for each of the datasets.
+\autoref{fig:missing_data_model_output} shows the forecast result of all tested models with 60\% missing data in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} shows the SQL and MASE errors in 10\% steps for each of the datasets.
 
 \begin{figure}[htbp]
 	\centering
@@ -18,6 +18,14 @@
 
 \input{tables/dataloss_sql}
 \input{tables/dataloss_mase}
+
+\section{Additional Results Known Context Experiment}
+\label{sec:appresultknowncontext}
+
+ \autoref{tab:contextlength_sql} and \autoref{tab:contextlength_mase} shows the SQL and MASE errors with increasing context length for each of the datasets.
+
+\input{tables/contextlength_sql}
+\input{tables/contextlength_mase}
 
 
 \section{Additional Results Trend Detection Experiment}

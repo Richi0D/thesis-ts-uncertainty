@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "context_length": 2048,
+    "horizon": 256,
+    "seed": 42,
+    "context_step": 32,
+    "sample_size": 1000,
+    "models": {
+      "Chronos-2": {
+        "name": "chronos2"
+      },
+      "TiRex-2": {
+        "name": "tirex2"
+      },
+      "TimesFM-3": {
+        "name": "timesfm3"
+      },
+      "Timestral (209M)": {
+        "name": "timestral",
+        "size": "209M"
+      },
+      "ci-proto": {
+        "name": "ciproto"
+      }
+    }
+  },
+  "created": "2026-12-27T17:12:27.332661+00:00"
+}

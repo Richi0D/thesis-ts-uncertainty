@@ -11,6 +11,8 @@ To fulfill the different needs for experiments such as fine-tuning of foundation
 
 Data can come from three different sources each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with  noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
 
+\citeauthor{dataleakage}~\cite{dataleakage} raised concern that cross-model comparison on real data is difficult since overlaps are difficult to detect. This is why the synthetic and chaos generator are additionally used to generate random samples for various experiments.
+
 Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first $T$ values form the context and the last $H$ values the target, $y_h = x_{T+h}$. Optional covariates have the shape $(T + H) \times C$, so they are also known over the forecast horizon. Each series also carries a seasonal period $m$ ($m = 1$ if the series has no seasonality), which is used by the statistical models and by the scaled metrics (Section~\ref{sec:metrics}). All parameters are drawn at random for every series from fixed ranges. Each generator and the injector use their own random number generator with a fixed seed, so all generated datasets are reproducible.
 
 \begin{figure}[htbp]
@@ -114,7 +116,7 @@ All real datasets used in this work are from the energy domain. They contain tim
 	\item FETS Dataset~\cite{fetsdataset}: Contains time series from the European and international energy domain.
 \end{itemize}
 
-To reduce the risk of data leakage, all datasets are compared with the disclosed training corpora of the evaluated models. A overlap was found for data from Spain. TiRex-2 was pretrained on a dataset containing Spanish load, generation, and price data~\cite{tirex2}. Therefore all Spanish time series are excluded from the OPSD dataset. The real-world data used for training Timestral~\cite{timestral} and ci-proto~\cite{ciproto} is not fully disclosed. An overlap cannot be ruled out completely for all models.
+To reduce the risk of data leakage, all datasets are compared with the disclosed training corpora of the evaluated models. A overlap was found for data from Spain. TiRex-2 was pretrained on a dataset containing Spanish load, generation, and price data (\citeauthor{tirex2}~\cite{tirex2}). Therefore all Spanish time series are excluded from the OPSD dataset. The real-world data used for training Timestral (\citeauthor{timestral}~\cite{timestral}) and ci-proto (\citeauthor{ciproto}~\cite{ciproto}) is not fully disclosed. An overlap cannot be ruled out completely for all models.
 
 The individual sources are combined into a single dataset containing 356 different series in total. For each series, the last 30\% of timestamps are held out for testing and evaluation and further split with a ratio of 50\%. While the remaining 70\% are used for training. This creates a 70\%, 15\%, 15\% dataset split. In total, this amounts to around 17.6 million timesteps for training and around 7.5 million timesteps for testing and evaluation.
 
@@ -223,9 +225,18 @@ The foundation models receive the missing values directly. Any replacement of mi
 
 \section{Known Context Experiment}
 \label{sec:knowncontext}
-how much known context does improve the forecast results. context patch vs. horizon length
 
+This experiment tests how much known context a model needs for a good forecast and whether it still benefits from a longer history. In contrast to the missing values experiment (\autoref{sec:missingvalues}), the context has no gaps. Only its length changes.
 
+The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 1000 series with a context length of $T_{\max} = 2048$ and a horizon of $H = 256$. The series are neither perturbed nor extended with covariates. For every series, the context is cut to its last $T$ time steps, with $T = 32, 64, \hdots, 2048$ in steps of 32. The oldest values are therefore removed first, while the forecast start and the target stay the same. A longer context always includes the shorter ones, so the variants of a series differ only in how far the model can look back. This gives 64 variants of each series and $3 \times 1000 \times 64 = 192\,000$ forecasts per model.
+
+The context length determines what a model can observe:
+\begin{itemize}
+	\item \textbf{Relative to the horizon:} the context ranges from one eighth of the horizon ($T = 32$) to eight times the horizon ($T = 2048$). For $T < 256$, a model has to predict more time steps than it has observed.
+	\item \textbf{Relative to the seasonality:} the synthetic series have a period of $m = 24$, so even the shortest context covers one full period. The real series have a daily period of $m = 24$, $96$ or $288$ time steps, depending on the sampling interval. At an interval of 5 minutes, a full day is only visible from $T = 288$ on, and $T = 2048$ covers about seven days.
+\end{itemize}
+
+All series in a batch have the same context length, so no context has to be padded to the length of a longer one. MASE and SQL are computed with the scale of the full context of 2048 time steps (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
 
 
 \section{Trend Detection Experiment}

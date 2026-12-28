@@ -63,6 +63,15 @@ In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not 
 \section{Known Context Experiment}
 \label{sec:resultknowncontext}
 
+With a large enough context length all models perform quiet well. But as \autoref{fig:contextlength_result} shows, a too short context hurt the performance. Under a length of $T<500$ errors increase rapidly. And with really short context  $T<100$ TimesFM-3 struggles to give precise forecasts. Other tested models handle short context length much better. In practice a forecast task should receive as much context as the model can work with. Errors are best with biggest received context length of $T=2048$ for almost all models and datasets. A small exception makes Chronos-2, which increases for real data on the biggest context length $T=2048$.
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/contextlength_result}
+	\caption[SQL and MASE errors vs. context length]{SQL and MASE errors vs. context length. At $T=32$ the models receive only 32 timesteps of context and increase in steps of $32$ until $T=2048$}
+	\label{fig:contextlength_result}
+\end{figure}
+
 
 \section{Trend Detection Experiment}
 \label{sec:resulttrenddetection}
