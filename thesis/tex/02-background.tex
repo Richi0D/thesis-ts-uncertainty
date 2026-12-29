@@ -10,9 +10,9 @@
 
 What is time series forecasting? Given a known sequence of values $X_{1:T} = [x_1, \hdots, x_T]$ with $x_t \in \mathbb{R}$, the goal of time series forecasting is to predict the next $H$ future time steps $X_{T+1:T+H} = [x_{T+1}, \hdots, x_{T+H}]$, where $T$ denotes the context length and $H$ the forecast horizon. This setting describes the univariate case.
 
-To make the separation between known context and future targets more clear, throughout this thesis the future targets are denoted as $Y_{1:H} = [y_{1}, \hdots, y_{H}]$ with $y_h \in \mathbb{R}$ and the final model output is denoted as $\hat{Y}_{1:H} = [\hat{y}_{1}, \hdots, \hat{y}_{H}]$ with $\hat{y}_h \in \mathbb{R}$.
+To make the separation between known future targets from a dataset and predicted values more clear, throughout this thesis the known targets are denoted as $Y_{1:H} = [y_{1}, \hdots, y_{H}]$ with $y_h \in \mathbb{R}$ and the final model output is denoted as $\hat{Y}_{1:H} = [\hat{y}_{1}, \hdots, \hat{y}_{H}]$ with $\hat{y}_h \in \mathbb{R}$.
 
-Modern time series models such as Chronos-2 (\citeauthor{chronos2}~\cite{chronos2}), Toto 2.0 (\citeauthor{toto2}~\cite{toto2}) and TiRex-2 (\citeauthor{tirex2}~\cite{tirex2}) extend the univariate case to multivariate and incorporate additional information by using one or multiple covariates for the historic context and forecast horizon. Following the notation of \citeauthor{tirex2}~\cite{tirex2} with minor adaptations, the input now consists of the target series $X^{tgt}_{1:T} \in \mathbb{R}^{V^{tgt} \times T}$, past covariates $X^{pcov}_{1:T} \in \mathbb{R}^{V^{pcov} \times T}$ which are observed up to time $T$, and future covariates $X^{fcov}_{1:T+H} \in \mathbb{R}^{V^{fcov} \times (T+H)}$ which are also known over the forecast horizon. The total number of variates is $V = V^{tgt} + V^{pcov} + V^{fcov}$. The predictions $Y_{1:H} \in \mathbb{R}^{V^{tgt} \times H}$ also gain an additional variate dimension.
+Modern time series models such as Chronos-2 (\citeauthor{chronos2}~\cite{chronos2}), Toto 2.0 (\citeauthor{toto2}~\cite{toto2}) and TiRex-2 (\citeauthor{tirex2}~\cite{tirex2}) extend the univariate case to multivariate and incorporate additional information by using one or multiple covariates for the historic context and forecast horizon. Following the notation of \citeauthor{tirex2}~\cite{tirex2} with minor adaptations, the input now consists of the target series $X^{tgt}_{1:T} \in \mathbb{R}^{V^{tgt} \times T}$, past covariates $X^{pcov}_{1:T} \in \mathbb{R}^{V^{pcov} \times T}$ which are observed up to time $T$, and future covariates $X^{fcov}_{1:T+H} \in \mathbb{R}^{V^{fcov} \times (T+H)}$ which are also known over the forecast horizon. The total number of variates is $V = V^{tgt} + V^{pcov} + V^{fcov}$. The true values  ${Y}_{1:H} \in \mathbb{R}^{V^{tgt} \times H}$ and predictions $\hat{Y}_{1:H} \in \mathbb{R}^{V^{tgt} \times H}$ also gain an additional variate dimension.
 
 While classic approaches such as ARIMA (\citeauthor{arima}~\cite{arima}) primarily produce point forecasts, recent models learn to approximate the conditional distribution over future outcomes:
 
@@ -34,7 +34,7 @@ To complete the notation, $B$ denotes the batch size. Since this notations descr
 
 \begin{itemize}
 	\item $X$: model input (split into $X^{tgt}$, $X^{pcov}$, $X^{fcov}$)
-	\item $Y$: future targets; $\hat{Y}$: model output
+	\item $Y$: true targets; $\hat{Y}$: model output
 	\item $Z$: embedding output; $\hat{Z}$: hidden state or intermediate model output 
 	\item $T$: context length
 	\item $H$: forecast horizon
@@ -121,7 +121,7 @@ The Temporal Fusion Transformer (\citeauthor{temporalfusiontransformers}~\cite{t
 \subsection{Patching}
 \label{sec:rw_patching}
 
-PatchTST (\citeauthor{patchtst}~\cite{patchtst}) addressed the issue of attention for single time steps by splitting each series into patches of length $P$ and treating every patch as one token. Patching reduces the sequence length from $T$ to $N \approx T/P$, which lowers the cost of attention, and gives each token a local context of several time steps that carries more information than a single value. Patching has since become the standard input representation of time series foundation models. In addition, PatchTST processes every variate independently with shared weights (channel independence), which proved more robust than mixing variates naively. But channel independence, ignores information shared between variates. Crossformer (\citeauthor{crossformer}~\cite{crossformer}) embeds each variate patch-wise and alternates between attention over time and attention over variates. TiRex (\citeauthor{tirex1}~\cite{tirex1}) introduced contiguous patch masking (CPM) which randomly mask full and consecutive patches in pre-training. A masked patch is represented as missing value in the model input. CPM stabilize multi-patch prediction in TiRex
+PatchTST (\citeauthor{patchtst}~\cite{patchtst}) addressed the issue of attention for single time steps by splitting each series into patches of length $P$ and treating every patch as one token. Patching reduces the sequence length from $T$ to $N \approx T/P$, which lowers the cost of attention, and gives each token a local context of several time steps that carries more information than a single value. Patching has since become the standard input representation of time series foundation models. In addition, PatchTST processes every variate independently with shared weights (channel independence), which proved more robust than mixing variates naively. But channel independence, ignores information shared between variates. Crossformer (\citeauthor{crossformer}~\cite{crossformer}) embeds each variate patch-wise and alternates between attention over time and attention over variates. TiRex (\citeauthor{tirex1}~\cite{tirex1}) introduced contiguous patch masking (CPM) which randomly mask full and consecutive patches in pre-training. A masked patch is represented as missing value in the model input. CPM stabilize multi-patch prediction in TiRex.
 
 
 \subsection{Probabilistic Forecasting}
@@ -163,7 +163,7 @@ These models follow the general structure introduced in Section~\ref{sec:definit
 \subsection{Efficiency and Streaming}
 \label{sec:rw_recurrent}
 
-While Transformers dominate sequence modelling, their attention cost grows quadratically with the sequence length, and autoregressive inference requires caching keys and values for the whole context. This has renewed interest in architectures with a constant-size state. 
+While Transformers dominate sequence modelling, their attention cost grows quadratically with the sequence length (\citeauthor{tirex1}~\cite{tirex1}, \citeauthor{ciproto}~\cite{ciproto}), and autoregressive inference requires caching keys and values for the whole context. This has renewed interest in architectures with a constant-size state. 
 
 xLSTM (\citeauthor{xlstm}~\cite{xlstm}) revisits the LSTM with exponential gating and modified memory structures. Its sLSTM variant keeps a scalar memory with recurrent connections between hidden states, which enables state tracking but requires sequential computation. The mLSTM variant replaces the scalar memory with a matrix memory, so it can be trained in parallel like linear attention. Both variants can be evaluated step by step, so that processing a new input costs $\mathcal{O}(1)$ with respect to the length of the context. TiRex and TiRex-2 build on these cells.
 
@@ -173,7 +173,7 @@ In applications, such as monitoring, observations arrive continuously and foreca
 \subsection{Benchmarks}
 \label{sec:rw_benchmarks}
 
-Zero-shot forecasting models are evaluated on collections of datasets that were not used for training. Common benchmarks in this field are GIFT-Eval (\citeauthor{gifteval}~\cite{gifteval}) and fev-bench (\citeauthor{fevbench}~\cite{fevbench}). fev-bench in particular includes tasks with covariates.
+Zero-shot forecasting models must be evaluated on collections of datasets that were not used for training. Common benchmarks in this field are GIFT-Eval (\citeauthor{gifteval}~\cite{gifteval}) and fev-bench (\citeauthor{fevbench}~\cite{fevbench}). fev-bench in particular includes tasks with covariates. But overlaps and data leakage can not be certain ruled out and \citeauthor{dataleakage}~\cite{dataleakage} is calling for new benchmark methodologies with new requirements for Information-Leakage-Free TSFM Evaluation.
 
 A complementary approach uses synthetic data from known dynamical systems. dysts (\citeauthor{dysts}~\cite{dysts}) is a collection of over 130 chaotic systems with published parameters, together with tools to generate trajectories of arbitrary length. \citeauthor{zhang2025chaos}~\cite{zhang2025chaos} used dysts to evaluate a time series foundation model zero-shot on chaotic systems. Besides pointwise error, they measured how long forecasts stay accurate.
 

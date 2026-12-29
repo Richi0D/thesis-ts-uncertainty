@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 
+%%
 \cleardoubleoddpage%  Make sure to start each chapter on a new odd page
 \chapter{Introduction}
 \label{sec:introduction}
@@ -8,19 +8,38 @@
 \section{Motivation}
 \label{sec:introduction:motivation}
 
-Recent advancements makes time series foundation models a interesting alternative to statistical forecasting. Foundation models are already competitive in performance and latest models (\citeauthor{chronos2}~\cite{chronos2}, \citeauthor{tirex2}~\cite{tirex2}, \citeauthor{timesfm3}~\cite{timesfm3}, \citeauthor{timestral}~\cite{timestral}, \citeauthor{ciproto}~\cite{ciproto}) outperform classical models (\citeauthor{autoarima}~\cite{autoarima}, \citeauthor{autotheta}~\cite{autotheta}) on benchmark results such as GIFT-Eval (\citeauthor{gifteval}~\cite{gifteval}) and fev-bench (\citeauthor{fevbench}~\cite{fevbench}). Further, with every new iteration of a foundation model new features are introduced such as the use of past- and future known covariates and streaming in Tirex-2 (\citeauthor{tirex2}~\cite{tirex2}). This makes them gain much interest in practical use. The fact that these models are relative new and mostly only benchmarked on public available benchmarks, their limitations under certain conditions are underexplored. Other evaluations on time series foundation models (\citeauthor{simeonebenchmark}~\cite{simeonebenchmark}, \citeauthor{pan2026evaluatingtimeseriesfoundation}~\cite{pan2026evaluatingtimeseriesfoundation}, \citeauthor{bui2026empiricalevaluationtimeseries}~\cite{bui2026empiricalevaluationtimeseries}, \citeauthor{Adler2025}~\cite{Adler2025}) exist but mostly evaluate a single practical use or concentrate on a specific aspect. This is why it make sense to explore different approaches and learn certain limitations of current time series foundation models.
+Recent advancements make time series foundation models an interesting alternative to statistical forecasting. Foundation models are already competitive in performance, and the latest models (\citeauthor{chronos2}~\cite{chronos2}, \citeauthor{tirex2}~\cite{tirex2}, \citeauthor{timesfm3}~\cite{timesfm3}, \citeauthor{timestral}~\cite{timestral}, \citeauthor{ciproto}~\cite{ciproto}) outperform classical models (\citeauthor{autoarima}~\cite{autoarima}, \citeauthor{autotheta}~\cite{autotheta}) on benchmarks such as GIFT-Eval (\citeauthor{gifteval}~\cite{gifteval}) and fev-bench (\citeauthor{fevbench}~\cite{fevbench}). Further, every new generation of foundation models introduces new features, such as past- and future-known covariates and streaming in TiRex-2 (\citeauthor{tirex2}~\cite{tirex2}). This makes them increasingly interesting for practical use.
+
+Since these models are relatively new and mostly benchmarked on publicly available datasets, their limitations under certain conditions are underexplored. A benchmark reports one aggregated score over many series, but it does not show how a model behaves when a single condition changes. In practice, such conditions are common: sensors fail and leave gaps in the history, new series have only a short history, outliers occur, and the behaviour of a series changes over time, for example through a new trend or a shift in level. A forecast is only useful if the model adapts to these changes, or at least expresses its uncertainty through wider prediction intervals. In addition, it is difficult to rule out that benchmark series were part of the pre-training data (\citeauthor{dataleakage}~\cite{dataleakage}), which makes it hard to tell whether a model generalises or remembers.
+
+Other evaluations of time series foundation models exist (\citeauthor{simeonebenchmark}~\cite{simeonebenchmark}, \citeauthor{pan2026evaluatingtimeseriesfoundation}~\cite{pan2026evaluatingtimeseriesfoundation}, \citeauthor{bui2026empiricalevaluationtimeseries}~\cite{bui2026empiricalevaluationtimeseries}, \citeauthor{Adler2025}~\cite{Adler2025}), but they mostly evaluate a single practical use case or concentrate on a specific aspect. What is missing is a controlled study, in which one property of the input is changed at a time while everything else stays fixed, so that a change in the forecast can be attributed to that property. Such a study shows the limits of current models and where they differ from each other.
+
+Some models are limited by the number of output patches it predicts in one pass. Timestral \citeauthor{timestral}~\cite{timestral} falls back to autoregressive forecasting if the horizon is longer than the output patches. Therefore, longer horizons require autoregressive forecasting, where predictions are fed back into the context. The model then treats its own predictions as observed values, errors accumulate and the prediction intervals collapse. Tirex (\citeauthor{tirex1}~\cite{tirex1}) avoided this with multi-patch prediction or Moirai 2.0 used multi-quantile decoding (\citeauthor{liu2026moirai20timeseries}~\cite{liu2026moirai20timeseries}) to reduce the effect. Since all of the selected models already mark missing values in their input, the same mechanism could tell a model which values are its own predictions.
 
 
 \section{Objectives and Approach}
 \label{sec:introduction:objectives}
 
-The objective is to extend certain exploration on evaluating time series foundation models. 
+The objective of this thesis is to explore the limits of current time series foundation models under controlled changes of their input. It addresses the following research questions:
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+	\item \textbf{Missing values:} How do the forecasts degrade when an increasing fraction of the context is missing?
+	\item \textbf{Context length:} How much context does a model need for a good forecast, and does it still benefit from a longer history?
+	\item \textbf{Trend detection:} How quickly does a model detect a new trend and continue it in the forecast, and does a known covariate that marks the trend help?
+	\item \textbf{Robustness:} How robust are the models against noise, spikes and distribution shifts, and how much do indicator covariates improve the forecast?
+	\item \textbf{Autoregressive forecasting:} Do autoregressive forecasts improve if the model knows which context values are its own predictions and how uncertain they were?
+\end{enumerate}
+
+To answer these questions, five recent foundation models are compared: Chronos-2, TiRex-2, TimesFM-3, Timestral and ci-proto. They differ in their architecture (transformer, xLSTM and state space model), but all of them split the input into patches, accept past- and future-known covariates and return quantile forecasts. All models can therefore be evaluated with the same pipeline and the same inputs, without model-specific modifications.
+
+Each experiment varies one factor, such as the fraction of missing values, the context length or the start of a trend, while the series and the forecast target stay the same. Any change in the forecast is therefore caused by this factor. The series come from three generators: synthetic series of trend and seasonality, trajectories of chaotic systems and windows of real series. The synthetic and chaotic series cannot be part of any pre-training data. An injector perturbs any of these series with noise, spikes or a distribution shift and optionally adds covariates that indicate them. To test robustness on established real data, the injector is also applied to the 100 tasks of fev-bench. Forecasts are evaluated with MASE for the point forecast and with the scaled quantile loss for the full predictive distribution, both scaled with the unmodified series.
+
+For the last question, TiRex-2 and TimesFM-3 are extended with two additional inputs per patch, an autoregressive mask and the predicted quantiles of fed-back values, and fine-tuned with autoregressive training. Due to computional costs on autoregressive training, only two models with different architecture are choosen in this test, a recurrent and a transformer architecture.
 
 
 \section{Outline}
 \label{sec:introduction:outline}
 
+In \autoref{sec:background} the notation and definition of a time series is introduced and further gives an overview of related work, from classical statistical forecasting to time series foundation models and benchmarks. \autoref{sec:foundationmodels} describes the five selected foundation models in more detail. \autoref{sec:experiments} presents the data generators, the injector and explains the setup for the five experiments, one for each research question. In \autoref{sec:results} the metrics are defined and explained, results are provided and further discusses each experiment. In the last \autoref{sec:conclusion}, answers to each research questions are given, summaries the findings and gives an outlook on future work. Additional results are given in the appendix.
 
-
-%% 
+%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
