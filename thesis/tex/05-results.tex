@@ -5,11 +5,10 @@
 \label{sec:results}
 
 
-
 \section{Metrics}
 \label{sec:metrics}
 
-Forecasts are evaluated with two metrics, following fev-bench (\citeauthor{fevbench}~\cite{fevbench}): the mean absolute scaled error (MASE) for the point forecast and the scaled quantile loss (SQL) for the probabilistic forecast. Time series in a benchmark differ by orders of magnitude in scale, so errors in raw units cannot be averaged across series. Both metrics therefore divide the error of each series by the in-sample error of a seasonal naive forecast on its context,
+The mean absolute scaled error (MASE) for the point forecast and the scaled quantile loss (SQL) for the probabilistic forecast are used as metrics, which are also used by fev-bench (\citeauthor{fevbench}~\cite{fevbench}). Time series in a benchmark differ by orders of magnitude in scale, so errors in raw units cannot be averaged across series. Both metrics therefore divide the error of each series by the in-sample error of a seasonal naive forecast on its context,
 \begin{equation}
 	s = \frac{1}{T - m} \sum_{t=m+1}^{T} \left| x_t - x_{t-m} \right|,
 	\label{eq:seasonal_scale}
@@ -38,7 +37,7 @@ The SQL evaluates the whole predicted distribution. It is the quantile loss from
 	\end{cases}
 	\label{eq:sql}
 \end{equation}
-The factor $2$ follows fev-bench: for $\tau = 0.5$ the quantile loss is half the absolute error, so with this factor the term of the median equals the MASE of Equation~\eqref{eq:mase}. All models are evaluated on the common set of $K = 9$ quantile levels $\mathcal{Q} = \{0.1, 0.2, \hdots, 0.9\}$, even if they predict a finer grid. The SQL rewards a confident model with a sharp distribution, but only if it is calibrated. If all predicted quantiles equal the observed value, the loss is zero, which is the best possible score. But the SQL penalises wrong forecasts heavily, so it is better for the model to predict a calibrated distribution that reflects the actual uncertainty.
+The factor $2$ follows fev-bench. For $\tau = 0.5$ the quantile loss is half the absolute error, so with this factor the term of the median equals the MASE of Equation~\eqref{eq:mase}. All models are evaluated on the common set of $K = 9$ quantile levels $\mathcal{Q} = \{0.1, 0.2, \hdots, 0.9\}$, even if they predict a finer grid. The SQL rewards a confident model with a sharp distribution, but only if it is calibrated. If all predicted quantiles equal the observed value, the loss is zero, which is the best possible score. But the SQL penalises wrong forecasts heavily, so it is better for the model to predict a calibrated distribution that reflects the actual uncertainty.
 
 
 \subsection{fev-bench}
