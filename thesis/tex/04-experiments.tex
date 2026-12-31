@@ -315,7 +315,7 @@ MASE and SQL are computed with the scale of the clean context (\autoref{sec:metr
 \section{Autoregressive Masking}
 \label{sec:autoregressivemasking}
 
-This experiment tests whether a model produces better autoregressive forecasts if it knows which context values are its own predictions and how uncertain they were.
+This experiment tests whether a model produces better autoregressive forecasts if it knows which context values are its own predictions and how uncertain they were.  
 
 In autoregressive forecasting, a model predicts one part of the horizon, appends the prediction to the context and repeats this until the full horizon $H$ is covered. Current time series foundation models largely avoid this, because prediction errors accumulate and every step needs an additional forward pass. A further problem is quantile collapse which can be seen in \autoref{fig:autoreg_tirex2_result_sample} where Tirex-2 was fed back with the median for each patch.
 

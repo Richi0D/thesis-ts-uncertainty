@@ -2,11 +2,36 @@
 %% 
 \cleardoubleoddpage%  Make sure to start each chapter on a new odd page
 \chapter{Conclusion and Outlook}
+\label{sec:conclusion_and_outlook}
+
+\section{Conclusion}
 \label{sec:conclusion}
 
-Space for your summary, central conclusions, and an outlook on potential future work.
+Besides each evaluated time series foundation model is using a different architecture the inference pipeline is very similar. All models use a variant of z-normalisation to bring different time series to the same scale. All use patching, embed the different patches to a higher dimension, alternates between time and variate mixer and finally predict quantiles via an MLP. This makes the average result and scores very similar and differences only occur under certain limitations, which the experiments show. 
+
+% RQ1 Missing values: How do the forecasts degrade when an increasing fraction of the context is missing?
+Missing values (\autoref{sec:resultmissingdata}) up to 20\% in the context degrade the performance only minimal and with very sparse data ($>60\%$ missing data) all models start to struggle and errors start to increase very much. 
+
+% RQ2 Context length: How much context does a model need for a good forecast, and does it still beneﬁt from a longer history?
+
+% RQ3 Trend detection: How quickly does a model detect a new trend and continue it in the forecast, and does a known covariate that marks the trend help?
+On abrupt trend changes every model benefit from a trend change early as possible to adapt. But as in \autoref{sec:resulttrenddetection} explained, data with a clear periodic signal and real data can behave very different on each model. Timestral is the model that detect and adapt to trend changes the fastest.
+
+% RQ4 Robustness: How robust are the models against noise, spikes and distribution shifts, and how much do indicator covariates improve the forecast?
+Robustness against noise, spikes and distribution shifts was tested in \autoref{sec:resultperturbedfev}. Additional covariates helped the most against such changes. One thing that standed out is that Timestral is the only model that makes use of covariates when shifts happen in the horizon only, at the cost of worse SQL and MASE. Chronos-2 and Tirex-2 are more affected of additional noise in the context then the other models.  
+
+% RQ5 Autoregressive forecasting: Do autoregressive forecasts improve if the model knows which context values are its own predictions and how uncertain they were?
+While autoregressive forecasting degrades performance if the horizon can be forecasted in a single step, it still can be quite useful for long horizon forecasts. Specially with the introduced additional mask and added quantile information in patches. But this comes with higher computational costs since a separate post-training step need to be implemented. Both tested models (TiRex-2 and TimesFM-3) show improvements on autogressive forecasting and quantile collaps can be almost removed.
 
 
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+An important limitation in this work is the selection of test data to evaluate time series models. The used training data is not always fully explained or available, that makes it difficult to avoid overlaps in the test data or data used in benchmarks. Certain points are found that could be result of overlaps in data or just temporal overlaps. This is also raised by \citeauthor{dataleakage}~\cite{dataleakage} where he calls for better benchmarks or strictly time limited data (and agreement to capped data at a certain date, so training data overlap could be avoided). So no overlap can occur. \autoref{sec:resultperturbedfev} shows almost no effect on time series that is modified in the context only. Also, testing on synthetic data should be avoided as much as possible, since many foundation models are trained also on synthetic data. Due to limitation in compuational ressources the autoregressive task could not be trained on all models and only with a limited dataset. 
+
+For future work a separate foundation model for data gaps would be very interesting. This could raise much interest in the industry, since data gaps are common due to data transfer errors, server restarts due to updates or faulty meters. Industry requirements also increase with the better available models. Precise forecasts far in the future could give certain advantages. For example in energy purchase where precise demand forecasts for a full year on a hourly basis could result in lower energy costs. Autoregressive masking could certainly help and and a good implementation in a released model could be further tested.
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+

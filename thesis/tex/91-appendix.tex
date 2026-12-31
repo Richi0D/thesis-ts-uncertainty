@@ -31,21 +31,50 @@
 \section{Additional Results Trend Detection Experiment}
 \label{sec:apptrenddetection}
 
-\autoref{fig:trend_detection_model_output} shows the forecast result of all tested models with a trend change at $t=200$ in the context and a covariate that indicate the trend when active. \autoref{fig:trend_detection_model_output_horizon} shows the forecast result of all tested models with a trend change at $t=280$ in the forecast horizon and a covariate that indicate the trend when active. 
-\autoref{tab:trend_sql} and \autoref{tab:trend_mase} shows the errors in bins of 32 steps for each of the runs. Increasing and decreasing trend changes are combined and the errors show the mean of both in the tables.
+\autoref{fig:trend_detection_model_output10} and \autoref{fig:trend_detection_model_output200} shows the forecast result on a synthetic sample of all tested models with a trend change at $t=10$ and $t=200$ in the context and a covariate that indicate the trend when active. \autoref{fig:trend_detection_model_output_horizon300} shows the forecast result on a synthetic sample of all tested models with a trend change at $t=300$ in the forecast horizon and a covariate that indicate the trend when active.
+\autoref{fig:trend_detection_model_output10real}, \autoref{fig:trend_detection_model_output200real} and \autoref{fig:trend_detection_model_output_horizon300real} shows the same on a real sample.
+\autoref{tab:shiftpoint_sql_binned} and \autoref{tab:shiftpoint_mase_binned} shows the errors in bins of 32 steps for each of the runs. Increasing and decreasing trend changes are combined and the errors show the mean of both in the tables.
 
 \begin{figure}[htbp]
 	\centering
-	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result}
-	\caption[Forecast result with changing trend]{Forecast result with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
-	\label{fig:trend_detection_model_output}
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result10}
+	\caption[Forecast result with changing trend, synthetic sample, $t=10$]{Forecast result for a synthetic sample with changing trend at $t=10$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output10}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
-	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result_horizon}
-	\caption[Forecast result with changing trend in the horizon]{Forecast result with changing trend at $t=280$ in the horizon and a covariate that indicate the trend when active.}
-	\label{fig:trend_detection_model_output_horizon}
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result200}
+	\caption[Forecast result with changing trend, synthetic sample, $t=200$]{Forecast result for a synthetic sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output200}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result300}
+	\caption[Forecast result with changing trend, synthetic sample, $t=300$]{Forecast result for a synthetic sample with changing trend at $t=300$ in the horizon and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output_horizon300}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result10real}
+	\caption[Forecast result with changing trend, real sample, $t=10$]{Forecast result for a real sample with changing trend at $t=10$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output10real}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result200real}
+	\caption[Forecast result with changing trend, real sample, $t=200$]{Forecast result for a real sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output200real}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result300real}
+	\caption[Forecast result with changing trend, real sample, $t=300$]{Forecast result for a real sample with changing trend at $t=300$ in the horizon and a covariate that indicate the trend when active.}
+	\label{fig:trend_detection_model_output_horizon300real}
 \end{figure}
 
 \input{tables/trend_sql}
@@ -55,7 +84,7 @@
 \section{Additional Results Perturbed fev-bench Experiment}
 \label{sec:appresultperturbedfev}
 
-\autoref{fig:fev_injection_sql_mean} shows the SQL on the perturbed fev-bench runs and \autoref{fig:fev_injection_sql_mean} shows the MASE on the perturbed fev-bench runs. Both show the geometric mean over all tasks. \autoref{tab:fev_injection_summary} shows a summary table over all runs.
+\autoref{fig:fev_injection_sql_mean} shows the SQL on the perturbed fev-bench runs and \autoref{fig:fev_injection_mase_mean} shows the MASE on the perturbed fev-bench runs. Both show the geometric mean over all tasks. \autoref{tab:fev_injection_summary} shows a summary table over all runs.
 
 \begin{figure}[htbp]
 	\centering
@@ -76,8 +105,6 @@
 \section{Additional Results Autoregressive Masking}
 \label{sec:appresulttautoregressivemasking}
 
-
-\input{tables/autoreg_fev}       % fev-bench, all 100 tasks
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -534,6 +534,194 @@ def plot_run_comparison(
     return _style(chart)
 
 
+def _model_color(names: Sequence[str]) -> alt.Scale:
+    """Model colour scale in the fixed MODEL_COLORS order, as in plot_scores_per_sample."""
+    return alt.Scale(domain=list(names), range=[MODEL_COLORS[i % len(MODEL_COLORS)] for i in range(len(names))])
+
+
+def _relative_to_reference(
+    summary: pl.DataFrame, metrics: Sequence[str], x: str, group: Sequence[str], reference: float | None
+) -> pl.DataFrame:
+    """Long table (…group, x, metric, score, ratio): score / score at x == reference within each group."""
+    missing = [c for c in [*group, x, *metrics] if c not in summary.columns]
+    if missing:
+        raise ValueError(f"unknown columns {missing}, columns are {summary.columns}")
+    ref = summary[x].max() if reference is None else reference
+    if not (summary[x] == ref).any():
+        raise ValueError(f"reference {x} = {ref} not in the data")
+    long = summary.unpivot(on=list(metrics), index=[*group, x], variable_name="metric", value_name="score")
+    base = long.filter(pl.col(x) == ref).select(*group, "metric", pl.col("score").alias("reference"))
+    return long.join(base, on=[*group, "metric"], how="left").with_columns(
+        (pl.col("score") / pl.col("reference")).alias("ratio")
+    )
+
+
+def plot_relative_curves(
+    summary: pl.DataFrame,
+    model_names: Sequence[str],
+    metrics: Mapping[str, str] = {"sql": "SQL", "mase": "MASE"},
+    x: str = "context_length",
+    facet: str = "horizon",
+    reference: float | None = None,
+    x_title: str = "context length T",
+    facet_label: str = "H = ",
+    log_x: bool = True,
+    y_domain: tuple[float, float] | None = None,
+    title: str | None = None,
+    width: int = 150,
+    height: int = 150,
+) -> alt.TopLevelMixin:
+    """Score of each model relative to its own score at x = reference, one panel per metric × facet value.
+
+    E.g. per horizon (columns) the error at context length T divided by the model's error at the
+    full context, so 1 (dashed line) = as good as with the full context and the curves of
+    models with different absolute errors become comparable.
+
+    Args:
+        summary: mean scores, one row per (model, facet, x), e.g. from results.summarize with
+            by=["model", "horizon", "context_length"].
+        model_names: models in colour order (as in plot_scores_per_sample).
+        metrics: metric column -> row title, in row order.
+        reference: x value of the denominator, None = the largest x (the full context).
+        facet_label: prefix of the column headers, e.g. "H = " gives "H = 32".
+        y_domain: fixed (min, max) of the shared ratio axis (lines outside are cut); None fits the data.
+    """
+    names = list(model_names)
+    df = _relative_to_reference(summary.filter(pl.col("model").is_in(names)), list(metrics), x, ["model", facet], reference)
+    df = df.with_columns(pl.col("metric").replace_strict(dict(metrics)))
+    clip = y_domain is not None
+    y = alt.Y(
+        "ratio:Q",
+        title="ratio to full context",
+        scale=alt.Scale(zero=False, domain=list(y_domain) if clip else alt.Undefined, nice=not clip),
+    )
+    xs = alt.X(
+        f"{x}:Q", title=x_title,
+        scale=alt.Scale(type="log", base=2, nice=False) if log_x else alt.Scale(nice=False),
+        axis=alt.Axis(format="d", values=[2**k for k in range(4, 15)] if log_x else alt.Undefined),
+    )
+    hover = alt.selection_point(fields=[x], nearest=True, on="pointerover", empty=False, clear="pointerout")
+    base = alt.Chart().encode(x=xs, y=y, color=alt.Color("model:N", sort=names, scale=_model_color(names),
+                                                           legend=alt.Legend(title=None, orient="top")))
+    lines = base.mark_line(strokeWidth=1.5, clip=clip)
+    points = base.mark_point(filled=True, size=25, clip=clip).encode(
+        opacity=alt.condition(hover, alt.value(1), alt.value(0)),
+        tooltip=[
+            alt.Tooltip("model:N"), alt.Tooltip(f"{x}:Q", title=x_title), alt.Tooltip(f"{facet}:Q"),
+            alt.Tooltip("ratio:Q", format=".3f"), alt.Tooltip("score:Q", title="mean score", format=".3f"),
+        ],
+    ).add_params(hover)
+    one = alt.Chart().mark_rule(strokeDash=[4, 4], color=MUTED).encode(y=alt.datum(1.0))
+    chart = (
+        alt.layer(one, lines, points, data=df)
+        .properties(width=width, height=height)
+        .facet(
+            row=alt.Row("metric:N", sort=list(metrics.values()), title=None,
+                        header=alt.Header(labelAngle=-90, labelOrient="left")),
+            column=alt.Column(f"{facet}:O", title=None,
+                              header=alt.Header(labelExpr=f"'{facet_label}' + datum.value")),
+            spacing=10,
+        )
+    )
+    if title is not None:
+        chart = chart.properties(title=alt.Title(title, anchor="start"))
+    return _style(chart)
+
+
+def plot_score_heatmaps(
+    summary: pl.DataFrame,
+    model_names: Sequence[str],
+    metric: str = "mase",
+    metric_title: str = "MASE",
+    x: str = "context_length",
+    y: str = "horizon",
+    reference: float | None = None,
+    x_title: str = "context length T",
+    y_title: str = "horizon H",
+    x_labels: Sequence[float] | None = (32, 128, 512, 2048),
+    winner: bool = True,
+    columns: int = 3,
+    title: str | None = None,
+    width: int = 220,
+    height: int = 110,
+) -> alt.TopLevelMixin:
+    """One heatmap per model over (x, y) of its score relative to its own score at x = reference
+    (as in plot_relative_curves), plus a winner map: the model with the lowest mean score per cell.
+
+    Colour: diverging around 1, blue = better than at the reference, orange = worse; log scale,
+    the same domain in every model panel. Panels in a grid of `columns` columns, e.g. 5 models +
+    winner map = 2 x 3.
+
+    Args:
+        summary: mean scores, one row per (model, y, x), e.g. from results.summarize.
+        x_labels: x values with an axis label (log x axis, one cell per x value); None labels all.
+    """
+    names = list(model_names)
+    df = _relative_to_reference(summary.filter(pl.col("model").is_in(names)), [metric], x, ["model", y], reference)
+    lo, hi = df["ratio"].min(), df["ratio"].max()
+    span = max(hi, 1 / lo, 1.01)  # symmetric in log around 1
+    # cells on a log x axis: edges at the geometric midpoints between neighbouring x values
+    xv = np.sort(summary[x].unique().to_numpy()).astype(np.float64)  # (n_x,)
+    if len(xv) > 1:
+        mid = np.sqrt(xv[1:] * xv[:-1])
+        edges = np.concatenate([[xv[0] ** 2 / mid[0]], mid, [xv[-1] ** 2 / mid[-1]]])  # (n_x + 1,)
+    else:
+        edges = np.array([xv[0] / 1.5, xv[0] * 1.5])
+    cells = pl.DataFrame({x: xv, "x_lo": edges[:-1], "x_hi": edges[1:]}).with_columns(pl.col(x).cast(summary[x].dtype))
+    df = df.join(cells, on=x, how="left")
+    xe = alt.X(
+        "x_lo:Q", title=x_title,
+        scale=alt.Scale(type="log", base=2, domain=[edges[0], edges[-1]], nice=False),
+        axis=alt.Axis(format="d", values=list(x_labels) if x_labels else xv.tolist()),
+    )
+    x2 = alt.X2("x_hi:Q")
+    ye = alt.Y(f"{y}:O", title=y_title, sort="descending", scale=alt.Scale(paddingInner=0.08))
+    # teal / red-violet: hues the first MODEL_COLORS slots don't use, so not read as models
+    ratio_color = alt.Color(
+        "ratio:Q",
+        title=f"{metric_title} / {metric_title} at full context",
+        scale=alt.Scale(type="log", domain=[1 / span, span], domainMid=1, range=["#3fb6c4", SURFACE, "#a8326a"]),
+        legend=alt.Legend(orient="bottom", gradientLength=200, format=".2f"),
+    )
+    tooltip = [alt.Tooltip(f"{x}:Q", title=x_title), alt.Tooltip(f"{y}:O", title=y_title)]
+    panels = []
+    for i, name in enumerate(names):
+        panels.append(
+            alt.Chart(df.filter(pl.col("model") == name))
+            .mark_rect()
+            .encode(
+                x=xe, x2=x2, y=ye,
+                color=ratio_color if i == len(names) - 1 else ratio_color.legend(None),  # legend in the bottom row
+                tooltip=[*tooltip, alt.Tooltip("ratio:Q", format=".3f"), alt.Tooltip("score:Q", title=f"mean {metric_title}", format=".3f")],
+            )
+            .properties(width=width, height=height, title=alt.Title(name, anchor="start", fontSize=11))
+        )
+    if winner:
+        ranked = (
+            summary.filter(pl.col("model").is_in(names))
+            .sort(metric)
+            .group_by(x, y, maintain_order=True)
+            .agg(pl.col("model").first(), pl.col(metric).first().alias("best"), pl.col(metric).slice(1, 1).first().alias("second"))
+            .with_columns((pl.col("second") / pl.col("best") - 1).alias("margin"))
+            .join(cells, on=x, how="left")
+        )
+        panels.append(
+            alt.Chart(ranked)
+            .mark_rect()
+            .encode(
+                x=xe, x2=x2, y=ye,
+                color=alt.Color("model:N", sort=names, scale=_model_color(names), legend=alt.Legend(title="best model", orient="bottom")),
+                tooltip=[*tooltip, alt.Tooltip("model:N", title="best"), alt.Tooltip("best:Q", title=f"mean {metric_title}", format=".3f"),
+                         alt.Tooltip("margin:Q", title="lead over 2nd", format=".1%")],
+            )
+            .properties(width=width, height=height, title=alt.Title(f"best model (lowest {metric_title})", anchor="start", fontSize=11))
+        )
+    chart = alt.concat(*panels, columns=columns, spacing=14).resolve_scale(color="independent")
+    if title is not None:
+        chart = chart.properties(title=alt.Title(title, anchor="start"))
+    return _style(chart)
+
+
 def _forecast_frame(
     prediction,
     quantiles: Sequence[float] | None,
