@@ -7,13 +7,13 @@
 \section{Training and Test data}
 \label{sec:data}
 
-To fulfill the different needs for experiments such as perturbed time series and fine-tuning of foundation models, a set of data is needed. Due computational limitations it is not feasible to run each modification on the full fev-bench with 100 different tasks. Also fev-bench series do not fulfill all requirements for a good comparison in all experiments. It lacks on data with long horizons. So, a different set of time series has to be used and is created with different data generators.
+The experiments require data that can be perturbed in a controlled way and that is also suitable for fine-tuning foundation models. Due to computational limitations, it is not feasible to run every modification on the full fev-bench with its 100 tasks. In addition, fev-bench does not meet all requirements of the experiments. In particular, it lacks series with long horizons. Therefore, a separate set of time series is created with dedicated data generators.
 
-Data can come from three different sources, each produced in a generator. A synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), a trajectory of a chaotic system (Section~\ref{sec:chaoticdata}) or a window of a real series (Section~\ref{sec:realdata}). If needed, an injector perturbs the series with  noise, spikes and a distribution shift (Section~\ref{sec:injection}). Because the injector works on any series, the same perturbations can be applied to all three sources or on fev-bench series.
+Time series can come from three different sources, each produced in a generator. Synthetic series of trend and seasonality (Section~\ref{sec:syntheticdata}), trajectories of chaotic systems (\autoref{sec:chaoticdata}) and windows of real series (\autoref{sec:realdata}). If needed, an injector perturbs the series with noise, spikes and a distribution shift (Section~\ref{sec:injection}). Since the injector works on any series, the same perturbations can be applied to all three sources and to the fev-bench series.
 
-\citeauthor{dataleakage}~\cite{dataleakage} raised concern that a fair cross-model comparison on real data is difficult since overlaps are not easy to detect. This is why the synthetic and chaos generator are additionally used to generate random samples for various experiments.
+\citeauthor{dataleakage}~\cite{dataleakage} raise the concern that a fair cross-model comparison on real data is difficult, since overlaps with the training data are hard to detect. For this reason, the synthetic and chaotic generators are additionally used to generate random samples for the experiments.
 
-Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first $T$ values form the context and the last $H$ values the target, $y_h = x_{T+h}$. Optional covariates have the shape $(T + H) \times C$, so they are also known over the forecast horizon. Each series additionally carries a seasonal period $m$ ($m = 1$ if the series has no seasonality), which is used by the scaled metrics (Section~\ref{sec:metrics}). All parameters are drawn at random for every series from fixed ranges. Each generator and the injector use their own random number generator with a fixed seed, so all generated datasets are reproducible.
+Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first $T$ values form the context and the last $H$ values the target, $y_h = x_{T+h}$. Optional covariates $X^{fcov} \in \mathbb{R}^{V^{fcov} \times (T+H)}$ cover the full window, so they are also known over the forecast horizon. Each series additionally carries a seasonal period $m$ ($m = 1$ if the series has no seasonality), which is used by the scaled metrics (\autoref{sec:metrics}). All parameters are drawn at random for every series from fixed ranges. Each generator and the injector use their own random number generator with a fixed seed, so all generated datasets are reproducible.
 
 \begin{figure}[htbp]
 	\centering
@@ -26,19 +26,19 @@ Every series has length $T + H$ and is denoted $x_1, \hdots, x_{T+H}$. The first
 \subsection{Synthetic Data}
 \label{sec:syntheticdata}
 
-The synthetic generator follows the classical additive decomposition into trend and seasonal components (\citeauthor{fpp3}~\cite{fpp3}). Modelling seasonality as a truncated Fourier series is common in TBATS (\citeauthor{tbats}~\cite{tbats}), and similar trend–seasonality generators are used to pre-train time series foundation models (\citeauthor{forecastpfn}~\cite{forecastpfn}). It produces clean series that consist of a linear trend and seasonal patterns:
+The synthetic generator follows the classical additive decomposition into trend and seasonal components~\cite{fpp3}. Modelling seasonality as a truncated Fourier series is common in TBATS~\cite{tbats}, and similar trend-seasonality generators are used to pre-train time series foundation models~\cite{forecastpfn}. The generator produces clean series that consist of a linear trend and seasonal patterns:
 \begin{equation}
-	x_t = c + b \, t + \sum_{p \in \mathcal{P}} A_p \, s_p(t + \varphi), \qquad t = 1, \hdots, T + H,
+	x_t = c + b \, t + \sum_{p \in \mathcal{M}} A_p \, s_p(t + \varphi), \qquad t = 1, \hdots, T + H,
 	\label{eq:synthetic}
 \end{equation}
-where $c \sim \mathcal{U}(c_{\min}, c_{\max})$ is the level, $b \sim \mathcal{U}(b_{\min}, b_{\max})$ the slope per time step, $\mathcal{P}$ a set of $n_p$ seasonal periods drawn without replacement from a set of candidate periods, $A_p \sim \mathcal{U}(A_{\min}, A_{\max})$ the amplitude of period $p$ and $\varphi$ a random phase offset, so that the series do not all start at the same phase. The shape of each seasonal pattern is a random truncated Fourier series with $n_h$ harmonics,
+where $c \sim \mathcal{U}(c_{\min}, c_{\max})$ is the level, $b \sim \mathcal{U}(b_{\min}, b_{\max})$ the slope per time step, $\mathcal{M}$ a set of $n_p$ seasonal periods drawn without replacement from a set of candidate periods, $A_p \sim \mathcal{U}(A_{\min}, A_{\max})$ the amplitude of period $p$, and $\varphi$ a random phase offset, so that the series do not all start at the same phase. The shape of each seasonal pattern is a random truncated Fourier series with $n_h$ harmonics,
 \begin{equation}
 	s_p(t) \propto \sum_{k=1}^{n_h} \alpha_k \sin\left(\frac{2 \pi k t}{p}\right) + \beta_k \cos\left(\frac{2 \pi k t}{p}\right), \qquad \alpha_k, \beta_k \sim \mathcal{N}\left(0, \frac{1}{k^2}\right),
 	\label{eq:seasonal_shape}
 \end{equation}
-normalised to a maximum absolute value of one. The variance of the coefficients decreases with $k$, so higher harmonics are weaker. A single harmonic gives a pure sine, more harmonics give sharper and less regular shapes. Noise, spikes and shifts are added afterwards by the injector. \autoref{fig:seasonal_harmonics} shows how the harmonics change the seasonal shape.
+normalised to a maximum absolute value of one. The variance of the coefficients decreases with $k$, so higher harmonics are weaker. A single harmonic gives a pure sine, while more harmonics give sharper and less regular shapes, as shown in \autoref{fig:seasonal_harmonics}. Noise, spikes and shifts are added afterwards by the injector.
 
-All ranges and the number of periods and harmonics are parameters of the generator and are adapted to each experiment. The default values, given in \autoref{tab:synthetic_params}, produce series with a scale of about one. The settings used in each experiment are stated with the experiment.
+All ranges and the numbers of periods and harmonics are parameters of the generator and are adapted to each experiment. The default values in \autoref{tab:synthetic_params} produce series with a scale of about one. The settings used in each experiment are stated with the experiment.
 
 \begin{table}[htbp]
 	\centering
@@ -51,14 +51,14 @@ All ranges and the number of periods and harmonics are parameters of the generat
 		$(c_{\min}, c_{\max})$ & $(-1, 1)$ & range of the level \\
 		$(b_{\min}, b_{\max})$ & $(-0.01, 0.01)$ & range of the slope per time step \\
 		$(A_{\min}, A_{\max})$ & $(0.5, 2)$ & range of the amplitude per period \\
-		candidate periods & $\{7, 12, 24, 52\}$ & periods $\mathcal{P}$ is drawn from \\
+		candidate periods & $\{7, 12, 24, 52\}$ & periods from which $\mathcal{M}$ is drawn \\
 		$n_p$ & $1$ & number of periods \\
 		$n_h$ & $3$ & number of harmonics per period \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-Optionally, the generator returns the sine and cosine of the seasonal phase $2 \pi (t + \varphi) / p$ of every period as covariates over the full window. Like calendar features, they are known in advance and give the timing of the season, but not its amplitude or shape. The seasonal period $m$ of a series is the period with the largest amplitude, or $m = 1$ without a seasonal component.
+Optionally, the generator returns the sine and cosine of the seasonal phase $2 \pi (t + \varphi) / p$ of every period as covariates over the full window. Like calendar features, they are known in advance and give the timing of the season, but not its amplitude or shape. The seasonal period $m$ of a series is the period with the largest amplitude, or $m = 1$ if the series has no seasonal component.
 
 \begin{figure}[htbp]
 	\centering
@@ -71,23 +71,23 @@ Optionally, the generator returns the sine and cosine of the seasonal phase $2 \
 \subsection{Chaotic Data}
 \label{sec:chaoticdata}
 
-Synthetic series of the form of Equation~\eqref{eq:synthetic} are easy to forecast once the period is known. As a harder but still controlled source, the chaotic generator uses trajectories of chaotic dynamical systems from dysts (\citeauthor{dysts}~\cite{dysts}). These series are deterministic, but sensitive to the initial condition, so the future cannot be extrapolated from a repeating pattern.
+Synthetic series of the form of \autoref{eq:synthetic} are easy to forecast once the period is known. As a harder but still controlled source, the chaotic generator uses trajectories of chaotic dynamical systems from dysts~\cite{dysts}. These series are deterministic but sensitive to the initial condition, so the future cannot be extrapolated from a repeating pattern.
 
 A chaotic system in dysts is a set of ordinary differential equations
 \begin{equation}
 	\frac{d\mathbf{z}(t)}{dt} = F\left(\mathbf{z}(t); \boldsymbol{\theta}\right), \qquad \mathbf{z}(t) \in \mathbb{R}^{d},
 	\label{eq:ode}
 \end{equation}
-which describes how the state $\mathbf{z}$ of the system changes in continuous time, with system parameters $\boldsymbol{\theta}$. The Lorenz system (\citeauthor{DeterministicNonperiodicFlow}~\cite{DeterministicNonperiodicFlow}), for example, has $d = 3$ state variables and three parameters. The equations only give the rate of change of the state, not the state itself. Chaotic systems in general have no closed-form solution, so the trajectory $\mathbf{z}(t)$ is computed by numerical integration.
+which describes how the state $\mathbf{z}$ of the system changes in continuous time, with system parameters $\boldsymbol{\theta}$. The Lorenz system~\cite{DeterministicNonperiodicFlow}, for example, has $d = 3$ state variables and three parameters. The equations only give the rate of change of the state, not the state itself. Since chaotic systems generally have no closed-form solution, the trajectory $\mathbf{z}(t)$ is computed by numerical integration.
 
-The generator draws from a set of systems, by default 121 systems of dysts such as the Lorenz and the R\"ossler system (\citeauthor{roesslersystem}~\cite{roesslersystem}). These are the continuous-time systems of dysts that can be integrated reliably. To turn a system into a time series, the generator first needs a starting point. It perturbs the default initial condition of dysts by a relative amount $\epsilon_{ic}$, so every series follows a different trajectory. A perturbed starting point usually lies off the attractor, the region of the state space where the system settles in the long run, so the first part of the trajectory is a transient that is not typical of the system. The generator therefore integrates the system for $n_b$ dominant periods and discards this part, so the series starts on the attractor. From there, the continuous solution is sampled at $T + H$ discrete time steps. The step size is set by the number of points per dominant period $n_{pp} \sim \mathcal{U}(n_{pp,\min}, n_{pp,\max})$, i.e.\ by how many values one typical oscillation of the system spans. Few points per period give irregular series, many points smooth ones. Finally, the generator observes one coordinate of the state, which forms the univariate series.
+By default, the generator draws from 121 systems of dysts, such as the Lorenz and the R\"ossler system~\cite{roesslersystem}. These are the continuous-time systems of dysts that can be integrated reliably. To turn a system into a time series, the generator first needs a starting point. It perturbs the default initial condition of dysts by a relative amount $\epsilon_{ic}$, so that every series follows a different trajectory. A perturbed starting point usually lies off the attractor, the region of the state space in which the system settles in the long run, so the first part of the trajectory is a transient that is not typical of the system. The generator therefore integrates the system for $n_b$ dominant periods and discards this part, so that the series starts on the attractor. From there, the continuous solution is sampled at $T + H$ discrete time steps. The step size is set by the number of points per dominant period $n_{pp} \sim \mathcal{U}(n_{pp,\min}, n_{pp,\max})$, i.e.\ by how many values one typical oscillation of the system spans. Few points per period give irregular series, many points smooth ones. Finally, the generator observes one coordinate of the state, which forms the univariate series.
 
 The clean series is
 \begin{equation}
 	x_t = c + b \, t + A \, \tilde{z}_t,
 	\label{eq:chaotic}
 \end{equation}
-where $\tilde{z}_t$ is the observed coordinate, z-normalised with the mean and standard deviation of its first $T$ values, the context. $A \sim \mathcal{U}(A_{\min}, A_{\max})$ is its amplitude, and $c$ and $b$ are the level and the slope as in Equation~\eqref{eq:synthetic}. The systems are aperiodic, so the seasonal period is $m = 1$.
+where $\tilde{z}_t$ is the observed coordinate, z-normalised with the mean and standard deviation of its first $T$ values, i.e.\ the context. $A \sim \mathcal{U}(A_{\min}, A_{\max})$ is its amplitude, and $c$ and $b$ are the level and the slope as in \autoref{eq:synthetic}. The systems are aperiodic, so the seasonal period is $m = 1$.
 
 As for the synthetic generator, all parameters can be adapted to each experiment. \autoref{tab:chaotic_params} lists the default values, which give series with a scale of about one.
 
@@ -115,7 +115,7 @@ As for the synthetic generator, all parameters can be adapted to each experiment
 \subsection{Real Data}
 \label{sec:realdata}
 
-All real datasets used in this work are from the energy domain. They contain time series at various intervals ranging from 5 to 60 minutes.
+All real datasets used in this work come from the energy domain and contain time series with sampling intervals between 5 and 60 minutes:
 
 \begin{itemize}[]
 	\item OPSD Time Series (Europe)~\cite{opsd}: Energy load, energy generation, and price time series from 32 European countries. Only the stacked 15- and 60-minute datasets are used.
@@ -123,22 +123,20 @@ All real datasets used in this work are from the energy domain. They contain tim
 	\item FETS Dataset~\cite{fetsdataset}: Contains time series from the European and international energy domain.
 \end{itemize}
 
-To reduce the risk of data leakage, all datasets are compared with the disclosed training corpora of the evaluated models. A overlap was found for data from Spain. TiRex-2 was pretrained on a dataset containing Spanish load, generation, and price data (\citeauthor{tirex2}~\cite{tirex2}). Therefore all Spanish time series are excluded from the OPSD dataset. The real-world data used for training Timestral (\citeauthor{timestral}~\cite{timestral}) and ci-proto (\citeauthor{ciproto}~\cite{ciproto}) is not fully disclosed. An overlap cannot be ruled out completely for all models.
+To reduce the risk of data leakage, all datasets were compared with the disclosed training corpora of the evaluated models. An overlap was found for data from Spain. TiRex-2 was pre-trained on a dataset containing Spanish load, generation and price data~\cite{tirex2}. Therefore, all Spanish time series are excluded from the OPSD dataset. The real-world training data of Timestral~\cite{timestral} and ci-proto~\cite{ciproto} is not fully disclosed, so an overlap cannot be ruled out completely for all models.
 
-The individual sources are combined into a single dataset containing 356 different series in total. For each series, the last 30\% of timestamps are held out for testing and evaluation and further split with a ratio of 50\%. While the remaining 70\% are used for training. This creates a 70\%, 15\%, 15\% dataset split. In total, this amounts to around 17.6 million timesteps for training and around 7.5 million timesteps for testing and evaluation.
+The sources are combined into a single dataset of 356 series. For each series, the first 70\% of the timestamps are used for training, and the remaining 30\% are split equally into a validation and a test part, which gives a 70\%/15\%/15\% split. In total, this amounts to around 17.6 million time steps for training and around 7.5 million time steps for validation and testing. A fixed random seed makes the splits deterministic and reproducible, so that all models are compared on exactly the same test data.
 
-A fixed random seed is used to make the data splits deterministic and reproducible, which allows the different models to be compared on the exact same test dataset.
-
-For the experiments, windows of length $T + H$ are drawn at random from the test split. Every series is drawn with the same probability, independent of its length. Windows with missing values, with gaps in the timestamps or with a constant context are rejected and redrawn. The values can be z-normalised with the mean and standard deviation of the context, which gives them the same scale as the generated series. In the experiments of this work the raw values are kept, and the injector scales its perturbations relative to each series instead (Section~\ref{sec:injection}). The seasonal period is one day divided by the sampling interval, which gives $m = 288$, $96$ and $24$ for intervals of 5, 15 and 60 minutes.
+For the experiments, windows of length $T + H$ are drawn at random from the test split. Every series is drawn with the same probability, independent of its length. Windows with missing values, gaps in the timestamps or a constant context are rejected and redrawn. The values can be z-normalised with the mean and standard deviation of the context, which gives them the same scale as the generated series. In the experiments of this work, however, the raw values are kept, and the injector scales its perturbations relative to each series instead (\autoref{sec:injection}). The seasonal period is one day divided by the sampling interval, which gives $m = 288$, $96$ and $24$ for intervals of 5, 15 and 60 minutes.
 
 
 \subsection{Injection of Distribution Shifts}
 \label{sec:injection}
 
-The injector modifies a clean series to a perturbed one. It helps to experiment with different distribution shifts and allows testing the behavior of foundation models. It applies one or multiple changes to a time series. First, a distribution shift (noise, level, trend, or amplitude) for a specific start point in the time series is applied. Then, additive noise and spikes can be added to a whole region in the time series. Optionally, it appends indicator covariates for a distribution shift and spikes. It works on any series, regardless of the generator. A series carries at most one distribution shift. The modifications can be applied to different regions of the time series: context, horizon or both.
+The injector turns a clean series into a perturbed one, which allows testing the behaviour of foundation models under different distribution shifts. It applies one or more changes to a series. First, a distribution shift (level, trend, amplitude or noise) is applied from a specific start point. Then, additive noise and spikes can be added to a region of the series. Optionally, indicator covariates for the distribution shift and the spikes are appended. The injector works on any series, regardless of the generator. A series carries at most one type of distribution shift, and all modifications can be restricted to the context, the horizon or both.
 
 \paragraph{Shift episodes.}
-The shift episodes defines where a distribution shift in the time series is active. A shift is active during an episode $[t_s, t_e)$ that starts at a change point $t_s$. The change point is drawn uniformly from a range given as a fraction of a region of the window, by default from $0.5$ to $1.0$ of the whole window. The region defines where a shift is placed and if the model can see it (\autoref{tab:shift_regions}). A shift only in the horizon cannot be detected from the context, so it tests whether the predicted uncertainty covers an unseen change. A shift only in the context tests whether a model recovers after the series returns to normal, and a shift that starts in the context and persists until the end of the window tests whether a model adapts to the new regime.
+A shift episode defines where a distribution shift in the time series is active. A shift is active during an episode $[t_s, t_e)$ that starts at a change point $t_s$. The change point is drawn uniformly from a range given as a fraction of a region of the window, by default from $0.5$ to $1.0$ of the whole window. The region defines where a shift is placed and whether the model can see it (\autoref{tab:shift_regions}). A shift only in the horizon cannot be detected from the context, so it tests whether the predicted uncertainty covers an unseen change. A shift only in the context tests whether a model recovers after the series returns to normal, and a shift that starts in the context and persists until the end of the window tests whether a model adapts to the new regime.
 
 \begin{table}[htbp]
 	\centering
@@ -148,7 +146,7 @@ The shift episodes defines where a distribution shift in the time series is acti
 		\toprule
 		Region & Change point $t_s$ & Episode end $t_e$ (default) \\
 		\midrule
-		any & in $T + H$ & until the end of the window \\
+		any & in the whole window & until the end of the window \\
 		horizon & in the horizon & until the end of the window, never visible in the context \\
 		context & in the context & until the forecast start, the horizon is back to normal \\
 		both & in the context & until the end of the window, visible in the context and persists \\
@@ -156,26 +154,26 @@ The shift episodes defines where a distribution shift in the time series is acti
 	\end{tabular}
 \end{table}
 
-Alternatively, a shift can be recurring. It then has two episodes with the same type and magnitude. The first one lies entirely in the context. Its length $d = \lfloor r\, T \rfloor$ is drawn with $r \sim \mathcal{U}(r_{\min}, r_{\max})$, and it is followed by at least $d$ normal time steps before the forecast start. The second episode starts at a random time step in the horizon and has the same length $d$, unless the window ends first. This tests whether a model learns the shift from the context and expects it again in the horizon.
+Alternatively, a shift can be recurring. It then has two episodes with the same type and magnitude. The first lies entirely in the context. Its length $d = \lfloor r\, T \rfloor$ is drawn with $r \sim \mathcal{U}(r_{\min}, r_{\max})$, and it is followed by at least $d$ normal time steps before the forecast start. The second episode starts at a random time step in the horizon and has the same length $d$, unless the window ends first. This tests whether a model learns the shift from the context and expects it again in the horizon.
 
 
 \paragraph{Shift types.}
-For every series, one of four shift types is drawn or selected. With $I_t = 1$ inside an episode and $I_t = 0$ otherwise, the shifted series is
+For every series, one of four shift types is drawn at random or selected. With $I_t = 1$ inside an episode and $I_t = 0$ otherwise, the shifted series is
 \begin{align}
 	\text{level:} & \quad x'_t = x_t + \delta \, I_t, \label{eq:shift_level} \\
 	\text{trend:} & \quad x'_t = x_t + \delta_b \, (t - t_s) \, I_t, \label{eq:shift_trend} \\
 	\text{amplitude:} & \quad x'_t = \ell_t + f^{I_t} \left(x_t - \ell_t\right), \label{eq:shift_amplitude} \\
 	\text{noise:} & \quad \sigma'_t = f^{I_t} \, \sigma, \label{eq:shift_noise}
 \end{align}
-where $|\delta| \sim \mathcal{U}(\delta_{\min}, \delta_{\max})$ is the level jump and $|\delta_b| \sim \mathcal{U}(b_{\min}, b_{\max})$ the change of the slope per time step, both with a random sign. The scale factor $f \sim \mathcal{U}(f_{\min}, f_{\max})$ with $f_{\min} \geq 1$ is used directly for the noise shift, so the noise always increases. For the amplitude shift it is replaced by $1/f$ with probability $0.5$, so the variation around the trend either grows or is damped. For the trend shift, $t_s$ is the start of the episode that contains $t$. For a recurring shift, the added ramp therefore starts at zero at the beginning of each episode, and the series returns to its normal path at the end of it. For the amplitude shift, $\ell_t$ is a linear trend fitted to the series outside the episodes, so the deviation from the trend is scaled. On a series without a periodic or chaotic component it has almost no effect. The noise shift changes the additive noise with standard deviation $\sigma$ (see below) inside the episode. If the series has additive noise, its standard deviation inside the episode is $f\sigma$ instead of $\sigma$. If it has no additive noise, noise with standard deviation $f\sigma$ is added only inside the episode, and the rest of the series stays unchanged.
+where $|\delta| \sim \mathcal{U}(\delta_{\min}, \delta_{\max})$ is the level jump and $|\delta_b| \sim \mathcal{U}(\delta_{b,\min}, \delta_{b,\max})$ the change of the slope per time step, both with a random sign. The scale factor $f \sim \mathcal{U}(f_{\min}, f_{\max})$ with $f_{\min} \geq 1$ is used directly for the noise shift, so the noise always increases. For the amplitude shift, it is replaced by $1/f$ with probability $0.5$, so the variation around the trend either grows or is damped. For the trend shift, $t_s$ is the start of the episode that contains $t$. For a recurring shift, the added ramp therefore starts at zero at the beginning of each episode, and the series returns to its normal path at the end of it. For the amplitude shift, $\ell_t$ is a linear trend fitted to the series outside the episodes, so that only the deviation from the trend is scaled. On a series without a periodic or chaotic component, this shift has almost no effect. The noise shift changes the additive noise with standard deviation $\sigma$ (see below) inside the episode. If the series has additive noise, its standard deviation inside the episode is $f\sigma$ instead of $\sigma$. If it has no no additive, noise with standard deviation $f\sigma$ is added only inside the episode, and the rest of the series stays unchanged.
 
 \paragraph{Additive noise and spikes.}
-Gaussian noise $x'_t = x_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, 1)$ and $\sigma \sim \mathcal{U}(\sigma_{\min}, \sigma_{\max})$ perturbs the series without a change in its dynamics. It can be added to the whole window, only to the context or only to the horizon.
-Spikes $x'_t = x_t + s_t$ with a height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\max})$ and a random sign can be added either at random, at every time step with probability $p$, or periodically every $k$ time steps from a random phase. Random spikes have independent heights and signs. All periodic spikes of a series share one height and one sign, both drawn at random per series, and their pattern continues across the forecast start. So, periodic spikes can be learned from the context. Like noise, spikes can be restricted to the context or to the horizon.
+Gaussian noise $x'_t = x_t + \sigma \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, 1)$ and $\sigma \sim \mathcal{U}(\sigma_{\min}, \sigma_{\max})$ perturbs the series without changing its dynamics. It can be added to the whole window, only to the context or only to the horizon.
+Spikes $x'_t = x_t + s_t$ with height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\max})$ and a random sign are added either at random, at every time step with probability $p_s$, or periodically every $k_s$ time steps starting from a random phase. Random spikes have independent heights and signs. All periodic spikes of a series share one height and one sign, both drawn at random per series, and their pattern continues across the forecast start, so periodic spikes can be learned from the context. Like noise, spikes can be restricted to the context or to the horizon.
 
 \begin{table}[htbp]
 	\centering
-	\caption[Default parameters of the injection]{Default parameters of the injection, for a series with a scale of about one (see relative magnitudes); $r$ is a fraction of $T$.}
+	\caption[Default parameters of the injection]{Default parameters of the injection for a series with a scale of about one (see \emph{Relative magnitudes}); $r$ is a fraction of $T$.}
 	\label{tab:injection_defaults}
 	\begin{tabular}{llll}
 		\toprule
@@ -184,70 +182,68 @@ Spikes $x'_t = x_t + s_t$ with a height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\ma
 		change point           & position (fraction of the region) & $t_s$                          & $\mathcal{U}(0.5, 1.0)$ \\
 		recurring shift        & episode length                    & $r_{\min}, r_{\max}$           & $0.1, 0.25$ \\
 		level shift            & jump                              & $\delta_{\min}, \delta_{\max}$ & $1, 3$ \\
-		trend shift            & slope change per step             & $b_{\min}, b_{\max}$           & $0.01, 0.05$ \\
+		trend shift            & slope change per step             & $\delta_{b,\min}, \delta_{b,\max}$ & $0.01, 0.05$ \\
 		amplitude, noise shift & scale factor                      & $f_{\min}, f_{\max}$           & $2, 4$ \\
 		additive noise         & standard deviation                & $\sigma_{\min}, \sigma_{\max}$ & $0.05, 0.3$ \\
 		spikes                 & height                            & $s_{\min}, s_{\max}$           & $2, 5$ \\
-		spikes                 & probability per step              & $p$                            & $0.01$ \\
-		spikes                 & period                            & $k$                            & none (random) \\
+		spikes                 & probability per step              & $p_s$                          & $0.01$ \\
+		spikes                 & period                            & $k_s$                          & none (random) \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
 
 \paragraph{Relative magnitudes.}
-All default magnitudes assume a series with a scale of about one, as produced by the generators. For real series of any scale, all additive magnitudes ($\sigma$, $s_t$, $\delta$ and $\delta_b$) are multiplied by the standard deviation of the clean context. Missing values are excluded from the computation. Models that standardise their input with the context statistics then see the same perturbation strength on every series. The factor $f$ is relative already and is not scaled. The synthetic series are perturbed with the absolute magnitudes, the fev-bench series or real series with relative ones.
+All default magnitudes assume a series with a scale of about one, as produced by the generators. For real series of any scale, all additive magnitudes ($\sigma$, $s_t$, $\delta$ and $\delta_b$) are multiplied by the standard deviation of the clean context, computed from the observed values only. Models that standardise their input with the context statistics then see the same perturbation strength on every series. The factor $f$ is already relative and is not scaled. Synthetic and chaotic series are perturbed with absolute magnitudes, and the real and fev-bench series with relative ones.
 
 \paragraph{Indicator covariates.}
-The injector can append covariates over the full window of length $T + H$, so they are also known over the forecast horizon. Three shift covariates are available. (I) The step $I_t$, one while a shift episode is active and zero otherwise. (II) The ramp $(t - t_s)\,I_t / (T + H)$, which grows with the time since the start of the current episode. (III) The effect, the exact signed shift profile ($\delta I_t$, $\delta_b (t - t_s) I_t$ or $\log f \cdot I_t$). The spike indicator is $+1$ at upward spikes, $-1$ at downward spikes and zero otherwise, similar to a known event calendar. The step, the ramp and the spike indicator tell the model when a change happens, but not its type or magnitude.
+The injector can append covariates over the full window of length $T + H$, so that they are also known over the forecast horizon. Three shift covariates are available: (I) the step $I_t$, which is one while a shift episode is active and zero otherwise; (II) the ramp $(t - t_s)\,I_t / (T + H)$, which grows with the time since the start of the current episode; and (III) the effect, the exact signed shift profile ($\delta I_t$, $\delta_b (t - t_s) I_t$ or $\log f \cdot I_t$). The spike indicator is $+1$ at upward spikes, $-1$ at downward spikes and zero otherwise, similar to a known event calendar. The step, the ramp and the spike indicator tell the model when a change happens, but not its type or magnitude.
 
 \paragraph{Missing values.}
-Missing values in real series are kept. The standard deviation of the context and the linear trend of the amplitude shift are computed from the observed values only, spikes are only placed on observed values, and a missing value stays missing.
+The generated series and the windows of the real data contain no missing values, but fev-bench series can. These missing values are kept and the standard deviation of the context and the linear trend of the amplitude shift are computed from the observed values only. Spikes are only placed on observed values and a missing value stays missing.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/samples_generator_covariate}
-	\caption[Examples of data samples]{The clean series on left and the perturbed series on the right with a generated covariate.}
+	\caption[Examples of data samples]{Clean series (left) and the corresponding perturbed series with a generated indicator covariate (right).}
 	\label{fig:samples_generator}
 \end{figure}
-
 
 
 \section{Missing Values Experiment}
 \label{sec:missingvalues}
 
-This experiment tests how much missing context a model can compensate. All tested foundation models add a mask of missing values to their input patches (\autoref{sec:foundationmodels}), so they should still produce reasonable forecasts as long as enough of the context is observed.
+This experiment tests how much missing context a model can compensate for. All tested foundation models concatenate a mask of missing values to their input patches (\autoref{sec:foundationmodels}), so they should still produce reasonable forecasts as long as enough of the context is observed.
 
-The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 1000 series with a context length of $T = 256$ and a horizon of $H = 128$.
-For every series, the context values are replaced with missing values step by step, from no missing value up to a completely missing context in steps of one percent of $T$. A fraction $p$ corresponds to $k = \operatorname{round}(p\,T)$ missing time steps, so one percent of $T = 256$ amounts to three time steps. The positions are drawn at random in the context, and step $k$ removes its first $k$ positions. The missing values at a larger fraction always include those at a smaller one, and the target is never modified. This gives 101 variants of each series and $3 \times 1000 \times 101$ forecasts per model.
+Each of the three generators (\autoref{sec:syntheticdata} to \autoref{sec:realdata}) provides 1000 series with a context length of $T = 256$ and a horizon of $H = 128$. For every series, the context values are replaced with missing values step by step, from no missing value up to a completely missing context, in steps of one percent of $T$. A fraction $\rho$ corresponds to $k = \operatorname{round}(\rho\,T)$ missing time steps, so each step removes two or three further values of the context. The positions are drawn once per series as a random order of the context time steps, and the variant with $k$ missing values removes the first $k$ positions of this order. The missing values at a larger fraction therefore always include those at a smaller one, and the target is never modified. This gives 101 variants of each series and $3 \times 1000 \times 101 = 303\,000$ forecasts per model.
 
-The foundation models receive the missing values directly. Any replacement of missing values is the models choice. MASE and SQL are computed with the scale of the complete context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
+The foundation models receive the missing values directly, so how they are handled is left to each model. MASE and SQL are computed with the scale of the complete context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/missing_data_sample}
-	\caption[Sample with 60\% missing values in the context]{Sample with 60\% missing values in the context}
+	\caption[Sample with 60\% missing values in the context]{Sample with 60\% of the context values missing.}
 	\label{fig:missing_data_sample}
 \end{figure}
 
-\section{Known Context Experiment}
+\section{Context Length Experiment}
 \label{sec:knowncontext}
 
-This experiment tests how much known context a model needs for a good forecast and if it still benefits from a longer history. In contrast to the missing values experiment (\autoref{sec:missingvalues}), the context has no gaps. Only its length changes.
+This experiment tests how much context a model needs for a good forecast and if it still benefits from a longer history. In contrast to the missing values experiment (\autoref{sec:missingvalues}), the context has no gaps. Only its length changes.
 
-The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 1000 series with a context length of $T_{\max} = 2048$ and a horizon of $H = 256$. The series are not perturbed and not extended with covariates. For every series, the context is cut to its last $T$ time steps, with $T = 32, 64, \hdots, 2048$ in steps of 32. The oldest values are removed first, while the forecast start and the target stay the same. A longer context always includes the shorter ones, so the variants of a series differ only in how far the model can look back. This gives 64 variants of each series and $3 \times 1000 \times 64 = 192\,000$ forecasts per model.
+Each of the three generators (\autoref{sec:syntheticdata} to \autoref{sec:realdata}) provides 1000 series with a context length of $T_{\max} = 2048$ and a horizon of $H_{\max} = 512$. The series are not perturbed and not extended with covariates. For every series, the context is cut to its last $T$ time steps, with $T = 32, 64, \hdots, 2048$ in steps of 32, and the target is cut to its first $H \in \{32, 64, 128, 256, 512\}$ time steps. The oldest context values are removed first, while the forecast start stays the same. A longer context always includes the shorter ones, and a longer horizon the shorter ones, so the variants of a series differ only in how far the model can look back and how far it has to look ahead. This gives $64 \times 5 = 320$ variants of each series and $3 \times 1000 \times 320 = 960\,000$ forecasts per model. For TiRex-2, the maximum forecast length $F$ (\autoref{sec:foundationmodels:tirex}) is set to 512, since its default of 320 would truncate the longest horizon.
 
-The context length determines what a model can observe. The context ranges from one eighth of the horizon ($T = 32$) to eight times the horizon ($T = 2048$). For $T < 256$, a model has to predict more time steps than it has observed. The real series have a daily period of $m = 24$, $96$ or $288$ time steps, depending on the sampling interval. At an interval of 5 minutes, a full day is only visible from $T = 288$ on, and $T = 2048$ covers about seven days.
+The context length determines what a model can observe. The ratio of context to horizon ranges from $1/16$ ($T = 32$, $H = 512$) to $64$ ($T = 2048$, $H = 32$), and whenever $T < H$, a model has to predict more time steps than it has observed. The real series have a daily period of $m = 24$, $96$ or $288$ time steps, depending on the sampling interval. At an interval of 5 minutes, a full day is only visible from $T = 288$ on, and $T = 2048$ covers about seven days.
 
-All series in a batch have the same context length, so no context has to be padded to the length of a longer one. MASE and SQL are computed with the scale of the full context of 2048 time steps (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
+All series in a batch have the same context length, so no context has to be padded to the length of a longer one. MASE and SQL are computed with the scale of the full context of 2048 time steps (\autoref{sec:metrics}), so that all variants of a series are measured against the same scale.
 
 
 \section{Trend Detection Experiment}
 \label{sec:trenddetection}
 
-This experiment tests how quickly a model detects a new trend and continues it in the forecast. It also tests whether a known covariate that marks the trend helps.
+This experiment tests how quickly a model detects a new trend and continues it in the forecast, and whether a known covariate that marks the trend helps.
 
-The three generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) each provide 200 series with a context length of $T = 256$ and a horizon of $H = 128$. The synthetic and chaotic series are generated without a defined trend. The injector (\autoref{sec:injection}) then adds a trend shift (\autoref{eq:shift_trend}) that starts at $t_s$ and lasts until the end of the window. The slope change is fixed to $|\delta_b| = 0.02$ per time step, so the trend adds $2.56$ over 128 time steps. For the real series, the slope is multiplied by the standard deviation of the clean context.
+Each of the three generators (\autoref{sec:syntheticdata} to \autoref{sec:realdata}) provides 200 series with a context length of $T = 256$ and a horizon of $H = 128$. The synthetic and chaotic series are generated without a trend. The injector (\autoref{sec:injection}) then adds a trend shift (\autoref{eq:shift_trend}) that starts at $t_s$ and lasts until the end of the window. The slope change is fixed to $|\delta_b| = 0.02$ per time step, so the trend adds $2.56$ over 128 time steps. For the real series, the slope is multiplied by the standard deviation of the clean context.
 
 For every series, the start point $t_s$ is moved in single steps over the whole window, $t_s = 1, \hdots, T + H$. This gives 384 variants of each series, which differ only in the start of the trend. The start point determines how much of the trend the model can observe:
 \begin{itemize}
@@ -263,12 +259,12 @@ Each variant is created with a positive and a negative trend and forecast in thr
 \end{itemize}
 Both covariates are known over the full window, including the horizon. They show when the trend starts, but not its sign or slope. If the trend starts in the context, a model can infer both by relating the covariate to the observed values. If it starts in the horizon, the covariate only announces a change of unknown direction and size.
 
-In total, this gives $3 \times 200 \times 384 = 230\,400$ forecasts per model for each combination of trend direction and covariate setting. MASE and SQL are computed with the scale of the unmodified context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.  
+In total, this gives $3 \times 200 \times 384 = 230\,400$ forecasts per model for each combination of trend direction and covariate setting. MASE and SQL are computed with the scale of the unmodified context (\autoref{sec:metrics}), so all variants of a series are measured against the same scale.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_sample}
-	\caption[Sample with changing trend]{Sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\caption[Sample with a trend change]{Sample with a trend change at $t_s = 200$ in the context and a step covariate that indicates when the trend is active.}
 	\label{fig:trend_detection_sample}
 \end{figure}
 
@@ -276,50 +272,51 @@ In total, this gives $3 \times 200 \times 384 = 230\,400$ forecasts per model fo
 \section{Perturbed fev-bench Experiment}
 \label{sec:perturbedfev}
 
-This experiment tests how the models handle distribution shifts, noise and spikes on real data. The injector (\autoref{sec:injection}) perturbs the series of all 100 fev-bench tasks (\autoref{sec:fevbench}), and each run covers one type and placement of the perturbation. Together with an unmodified reference run, this gives 20 runs. Each run evaluates the five foundation models (\autoref{sec:foundationmodels}).
-The context is limited to the last $T = 2048$ time steps, and shorter series are used in full. All foundation models receive the same part of each series and allow for a fair comparison. 
-Unless stated otherwise, the parameters are the defaults in \autoref{tab:injection_defaults}. The random generator is seeded per task, so within a run all models are evaluated on identical perturbed series.
+This experiment tests how the models handle distribution shifts, noise and spikes on real data. The injector (\autoref{sec:injection}) perturbs the series of all 100 fev-bench tasks (\autoref{sec:fevbench}), and each run covers one type and placement of the perturbation. Together with an unmodified reference run, this gives 20 runs, each of which evaluates the five foundation models (\autoref{sec:foundationmodels}).
+The context is limited to the last $T = 2048$ time steps, and shorter series are used in full. All models receive the same part of each series, which allows a fair comparison. Unless stated otherwise, the parameters are the defaults in \autoref{tab:injection_defaults}. The random generator is seeded per task, so that within a run all models are evaluated on identical perturbed series.
+
 
 \begin{itemize}
-	\item \textbf{Clean:} fev-bench without modifications, as the reference for all other runs.
+	\item \textbf{Clean:} fev-bench without modifications, the reference for all other runs.
 	
 	\item \textbf{Noise (3 runs):} additive Gaussian noise.
 	\begin{itemize}
 		\item \textbf{Context only:} the horizon stays clean. This tests how much a noisy context degrades the forecast.
-		\item \textbf{Horizon only:} the context gives no indication of the noise. In theory this should not change the predictions to a clean run, since a model never sees the future horizon.
-		\item \textbf{Both:} the noise is visible in the context and added to the horizon. This tests if a model adapts its prediction to noise.
+		\item \textbf{Horizon only:} the context gives no indication of the noise. Since a model never sees the horizon, its forecasts are identical to those of the clean run; only the scores change, because the target is noisier.
+		\item \textbf{Both:} the noise is visible in the context and also added to the horizon. This tests whether a model adapts its predictive uncertainty to the noise.
 	\end{itemize}
 	
-	\item \textbf{Spikes (8 runs):} four modifications, each with and without the spike covariate. Random spikes occur with probability $p = 0.04$ per time step.
+	\item \textbf{Spikes (8 runs):} four modifications, each with and without the spike covariate. Random spikes occur with probability $p_s = 0.04$ per time step.
 	\begin{itemize}
 		\item \textbf{Context only:} random spikes in the context. This tests whether a model ignores past outliers or wrongly continues them in the forecast.
-		\item \textbf{Horizon only:} random spikes in the horizon, which cannot be predicted from the context and are only indicated via a covariate.
-		\item \textbf{Both (periodic):} a spike of constant height and sign every $k = 48$ time steps. This tests whether a model learns the pattern from the context and continues it.
+		\item \textbf{Horizon only:} random spikes in the horizon, which cannot be predicted from the context and are only indicated by the covariate.
+		\item \textbf{Both (periodic):} a spike of constant height and sign every $k_s = 48$ time steps. This tests whether a model learns the pattern from the context and continues it.
 		\item \textbf{Both (random):} random spikes in the whole window. Their positions in the horizon are only known through the covariate.
 	\end{itemize}
 	
 	\item \textbf{Shift (8 runs):} four modifications, each with and without the step covariate. The shift type (level, trend, amplitude or noise) is drawn at random for every series.
 	\begin{itemize}
 		\item \textbf{Context only:} one episode with a length of $0.1\,T$ to $0.25\,T$, which starts at $0.3\,T$ or later and ends at least $0.1\,T$ before the forecast start. This tests whether a model recovers after the series returns to normal.
-		\item \textbf{Horizon only:} the shift starts between $0.1\,H$ and $0.6\,H$ of the horizon and lasts until its end. It cannot be detected from the context and is only indicated via a covariate.
+		\item \textbf{Horizon only:} the shift starts between $0.1\,H$ and $0.6\,H$ of the horizon and lasts until its end. It cannot be detected from the context and is only indicated by the covariate.
 		\item \textbf{Both (persistent):} the shift starts between $0.1\,T$ and $0.9\,T$ and lasts until the end of the horizon. This tests whether a model adapts to the new regime.
 		\item \textbf{Both (recurring):} one episode in the context, a return to normal, and a second episode with the same type and magnitude that starts at a random position in the horizon. The episode length is $0.1\,T$ to $0.35\,T$. This tests whether a model transfers the shift from the context to the horizon, especially when the covariate marks its start.
 	\end{itemize}
 \end{itemize}
 
-The covariates are known over the full window, including the horizon. The step covariate marks when a shift is active, but not its type, direction or magnitude. The spike covariate gives the position and sign of each spike, but not its height. If a perturbation only occurs in the horizon, the covariate is zero in the whole context, so a model cannot learn its effect from the series. The runs with and without covariates use identical perturbed series, so any difference between them is caused by the covariate. 
+The covariates are known over the full window, including the horizon. The step covariate marks when a shift is active, but not its type, direction or magnitude. The spike covariate gives the position and sign of each spike, but not its height. If a perturbation occurs only in the horizon, the covariate is zero over the whole context, so a model cannot learn its effect from the series. The runs with and without covariates use identical perturbed series, so any difference between them is caused by the covariate. 
 
 MASE and SQL are computed with the scale of the clean context (\autoref{sec:metrics}). The results are reported relative to the clean run of the same model. If the horizon is perturbed, part of the increase is unavoidable, because the injected noise and the random spikes cannot be predicted.
+
 
 
 \section{Autoregressive Masking}
 \label{sec:autoregressivemasking}
 
-This experiment tests whether a model produces better autoregressive forecasts if it knows which context values are its own predictions and how uncertain they were.  
+This experiment tests whether a model produces better autoregressive forecasts if it knows which context values are its own predictions and how uncertain they were.
 
-In autoregressive forecasting, a model predicts one part of the horizon, appends the prediction to the context and repeats this until the full horizon $H$ is covered. Current time series foundation models largely avoid this, because prediction errors accumulate and every step needs an additional forward pass. A further problem is quantile collapse which can be seen in \autoref{fig:autoreg_tirex2_result_sample} where Tirex-2 was fed back with the median for each patch.
+In autoregressive forecasting, a model predicts one part of the horizon, appends the prediction to the context and repeats this until the full horizon $H$ is covered. Current time series foundation models largely avoid this, because prediction errors accumulate and every step needs an additional forward pass. A further problem is quantile collapse, which can be seen in \autoref{fig:autoreg_tirex2_result_sample}, where TiRex-2 was fed back its median prediction after each patch.
 
-TimesFM-3 (\citeauthor{timesfm3}~\cite{timesfm3}) replaces the autoregressive decoding of its predecessors with masked placeholder patches and forecasts the whole horizon in a single pass. Timestral (\citeauthor{timestral}~\cite{timestral}) still feeds back the median if the horizon exceeds its decode block of 1024 time steps. Autoregressive forecasting can remain useful for long horizons where certain models reach its horizon limit.
+TimesFM-3~\cite{timesfm3} replaces the autoregressive decoding of its predecessors with masked placeholder patches and forecasts the whole horizon in a single pass. Timestral~\cite{timestral}, in contrast, still feeds back the median if the horizon exceeds its decode length of 1024 time steps. Autoregressive forecasting therefore remains relevant for long horizons, where models reach their maximum forecast length.
 
 \paragraph{Method.}
 All selected foundation models already receive a mask for missing values as part of their input patches (\autoref{sec:foundationmodels}). The same principle is used here to mark predicted values. Two inputs are concatenated to each patch before the embedding:
@@ -327,36 +324,35 @@ All selected foundation models already receive a mask for missing values as part
 	\item \textbf{Autoregressive mask:} one if the value is a prediction of the model and zero if it was observed.
 	\item \textbf{Quantile values:} the predicted $0.1$- and $0.9$-quantiles of each time step, scaled in the same way as the series. For observed values, both are set to the value itself, which corresponds to an interval of zero width.
 \end{itemize}
-The mask additionally adds $P$ and the quantile values add $2P$ input dimensions to the patch embedding. The new weights are initialised with zero and all other weights are taken from the pretrained checkpoint. Before training, the extended models therefore produce the same forecasts as the original ones.
+The mask additionally adds $P$ and the quantile values add $2P$ input dimensions to the patch embedding. The new weights are initialised with zeros, and all other weights are taken from the pre-trained checkpoint. Before fine-tuning, the extended models therefore produce the same forecasts as the original ones.
 
-To test different architectures the method is tested on TiRex-2 and TimesFM-3, the xLSTM and a transformer. Other models are not chosen because not enough resources for training where available. Each pretrained model is fine-tuned in the four variants listed in \autoref{tab:autoreg_variants}. The direct variant separates the effect of fine-tuning from the effect of autoregressive training. The original models without fine-tuning serve as an additional reference, with both direct and autoregressive forecasting.
+To cover different architectures, the method is applied to TiRex-2 (xLSTM) and TimesFM-3 (transformer). The other models are not included, because the computational resources for fine-tuning were limited. Each pre-trained model is fine-tuned in the four variants listed in \autoref{tab:autoreg_variants}. The direct variant separates the effect of fine-tuning from the effect of autoregressive training. The original models without fine-tuning serve as an additional reference, with both direct and autoregressive forecasting.
 
-In each autoregressive step, the model predicts one output patch, which has 32 time steps for TiRex-2 and 64 for TimesFM-3. The median is appended to the context, together with the mask and the quantile values if the model uses them. A horizon of $H = 320$ thus requires 10 steps with TiRex-2 and 5 steps with TimesFM-3.
+In each autoregressive step, the model predicts one output patch, which has 32 time steps for TiRex-2 and 64 for TimesFM-3. The median is appended to the context, together with the mask and the quantile values if the variant uses them. A horizon of $H = 320$ thus requires 10 steps with TiRex-2 and 5 steps with TimesFM-3.
 
 \begin{table}[htbp]
 	\centering
 	\caption[Variants of the autoregressive experiment]{Fine-tuned variants of TiRex-2 and TimesFM-3.}
 	\label{tab:autoreg_variants}
 	\begin{tabular}{lcccc}
-		\hline
+		\toprule
 		\textbf{Variant} & \textbf{Autoregressive} & \textbf{Median} & \textbf{Mask} & \textbf{Quantiles} \\
-		\hline
+		\midrule
 		Direct & -- & -- & -- & -- \\
 		Median feedback & \checkmark & \checkmark & -- & -- \\
 		Median + mask & \checkmark & \checkmark & \checkmark & -- \\
 		Median + mask + quantiles & \checkmark & \checkmark & \checkmark & \checkmark \\
-		\hline
+		\bottomrule
 	\end{tabular}
 \end{table}
 
 \paragraph{Training data.}
-The training set contains $10\,000$ series with a context length of $T = 2048$ and a horizon of $H = 320$. They are drawn from the synthetic, chaotic and real generators (Sections~\ref{sec:syntheticdata}--\ref{sec:realdata}) with a ratio of $1:1:2$. Each training series is perturbed with a probability of $0.5$ by the injector (\autoref{sec:injection}), which adds noise, spikes and a distribution shift. The models do not receive any covariates. The validation and test sets each contain $1000$ unperturbed series from the respective splits of the real data.
+The training set contains $10\,000$ series with a context length of $T = 2048$ and a horizon of $H = 320$. They are drawn from the synthetic, chaotic and real generators (\autoref{sec:syntheticdata} to \autoref{sec:realdata}) with a ratio of $1:1:2$. Each training series is perturbed with probability $0.5$ by the injector (\autoref{sec:injection}), which adds noise, spikes and a distribution shift. The models do not receive any covariates. The validation and test sets each contain $1000$ unperturbed series from the respective splits of the real data.
 
 \paragraph{Training.}
-Both models and all variants are trained with the quantile loss (\autoref{eq:quantile_loss}) over the full horizon and all quantile levels of the model. AdamW (\citeauthor{adamw}~\cite{adamw}) is used as optimizer with a learning rate of $10^{-5}$, which decays by a factor of $0.99$ per epoch, a weight decay of $0.01$ and gradient clipping at a norm of $1.0$. The batch size is 64 for TiRex-2 and 32 for TimesFM-3.
+All variants of both models are trained with the quantile loss (\autoref{eq:quantile_loss}) over the full horizon and all quantile levels of the model. AdamW~\cite{adamw} is used as optimiser with a learning rate of $10^{-5}$, which decays by a factor of $0.99$ per epoch, a weight decay of $0.01$ and gradient clipping at a norm of $1.0$. The batch size is 64 for TiRex-2 and 32 for TimesFM-3.
 
-For each variant, the checkpoint with the lowest validation loss is used. The validation loss stopped improving early, after 6 to 7 epochs for TiRex-2 and 2 to 3 epochs for TimesFM-3. Autoregressive training is considerably more expensive, because every step requires a separate forward and backward pass. An epoch took about 9 times as long as direct fine-tuning for TiRex-2 and about 7 times as long for TimesFM-3.
-
+For each variant, the checkpoint with the lowest validation loss is used. The validation loss stopped improving early, after 6 to 7 epochs for TiRex-2 and after 2 to 3 epochs for TimesFM-3. Autoregressive training is considerably more expensive than direct fine-tuning, because every step requires a separate forward and backward pass. An epoch took about 9 times as long for TiRex-2 and about 7 times as long for TimesFM-3.
 
 %% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
