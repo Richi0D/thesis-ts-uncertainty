@@ -173,13 +173,13 @@ Spikes $x'_t = x_t + s_t$ with height $|s_t| \sim \mathcal{U}(s_{\min}, s_{\max}
 
 \begin{table}[htbp]
 	\centering
-	\caption[Default parameters of the injection]{Default parameters of the injection for a series with a scale of about one (see \emph{Relative magnitudes}); $r$ is a fraction of $T$.}
+	\caption[Default parameters of the injection]{Default parameters of the injection for a series with a scale of about one (see \emph{Relative magnitudes}); $t_s$ is a fraction of the region and $r$ a fraction of $T$.}
 	\label{tab:injection_defaults}
 	\begin{tabular}{llll}
 		\toprule
 		Component & Parameter & Symbol & Default \\
 		\midrule
-		change point           & position (fraction of the region) & $t_s$                          & $\mathcal{U}(0.5, 1.0)$ \\
+		change point           & position                          & $t_s$                          & $\mathcal{U}(0.5, 1.0)$ \\
 		recurring shift        & episode length                    & $r_{\min}, r_{\max}$           & $0.1, 0.25$ \\
 		level shift            & jump                              & $\delta_{\min}, \delta_{\max}$ & $1, 3$ \\
 		trend shift            & slope change per step             & $\delta_{b,\min}, \delta_{b,\max}$ & $0.01, 0.05$ \\
