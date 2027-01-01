@@ -22,11 +22,25 @@
 \section{Additional Results Known Context Experiment}
 \label{sec:appresultknowncontext}
 
- \autoref{tab:contextlength_sql} and \autoref{tab:contextlength_mase} shows the SQL and MASE errors with increasing context length for each of the datasets.
+ \autoref{tab:contextlength_sql} and \autoref{tab:contextlength_mase} shows the SQL and MASE errors with increasing context length and a fixed horizon $H=256$ for each of the datasets.
+  \autoref{fig:contextlength_horizon_heatmap_sql_relative_all} and \autoref{fig:contextlength_horizon_heatmap_mase_relative_all} shows SQL and MASE error increase relative to the full context length.
 
 \input{tables/contextlength_sql}
 \input{tables/contextlength_mase}
 
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_sql_relative_all}
+	\caption[SQL relative to the full context]{SQL relative to the full context.}
+	\label{fig:contextlength_horizon_heatmap_sql_relative_all}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_mase_relative_all}
+	\caption[MASE relative to the full context]{MASE relative to the full context.}
+	\label{fig:contextlength_horizon_heatmap_mase_relative_all}
+\end{figure}
 
 \section{Additional Results Trend Detection Experiment}
 \label{sec:apptrenddetection}
@@ -102,8 +116,8 @@
 
 \input{tables/fev_injection_summary}
 
-\section{Additional Results Autoregressive Masking}
-\label{sec:appresulttautoregressivemasking}
+%\section{Additional Results Autoregressive Masking}
+%\label{sec:appresulttautoregressivemasking}
 
 
 %% 

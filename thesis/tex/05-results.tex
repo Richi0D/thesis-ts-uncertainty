@@ -62,14 +62,22 @@ In \autoref{fig:missing_data_result} it is visible that Timestral(209M) did not 
 \section{Known Context Experiment}
 \label{sec:resultknowncontext}
 
-With a large enough context length all models perform quiet well. But as \autoref{fig:contextlength_result} shows, a too short context hurt the performance. Under a length of $T<500$ errors increase rapidly. And with really short context  $T<100$ TimesFM-3 struggles to give precise forecasts. Other tested models handle short context length much better. In practice a forecast task should receive as much context as the model can work with. Errors are best with biggest received context length of $T=2048$ for almost all models and datasets. A small exception makes Chronos-2, which increases for real data on the biggest context length $T=2048$.
+With a large enough context length all models perform quiet well. But \autoref{fig:contextlength_horizon_heatmap_sql_absolute_all} and \autoref{fig:contextlength_horizon_heatmap_sql_absolute_all} shows, a too short context hurt the performance very much. Under a context length of $T<512$ errors increase rapidly. And with really short context  $T<128$ TimesFM-3 struggles to give precise forecasts. Other tested models handle short context length much better. In practice a forecast task should receive as much context as the model can work with. Errors are best with biggest received context length of $T=2048$ for all models and horizon lengths. The best universal model is ci-proto which handles short context lengths the best, specially on long horizon tasks, and is second behind Timestral on long context tasks. But if enough context is available ($T>=512$) Timestral is clearly the winner and performs 0\% to 11\% better.
 
 \begin{figure}[htbp]
 	\centering
-	\includesvg[width=1.0\linewidth]{images/contextlength_result}
-	\caption[SQL and MASE errors vs. context length]{SQL and MASE errors vs. context length. At $T=32$ the models receive only 32 timesteps of context and increase in steps of $32$ until $T=2048$}
-	\label{fig:contextlength_result}
+	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_sql_absolute_all}
+	\caption[SQL for each context and horizon step]{SQL for each context and horizon step.}
+	\label{fig:contextlength_horizon_heatmap_sql_absolute_all}
 \end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_mase_absolute_all}
+	\caption[MASE for each context and horizon step]{MASE for each context and horizon step.}
+	\label{fig:contextlength_horizon_heatmap_mase_absolute_all}
+\end{figure}
+
 
 
 \section{Trend Detection Experiment}

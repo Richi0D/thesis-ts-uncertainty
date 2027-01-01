@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "context_length": 2048,
+    "horizon": 512,
+    "seed": 42,
+    "context_step": 32,
+    "horizons": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "sample_size": 1000,
+    "models": {
+      "Chronos-2": {
+        "name": "chronos2"
+      },
+      "TiRex-2": {
+        "name": "tirex2",
+        "future_len": 512
+      },
+      "TimesFM-3": {
+        "name": "timesfm3"
+      },
+      "Timestral (209M)": {
+        "name": "timestral",
+        "size": "209M"
+      },
+      "ci-proto": {
+        "name": "ciproto"
+      }
+    }
+  },
+  "created": "2027-01-01T06:48:11.215082+00:00"
+}
