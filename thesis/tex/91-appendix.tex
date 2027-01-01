@@ -1,29 +1,30 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 
 \cleardoubleoddpage%  Make sure to start each chapter on a new odd page
-\chapter{An Appendix}
+\chapter{Additional Results}
 \label{app:an-appendix}
 
-\section{Additional Results Missing Values Experiment}
+This appendix provides additional results for the experiments of \autoref{sec:results}. Example forecasts of all models and the errors per dataset in tabular form.
+
+\section{Missing Values Experiment}
 \label{sec:appmissingdata}
 
-\autoref{fig:missing_data_model_output} shows the forecast result of all tested models with 60\% missing data in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} shows the SQL and MASE errors in 10\% steps for each of the datasets.
+\autoref{fig:missing_data_model_output} shows the forecasts of all models for a sample with 60\% missing values in the context. \autoref{tab:dataloss_sql} and \autoref{tab:dataloss_mase} show the SQL and MASE in steps of 10\% missing values for each dataset.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/missing_data_model_result}
-	\caption[Forecast result with 60\% missing values in the context]{Forecast result with 60\% missing values in the context}
+	\caption[Forecasts with 60\% missing values in the context]{Forecasts of all models for a sample with 60\% missing values in the context.}
 	\label{fig:missing_data_model_output}
 \end{figure}
 
 \input{tables/dataloss_sql}
 \input{tables/dataloss_mase}
 
-\section{Additional Results Known Context Experiment}
+\section{Context Length Experiment}
 \label{sec:appresultknowncontext}
 
- \autoref{tab:contextlength_sql} and \autoref{tab:contextlength_mase} shows the SQL and MASE errors with increasing context length and a fixed horizon $H=256$ for each of the datasets.
-  \autoref{fig:contextlength_horizon_heatmap_sql_relative_all} and \autoref{fig:contextlength_horizon_heatmap_mase_relative_all} shows SQL and MASE error increase relative to the full context length.
+\autoref{tab:contextlength_sql} and \autoref{tab:contextlength_mase} show the SQL and MASE for an increasing context length and a fixed horizon of $H = 256$ for each dataset, i.e.\ one column of the heatmaps in \autoref{fig:contextlength_horizon_heatmap_sql_absolute_all} and \autoref{fig:contextlength_horizon_heatmap_mase_absolute_all}. \autoref{fig:contextlength_horizon_heatmap_sql_relative_all} and \autoref{fig:contextlength_horizon_heatmap_mase_relative_all} show the increase of the SQL and MASE relative to the full context of $T = 2048$, for each model and horizon.
 
 \input{tables/contextlength_sql}
 \input{tables/contextlength_mase}
@@ -31,63 +32,63 @@
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_sql_relative_all}
-	\caption[SQL relative to the full context]{SQL relative to the full context.}
+	\caption[SQL relative to the full context]{SQL for each combination of context length $T$ and horizon $H$, relative to the SQL of the same model and horizon with the full context of $T = 2048$.}
 	\label{fig:contextlength_horizon_heatmap_sql_relative_all}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/contextlength_horizon_heatmap_mase_relative_all}
-	\caption[MASE relative to the full context]{MASE relative to the full context.}
+	\caption[MASE relative to the full context]{MASE for each combination of context length $T$ and horizon $H$, relative to the MASE of the same model and horizon with the full context of $T = 2048$.}
 	\label{fig:contextlength_horizon_heatmap_mase_relative_all}
 \end{figure}
 
-\section{Additional Results Trend Detection Experiment}
+
+\section{Trend Detection Experiment}
 \label{sec:apptrenddetection}
 
-\autoref{fig:trend_detection_model_output10} and \autoref{fig:trend_detection_model_output200} shows the forecast result on a synthetic sample of all tested models with a trend change at $t=10$ and $t=200$ in the context and a covariate that indicate the trend when active. \autoref{fig:trend_detection_model_output_horizon300} shows the forecast result on a synthetic sample of all tested models with a trend change at $t=300$ in the forecast horizon and a covariate that indicate the trend when active.
-\autoref{fig:trend_detection_model_output10real}, \autoref{fig:trend_detection_model_output200real} and \autoref{fig:trend_detection_model_output_horizon300real} shows the same on a real sample.
-\autoref{tab:shiftpoint_sql_binned} and \autoref{tab:shiftpoint_mase_binned} shows the errors in bins of 32 steps for each of the runs. Increasing and decreasing trend changes are combined and the errors show the mean of both in the tables.
+\autoref{fig:trend_detection_model_output10} and \autoref{fig:trend_detection_model_output200} show the forecasts of all models for a synthetic sample with a trend change at $t_s = 10$ and $t_s = 200$ in the context, together with the step covariate that indicates when the trend is active. \autoref{fig:trend_detection_model_output_horizon300} shows the same sample with a trend change at $t_s = 300$ in the forecast horizon. \autoref{fig:trend_detection_model_output10real}, \autoref{fig:trend_detection_model_output200real} and \autoref{fig:trend_detection_model_output_horizon300real} show the same settings for a real sample.
+\autoref{tab:shiftpoint_sql_binned} and \autoref{tab:shiftpoint_mase_binned} show the SQL and MASE in bins of 32 change points for the settings without covariate, with the step covariate and with the ramp covariate. Increasing and decreasing trends are pooled, so the tables show the mean of both.
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result10}
-	\caption[Forecast result with changing trend, synthetic sample, $t=10$]{Forecast result for a synthetic sample with changing trend at $t=10$ in the context and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, synthetic sample, $t_s=10$]{Forecasts of all models for a synthetic sample with a trend change at $t_s = 10$ in the context and the step covariate.}
 	\label{fig:trend_detection_model_output10}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result200}
-	\caption[Forecast result with changing trend, synthetic sample, $t=200$]{Forecast result for a synthetic sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, synthetic sample, $t_s=200$]{Forecasts of all models for a synthetic sample with a trend change at $t_s = 200$ in the context and the step covariate.}
 	\label{fig:trend_detection_model_output200}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result300}
-	\caption[Forecast result with changing trend, synthetic sample, $t=300$]{Forecast result for a synthetic sample with changing trend at $t=300$ in the horizon and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, synthetic sample, $t_s=300$]{Forecasts of all models for a synthetic sample with a trend change at $t_s = 300$ in the horizon and the step covariate.}
 	\label{fig:trend_detection_model_output_horizon300}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result10real}
-	\caption[Forecast result with changing trend, real sample, $t=10$]{Forecast result for a real sample with changing trend at $t=10$ in the context and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, real sample, $t_s=10$]{Forecasts of all models for a real sample with a trend change at $t_s = 10$ in the context and the step covariate.}
 	\label{fig:trend_detection_model_output10real}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result200real}
-	\caption[Forecast result with changing trend, real sample, $t=200$]{Forecast result for a real sample with changing trend at $t=200$ in the context and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, real sample, $t_s=200$]{Forecasts of all models for a real sample with a trend change at $t_s = 200$ in the context and the step covariate.}
 	\label{fig:trend_detection_model_output200real}
 \end{figure}
 
 \begin{figure}[htbp]
 	\centering
 	\includesvg[width=1.0\linewidth]{images/trend_detection_model_result300real}
-	\caption[Forecast result with changing trend, real sample, $t=300$]{Forecast result for a real sample with changing trend at $t=300$ in the horizon and a covariate that indicate the trend when active.}
+	\caption[Forecasts with a trend change, real sample, $t_s=300$]{Forecasts of all models for a real sample with a trend change at $t_s = 300$ in the horizon and the step covariate.}
 	\label{fig:trend_detection_model_output_horizon300real}
 \end{figure}
 
@@ -95,10 +96,10 @@
 \input{tables/trend_mase}
 
 
-\section{Additional Results Perturbed fev-bench Experiment}
+\section{Perturbed fev-bench Experiment}
 \label{sec:appresultperturbedfev}
 
-\autoref{fig:fev_injection_sql_mean} shows the SQL on the perturbed fev-bench runs and \autoref{fig:fev_injection_mase_mean} shows the MASE on the perturbed fev-bench runs. Both show the geometric mean over all tasks. \autoref{tab:fev_injection_summary} shows a summary table over all runs.
+\autoref{fig:fev_injection_sql_mean} and \autoref{fig:fev_injection_mase_mean} show the absolute SQL and MASE on all perturbed fev-bench runs as the geometric mean over all tasks, complementing the ratios relative to the clean run in \autoref{sec:resultperturbedfev}. \autoref{tab:fev_injection_summary} summarises the results per group of runs.
 
 \begin{figure}[htbp]
 	\centering
